@@ -71,12 +71,6 @@
   "autor": "Christian Benseler",
   "licenca": "CC BY 2.0"
  },
- "por-linguica-torresmo-queijo": {
-  "titulo": "File:Pork rind and pork lard.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Pork_rind_and_pork_lard.jpg",
-  "autor": "Qwertyxp2000",
-  "licenca": "CC BY-SA 4.0"
- },
  "por-queijo-empanado": {
   "titulo": "File:Fried Mac and Cheese Sticks (5862479806).jpg",
   "pagina": "https://commons.wikimedia.org/wiki/File:Fried_Mac_and_Cheese_Sticks_(5862479806).jpg",
@@ -101,30 +95,6 @@
   "autor": "BuenosAiresPhotographer",
   "licenca": "CC BY-SA 2.0"
  },
- "por-torresmo-rolo": {
-  "titulo": "File:Seasoned Lechon Belly Roll on Display.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Seasoned_Lechon_Belly_Roll_on_Display.jpg",
-  "autor": "LJamesCPH",
-  "licenca": "CC BY-SA 4.0"
- },
- "por-torresminho": {
-  "titulo": "File:Pork prrr.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File%3APork_prrr.jpg",
-  "autor": "Biser Todorov",
-  "licenca": "CC BY 4.0"
- },
- "por-file-traira": {
-  "titulo": "File:Fried Fish Fillet with Mayonnaise.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Fried_Fish_Fillet_with_Mayonnaise.jpg",
-  "autor": "Ceeseven",
-  "licenca": "CC BY-SA 4.0"
- },
- "por-file-peixe": {
-  "titulo": "File:Fish and chips plate with peas.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_plate_with_peas.jpg",
-  "autor": "Grendelkhan",
-  "licenca": "CC BY-SA 4.0"
- },
  "por-peroa-frito": {
   "titulo": "File:Seasoned Rice with Whole Fish and Green stew.jpg",
   "pagina": "https://commons.wikimedia.org/wiki/File:Seasoned_Rice_with_Whole_Fish_and_Green_stew.jpg",
@@ -143,46 +113,16 @@
   "autor": "BR",
   "licenca": "CC BY-SA 4.0"
  },
- "bot-carne-sol-feijao": {
-  "titulo": "File:Feijoada à brasileira 1.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File%3AFeijoada_%C3%A0_brasileira_1.jpg",
-  "autor": "Melsj",
-  "licenca": "CC BY-SA 4.0"
- },
- "bot-cudiguim-feijao": {
-  "titulo": "File:فيجوادا feijoada.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File%3A%D9%81%D9%8A%D8%AC%D9%88%D8%A7%D8%AF%D8%A7_feijoada.jpg",
-  "autor": "إيان",
-  "licenca": "CC BY-SA 4.0"
- },
- "bot-moela": {
-  "titulo": "File:09481jfCuisine Foods Fruits Philippines Baliuag Bulacanfvf 09.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File%3A09481jfCuisine_Foods_Fruits_Philippines_Baliuag_Bulacanfvf_09.jpg",
-  "autor": "Judgefloro",
-  "licenca": "CC0"
- },
  "bot-lingua": {
   "titulo": "File:Braised Beef Tongue with Spaghetti.jpg",
   "pagina": "https://commons.wikimedia.org/wiki/File:Braised_Beef_Tongue_with_Spaghetti.jpg",
   "autor": "Ceeseven",
   "licenca": "CC BY-SA 4.0"
  },
- "bot-rabada": {
-  "titulo": "File:Oxtail stew, mashed potato and broccoli (36249955535).jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Oxtail_stew,_mashed_potato_and_broccoli_(36249955535).jpg",
-  "autor": "CharmaineZoe's Marvelous Melange from England",
-  "licenca": "CC BY 2.0"
- },
  "bot-costela-porco": {
   "titulo": "File:Pork ribs on a smoker grill.jpg",
   "pagina": "https://commons.wikimedia.org/wiki/File:Pork_ribs_on_a_smoker_grill.jpg",
   "autor": "Gatorfan252525",
-  "licenca": "CC BY-SA 4.0"
- },
- "bot-lingua-crispy": {
-  "titulo": "File:Estofado de Lengua a la peruana.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Estofado_de_Lengua_a_la_peruana.jpg",
-  "autor": "Prof.lumacorno",
   "licenca": "CC BY-SA 4.0"
  },
  "gua-arroz": {
@@ -209,22 +149,10 @@
   "autor": "Melsj",
   "licenca": "CC BY-SA 4.0"
  },
- "dom-arroz-rabada": {
-  "titulo": "File:Mignon de veau aux truffes et risotto d'épeautre.JPG",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Mignon_de_veau_aux_truffes_et_risotto_d%27%C3%A9peautre.JPG",
-  "autor": "Marianne Casamance",
-  "licenca": "CC BY-SA 4.0"
- },
  "dom-carreteiro": {
   "titulo": "File:Arroz Carreteiro.jpg",
   "pagina": "https://commons.wikimedia.org/wiki/File:Arroz_Carreteiro.jpg",
   "autor": "Rayane Mara",
-  "licenca": "CC BY-SA 4.0"
- },
- "dom-galinha": {
-  "titulo": "File:Polenta fritta da sgranocchiare.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Polenta_fritta_da_sgranocchiare.jpg",
-  "autor": "El Mono Español",
   "licenca": "CC BY-SA 4.0"
  },
  "sob-pudim": {
@@ -472,12 +400,6 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Cachaca.JPG",
   "autor": "Tom Tom at German Wikipedia",
   "licenca": "CC BY-SA 3.0"
- },
- "por-carne-sol-fritas": {
-  "titulo": "File:Friedmanioc.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File%3AFriedmanioc.jpg",
-  "autor": "Bdieu",
-  "licenca": "CC BY 3.0"
  },
  "dos-paratudo": {
   "titulo": "File:Shot Glass Huta Telekhany Cieliachany Russian Empire before 1915 02.jpg",

@@ -78,6 +78,15 @@ python3 scripts/fotos.py --candidatos esp-picanha   # lista opções
 python3 scripts/fotos.py --forcar esp-picanha
 ```
 
+### Fotos da casa
+
+Para fotos reais com a faixa do nome embaixo (como as do Instagram do restaurante),
+o script recorta a faixa e a moldura sozinho:
+
+```bash
+python3 scripts/fotos_casa.py bot-rabada=rabada.jpg por-torresminho=torresmo.jpg
+```
+
 ## Dados
 
 - `data/menu.json`: o cardápio transcrito do impresso. Itens com `"conferir"` precisam de
