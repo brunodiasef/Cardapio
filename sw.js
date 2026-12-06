@@ -1,7 +1,8 @@
 // Service worker: deixa o cardápio abrir rápido e funcionar com sinal fraco.
-// Páginas e dados: rede primeiro (preço sempre atualizado), cache como reserva.
-// Fotos: cache primeiro.
-const VERSAO = "cardapio-v1";
+// Tudo vai à rede primeiro (perguntando ao servidor se mudou), para o cliente
+// sempre ver preço e foto atualizados. O cache só entra sem sinal ou com rede lenta.
+const VERSAO = "cardapio-v2";
+const ESPERA_FOTO = 3000; // ms antes de mostrar a foto guardada
 const ESSENCIAIS = ["./", "index.html", "css/base.css", "css/app.css", "js/app.js", "js/dados.js", "js/util.js", "js/config.js", "data/menu.json", "img/icone.svg"];
 
 self.addEventListener("install", (e) => {
@@ -24,28 +25,19 @@ self.addEventListener("fetch", (e) => {
   if (url.pathname.endsWith("admin.html") || url.pathname.includes("/auth/")) return;
 
   const ehFoto = req.destination === "image";
-  if (ehFoto) {
-    e.respondWith(
-      caches.match(req).then((cache) => cache || fetch(req).then((resp) => {
-        if (resp.ok || resp.type === "opaque") {
-          const copia = resp.clone();
-          caches.open(VERSAO).then((c) => c.put(req, copia));
-        }
-        return resp;
-      })),
-    );
+  const daRede = fetch(req, { cache: "no-cache" }).then((resp) => {
+    if (resp.ok && url.origin === location.origin) {
+      const copia = resp.clone();
+      caches.open(VERSAO).then((c) => c.put(req, copia));
+    }
+    return resp;
+  });
+  if (!ehFoto) {
+    e.respondWith(daRede.catch(() => caches.match(req)));
     return;
   }
-
-  e.respondWith(
-    fetch(req)
-      .then((resp) => {
-        if (resp.ok && url.origin === location.origin) {
-          const copia = resp.clone();
-          caches.open(VERSAO).then((c) => c.put(req, copia));
-        }
-        return resp;
-      })
-      .catch(() => caches.match(req)),
-  );
+  // Foto: espera a rede um pouco; se demorar ou falhar, mostra a guardada
+  const guardada = () => caches.match(req);
+  const lenta = new Promise((ok) => setTimeout(ok, ESPERA_FOTO)).then(guardada).then((r) => r || daRede);
+  e.respondWith(Promise.race([daRede, lenta]).catch(() => guardada().then((r) => r || Response.error())));
 });
