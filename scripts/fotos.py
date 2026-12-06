@@ -115,7 +115,7 @@ BUSCAS = {
 
 def abrir(url, timeout=60):
     """GET com novas tentativas (o Commons limita o ritmo das requisições)."""
-    for tentativa in range(6):
+    for tentativa in range(3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=timeout) as r:
