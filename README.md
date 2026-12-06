@@ -12,7 +12,6 @@ Ele vem com um painel para o dono atualizar preços, fotos e disponibilidade soz
 - Seletor de tamanho no item: Meia/Inteira, 500g/1kg, 600ml/Long neck.
 - **Minha mesa**: o cliente vai marcando o que quer e vê o total, com 10% opcional e divisão por pessoa. A tela "Mostrar ao garçom" exibe o pedido em letras grandes.
 - Selos (Mais pedido, Novidade, Da casa, 0% álcool) e carrossel "Os queridinhos da casa".
-- **Especial de domingo automático**: aos domingos, a categoria "Aos domingos" sobe para o topo, com uma faixa de destaque.
 - Itens esgotados ficam em cinza com o aviso "Esgotado hoje".
 - Busca sem acento ("acai" encontra "açaí").
 - Funciona como app (PWA): dá para "Adicionar à tela inicial" e abre rápido mesmo com sinal fraco.
