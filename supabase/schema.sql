@@ -16,6 +16,7 @@ create table if not exists restaurante (
   whatsapp   text not null default '',
   endereco   text not null default '',
   horario    text not null default '',
+  mapa       text not null default '',
   aviso      text not null default 'Imagens ilustrativas'
 );
 

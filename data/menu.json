@@ -1,13 +1,5 @@
 {
-  "restaurante": {
-    "nome": "Pedra do Elefante",
-    "subtitulo": "Espetaria e Bar",
-    "instagram": "espetariabarpedradoelefante",
-    "whatsapp": "",
-    "endereco": "",
-    "horario": "",
-    "aviso": "Imagens ilustrativas"
-  },
+  "restaurante": {"nome": "Pedra do Elefante", "subtitulo": "Espetaria e Bar", "instagram": "espetariabarpedradoelefante", "whatsapp": "27 99531-0688", "endereco": "Nova Venécia - ES", "horario": "Qui e sex 17h às 23h · Sáb 10h às 20h · Dom 10h às 17h", "aviso": "Imagens ilustrativas", "mapa": "https://maps.app.goo.gl/E2XxfaRY5pJe9t3PA"},
   "categorias": [
     { "id": "espetaria", "nome": "Espetaria", "descricao": "Acompanha farofa e vinagrete", "icone": "🔥" },
     { "id": "espetos", "nome": "Espetos na unidade", "descricao": "Para petiscar", "icone": "🍢", "layout": "compacto" },
@@ -31,7 +23,7 @@
 
     { "id": "un-calabresa", "categoria": "espetos", "nome": "Calabresa", "descricao": "Espetinho de linguiça calabresa.", "precos": [{ "rotulo": "Unidade", "valor": 5 }] },
     { "id": "un-frango-tulipa", "categoria": "espetos", "nome": "Frango Tulipa", "descricao": "Tulipa de frango temperada na brasa.", "precos": [{ "rotulo": "Unidade", "valor": 3 }] },
-    { "id": "un-queijo-cabacinha", "categoria": "espetos", "nome": "Queijo Cabacinha", "descricao": "Queijo cabacinha tostado na brasa.", "precos": [], "conferir": "Sem preço no cardápio impresso" },
+    { "id": "un-queijo-cabacinha", "categoria": "espetos", "nome": "Queijo Cabacinha", "descricao": "Queijo cabacinha tostado na brasa.", "precos": [{ "rotulo": "Unidade", "valor": 25 }] },
 
     { "id": "por-fritas-queijo-bacon", "categoria": "porcoes", "nome": "Fritas com Queijo e Bacon", "descricao": "Batata frita crocante coberta com queijo derretido e bacon.", "precos": [{ "rotulo": "Meia", "valor": 50 }, { "rotulo": "Inteira", "valor": 65 }], "destaque": true },
     { "id": "por-file-fritas", "categoria": "porcoes", "nome": "Filé com Fritas", "descricao": "Cubos de filé mignon acebolado com batata frita.", "precos": [{ "rotulo": "Meia", "valor": 95 }, { "rotulo": "Inteira", "valor": 120 }] },
@@ -42,14 +34,14 @@
     { "id": "por-pastel-camarao", "categoria": "porcoes", "nome": "Cestinha de Pastéis de Camarão", "descricao": "8 pastéis recheados com camarão.", "precos": [{ "rotulo": "8 un.", "valor": 48 }] },
     { "id": "por-pastel-siri", "categoria": "porcoes", "nome": "Cestinha de Pastéis de Siri", "descricao": "8 pastéis recheados com siri desfiado.", "precos": [{ "rotulo": "8 un.", "valor": 55 }] },
     { "id": "por-pastel-carne-queijo", "categoria": "porcoes", "nome": "Cestinha de Pastéis de Carne com Queijo", "descricao": "8 pastéis recheados com carne e queijo.", "precos": [{ "rotulo": "8 un.", "valor": 40 }] },
-    { "id": "por-bolinho-carne", "categoria": "porcoes", "nome": "Bolinho de Carne", "descricao": "Bolinhos de carne crocantes por fora e suculentos por dentro, com molho da casa.", "precos": [], "conferir": "Item novo (veio das fotos da casa): falta o preço" },
+    { "id": "por-bolinho-carne", "categoria": "porcoes", "nome": "Bolinho de Carne", "descricao": "Bolinhos de carne crocantes por fora e suculentos por dentro, com molho da casa.", "precos": [{ "rotulo": "Porção", "valor": 22 }] },
     { "id": "por-torresmo-rolo", "categoria": "porcoes", "nome": "Torresmo de Rolo Defumado", "descricao": "Barriga de porco enrolada, defumada e frita até pururucar.", "precos": [{ "rotulo": "Porção", "valor": 40 }] },
     { "id": "por-torresminho", "categoria": "porcoes", "nome": "Torresminho", "descricao": "Torresminho crocante, perfeito com uma gelada.", "precos": [{ "rotulo": "Porção", "valor": 30 }] },
     { "id": "por-file-traira", "categoria": "porcoes", "nome": "Filé de Traíra", "descricao": "Filé de traíra empanado e frito.", "precos": [{ "rotulo": "Meia", "valor": 60 }, { "rotulo": "Inteira", "valor": 85 }] },
     { "id": "por-file-peixe", "categoria": "porcoes", "nome": "Filé de Tilápia", "descricao": "Iscas de filé de tilápia empanadas e fritas, com limão e molho da casa.", "precos": [{ "rotulo": "Meia", "valor": 70 }, { "rotulo": "Inteira", "valor": 95 }] },
     { "id": "por-peroa-frito", "categoria": "porcoes", "nome": "Peroá Frito", "descricao": "Peroá inteiro frito. Acompanha farofa de manteiga, batata frita e vinagrete.", "precos": [{ "rotulo": "Unidade", "valor": 115 }] },
     { "id": "por-camarao-vg", "categoria": "porcoes", "nome": "Camarão VG", "descricao": "Camarão VG frito e crocante.", "precos": [{ "rotulo": "Porção", "valor": 120 }] },
-    { "id": "por-moqueca-robalo", "categoria": "porcoes", "nome": "Moqueca de Robalo com Camarão VG", "descricao": "Moqueca de robalo com camarão VG.", "precos": [{ "rotulo": "Porção", "valor": 133 }], "conferir": "Anotação à mão pouco legível no cardápio impresso" },
+    { "id": "por-moqueca-robalo", "categoria": "porcoes", "nome": "Moqueca de Robalo com Camarão VG", "descricao": "Moqueca de robalo com camarão VG.", "precos": [{ "rotulo": "Porção", "valor": 133 }] },
 
     { "id": "bot-carne-sol-feijao", "categoria": "boteco", "nome": "Carne de Sol no Feijão", "descricao": "Pedaços de carne de sol cozidos no feijão, com cebola e cebolinha.", "precos": [{ "rotulo": "Prato", "valor": 35 }] },
     { "id": "bot-cudiguim-feijao", "categoria": "boteco", "nome": "Cudiguim no Feijão", "descricao": "Cudiguim cozido no feijão, receita de raiz.", "precos": [{ "rotulo": "Prato", "valor": 12 }] },
@@ -58,7 +50,7 @@
     { "id": "bot-lingua", "categoria": "boteco", "nome": "Língua de Boi", "descricao": "Língua de boi ao molho.", "precos": [{ "rotulo": "Prato", "valor": 30 }] },
     { "id": "bot-rabada", "categoria": "boteco", "nome": "Rabada com Batata", "descricao": "Rabada cozida lentamente com batatas.", "precos": [{ "rotulo": "Prato", "valor": 35 }] },
     { "id": "bot-costela-porco", "categoria": "boteco", "nome": "Costela de Porco", "descricao": "Costelinha de porco dourada.", "precos": [{ "rotulo": "Prato", "valor": 25 }] },
-    { "id": "bot-feijoada", "categoria": "boteco", "nome": "Feijoada", "descricao": "Feijão com carnes, linguiça e couve, servida com laranja e farofa.", "precos": [], "conferir": "Item novo (veio das fotos da casa): falta o preço" },
+    { "id": "bot-feijoada", "categoria": "boteco", "nome": "Feijoada", "descricao": "Feijão com carnes, linguiça e couve, servida com laranja e farofa.", "precos": [{ "rotulo": "Prato", "valor": 55 }] },
     { "id": "bot-lingua-crispy", "categoria": "boteco", "nome": "Língua de Boi com Cebola Crispy", "descricao": "Língua de boi ao molho coberta com cebola crocante.", "precos": [{ "rotulo": "Prato", "valor": 42 }], "selos": ["novidade"] },
     { "id": "dom-arroz-rabada", "categoria": "boteco", "nome": "Arroz de Rabada", "descricao": "Arroz cremoso com rabada desfiada.", "precos": [{ "rotulo": "Prato", "valor": 40 }] },
     { "id": "dom-carreteiro", "categoria": "boteco", "nome": "Arroz Carreteiro", "descricao": "Arroz com carne seca e temperos.", "precos": [{ "rotulo": "Prato", "valor": 35 }] },
@@ -66,7 +58,7 @@
 
     { "id": "gua-arroz", "categoria": "guarnicoes", "nome": "Arroz", "descricao": "Arroz branco soltinho.", "precos": [{ "rotulo": "Porção", "valor": 16 }] },
     { "id": "gua-farofa", "categoria": "guarnicoes", "nome": "Farofa de Manteiga", "descricao": "Farofa amanteigada e crocante.", "precos": [{ "rotulo": "Porção", "valor": 21 }] },
-    { "id": "gua-vinagrete", "categoria": "guarnicoes", "nome": "Vinagrete", "descricao": "Tomate, cebola e pimentão picadinhos no vinagre.", "precos": [{ "rotulo": "Porção", "valor": 22 }], "conferir": "Preço escrito à mão, confirmar o valor" },
+    { "id": "gua-vinagrete", "categoria": "guarnicoes", "nome": "Vinagrete", "descricao": "Tomate, cebola e pimentão picadinhos no vinagre.", "precos": [{ "rotulo": "Porção", "valor": 22 }] },
     { "id": "gua-tropeiro", "categoria": "guarnicoes", "nome": "Feijão Tropeiro", "descricao": "Feijão com farinha, linguiça, bacon, ovo e couve.", "precos": [{ "rotulo": "Porção", "valor": 40 }] },
 
 
@@ -82,7 +74,7 @@
     { "id": "cer-stella", "categoria": "cervejas", "nome": "Stella Artois", "descricao": "Garrafa 600ml.", "precos": [{ "rotulo": "600ml", "valor": 15 }] },
     { "id": "cer-stella-gold", "categoria": "cervejas", "nome": "Stella Pure Gold", "descricao": "Garrafa 600ml ou long neck.", "precos": [{ "rotulo": "600ml", "valor": 17 }, { "rotulo": "Long neck", "valor": 13 }] },
     { "id": "cer-spaten", "categoria": "cervejas", "nome": "Spaten", "descricao": "Garrafa 600ml.", "precos": [{ "rotulo": "600ml", "valor": 14 }] },
-    { "id": "cer-corona", "categoria": "cervejas", "nome": "Corona", "descricao": "Garrafa 600ml ou long neck.", "precos": [{ "rotulo": "600ml", "valor": 16 }, { "rotulo": "Long neck", "valor": 13 }], "conferir": "Garrafa 600ml anotada à mão, confirmar" },
+    { "id": "cer-corona", "categoria": "cervejas", "nome": "Corona", "descricao": "Garrafa 600ml ou long neck.", "precos": [{ "rotulo": "600ml", "valor": 16 }, { "rotulo": "Long neck", "valor": 13 }] },
     { "id": "cer-heineken-zero", "categoria": "cervejas", "nome": "Heineken 0,0", "descricao": "Long neck sem álcool.", "precos": [{ "rotulo": "Long neck", "valor": 13 }], "selos": ["sem-alcool"] },
     { "id": "cer-corona-zero", "categoria": "cervejas", "nome": "Corona Cero", "descricao": "Long neck sem álcool.", "precos": [{ "rotulo": "Long neck", "valor": 13 }], "selos": ["sem-alcool"] },
 
@@ -103,7 +95,7 @@
     { "id": "sa-suco-goiaba", "categoria": "sem-alcool", "nome": "Suco de Goiaba", "descricao": "Suco natural.", "precos": [{ "rotulo": "Copo", "valor": 10 }] },
     { "id": "sa-suco-caju", "categoria": "sem-alcool", "nome": "Suco de Caju", "descricao": "Suco natural.", "precos": [{ "rotulo": "Copo", "valor": 10 }] },
     { "id": "sa-suco-acerola", "categoria": "sem-alcool", "nome": "Suco de Acerola", "descricao": "Suco natural.", "precos": [{ "rotulo": "Copo", "valor": 10 }] },
-    { "id": "sa-suco-laranja", "categoria": "sem-alcool", "nome": "Suco de Laranja", "descricao": "Suco natural.", "precos": [{ "rotulo": "Copo", "valor": 15 }], "conferir": "Anotado à mão, confirmar o valor" },
+    { "id": "sa-suco-laranja", "categoria": "sem-alcool", "nome": "Suco de Laranja", "descricao": "Suco natural.", "precos": [{ "rotulo": "Copo", "valor": 15 }] },
 
     { "id": "beb-agua", "categoria": "bebidas", "nome": "Água Mineral", "descricao": "Sem gás.", "precos": [{ "rotulo": "Garrafa", "valor": 4 }] },
     { "id": "beb-agua-gas", "categoria": "bebidas", "nome": "Água Mineral com Gás", "descricao": "Com gás.", "precos": [{ "rotulo": "Garrafa", "valor": 6 }] },
@@ -121,7 +113,7 @@
     { "id": "dos-vinho", "categoria": "doses", "nome": "Vinho", "descricao": "Taça.", "precos": [{ "rotulo": "Taça", "valor": 16 }] },
     { "id": "dos-paratudo", "categoria": "doses", "nome": "Paratudo", "descricao": "Dose.", "precos": [{ "rotulo": "Dose", "valor": 4 }] },
     { "id": "dos-gengibre", "categoria": "doses", "nome": "Gengibre", "descricao": "Dose.", "precos": [{ "rotulo": "Dose", "valor": 5 }] },
-    { "id": "dos-cachaca-piont", "categoria": "doses", "nome": "Cachaça Piont", "descricao": "Dose.", "precos": [{ "rotulo": "Dose", "valor": 5 }], "conferir": "Confirmar a grafia do nome" },
+    { "id": "dos-cachaca-piont", "categoria": "doses", "nome": "Cachaça Piont", "descricao": "Dose.", "precos": [{ "rotulo": "Dose", "valor": 5 }] },
     { "id": "dos-cachaca-princesa-isabel", "categoria": "doses", "nome": "Cachaça Princesa Isabel", "descricao": "Dose.", "precos": [{ "rotulo": "Dose", "valor": 15 }] },
     { "id": "dos-cachaca-seleta", "categoria": "doses", "nome": "Cachaça Seleta", "descricao": "Dose.", "precos": [{ "rotulo": "Dose", "valor": 10 }] }
   ]

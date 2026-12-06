@@ -484,10 +484,18 @@ async function iniciar() {
   else $("#link-instagram").hidden = true;
   if (restaurante.whatsapp) {
     const w = $("#link-whatsapp");
-    w.href = `https://wa.me/${restaurante.whatsapp.replace(/\D/g, "")}`;
+    const n = restaurante.whatsapp.replace(/\D/g, "");
+    w.href = `https://wa.me/${n.startsWith("55") ? n : "55" + n}`;
     w.hidden = false;
   }
-  $("#rodape-info").textContent = [restaurante.endereco, restaurante.horario].filter(Boolean).join(" · ");
+  const mapa = /^https:\/\//.test(restaurante.mapa || "") ? restaurante.mapa : "";
+  if (mapa) { $("#link-mapa").href = mapa; $("#link-mapa").hidden = false; }
+  const fone = (restaurante.whatsapp || "").replace(/\D/g, "");
+  $("#rodape-info").innerHTML = [
+    restaurante.horario && `<p><strong>Funcionamento</strong><br>${esc(restaurante.horario).replace(/ · /g, "<br>")}</p>`,
+    restaurante.endereco && `<p>📍 ${mapa ? `<a href="${esc(mapa)}" target="_blank" rel="noopener">${esc(restaurante.endereco)} · Como chegar</a>` : esc(restaurante.endereco)}</p>`,
+    fone && `<p>WhatsApp: <a href="https://wa.me/${fone.startsWith("55") ? fone : "55" + fone}" target="_blank" rel="noopener">${esc(restaurante.whatsapp)}</a></p>`,
+  ].filter(Boolean).join("");
   if (restaurante.aviso !== undefined) $("#aviso-imagens").textContent = restaurante.aviso ? `${restaurante.aviso}.` : "";
 
   renderizarAbas();

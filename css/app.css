@@ -226,6 +226,8 @@
   background: var(--carvao); color: #bfb4a2; font-size: 14px;
 }
 .rodape p { margin: 4px 0; }
+#rodape-info { margin-top: 14px; }
+#rodape-info p { margin: 10px 0; line-height: 1.5; }
 .rodape__nome { font-family: var(--fonte-caps); font-size: 20px; letter-spacing: 0.12em; color: var(--madeira); text-transform: uppercase; }
 .rodape__aviso { margin-top: 14px !important; font-size: 12px; opacity: 0.8; }
 .rodape a { color: var(--madeira); }

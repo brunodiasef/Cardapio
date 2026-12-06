@@ -16,10 +16,10 @@ const r = menu.restaurante;
 let sql = `-- Gerado por scripts/gerar-seed.mjs a partir de data/menu.json. Não edite à mão.
 begin;
 
-insert into restaurante (id, nome, subtitulo, instagram, whatsapp, endereco, horario, aviso)
-values (1, ${txt(r.nome)}, ${txt(r.subtitulo)}, ${txt(r.instagram)}, ${txt(r.whatsapp)}, ${txt(r.endereco)}, ${txt(r.horario)}, ${txt(r.aviso)})
+insert into restaurante (id, nome, subtitulo, instagram, whatsapp, endereco, horario, mapa, aviso)
+values (1, ${txt(r.nome)}, ${txt(r.subtitulo)}, ${txt(r.instagram)}, ${txt(r.whatsapp)}, ${txt(r.endereco)}, ${txt(r.horario)}, ${txt(r.mapa)}, ${txt(r.aviso)})
 on conflict (id) do update set nome = excluded.nome, subtitulo = excluded.subtitulo, instagram = excluded.instagram,
-  whatsapp = excluded.whatsapp, endereco = excluded.endereco, horario = excluded.horario, aviso = excluded.aviso;
+  whatsapp = excluded.whatsapp, endereco = excluded.endereco, horario = excluded.horario, mapa = excluded.mapa, aviso = excluded.aviso;
 
 insert into categorias (id, nome, descricao, icone, ordem, dia_semana, layout, ativo) values
 `;

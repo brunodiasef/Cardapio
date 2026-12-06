@@ -1,10 +1,10 @@
 -- Gerado por scripts/gerar-seed.mjs a partir de data/menu.json. Não edite à mão.
 begin;
 
-insert into restaurante (id, nome, subtitulo, instagram, whatsapp, endereco, horario, aviso)
-values (1, 'Pedra do Elefante', 'Espetaria e Bar', 'espetariabarpedradoelefante', '', '', '', 'Imagens ilustrativas')
+insert into restaurante (id, nome, subtitulo, instagram, whatsapp, endereco, horario, mapa, aviso)
+values (1, 'Pedra do Elefante', 'Espetaria e Bar', 'espetariabarpedradoelefante', '27 99531-0688', 'Nova Venécia - ES', 'Qui e sex 17h às 23h · Sáb 10h às 20h · Dom 10h às 17h', 'https://maps.app.goo.gl/E2XxfaRY5pJe9t3PA', 'Imagens ilustrativas')
 on conflict (id) do update set nome = excluded.nome, subtitulo = excluded.subtitulo, instagram = excluded.instagram,
-  whatsapp = excluded.whatsapp, endereco = excluded.endereco, horario = excluded.horario, aviso = excluded.aviso;
+  whatsapp = excluded.whatsapp, endereco = excluded.endereco, horario = excluded.horario, mapa = excluded.mapa, aviso = excluded.aviso;
 
 insert into categorias (id, nome, descricao, icone, ordem, dia_semana, layout, ativo) values
   ('espetaria', 'Espetaria', 'Acompanha farofa e vinagrete', '🔥', 0, null, 'grande', true),
@@ -30,7 +30,7 @@ insert into itens (id, categoria, nome, descricao, foto, precos, selos, destaque
   ('esp-carne-porco', 'espetaria', 'Carne de Porco', 'Lombo suíno no espeto, dourado por fora.', 'img/itens/esp-carne-porco.webp', '[{"rotulo":"500g","valor":35},{"rotulo":"1kg","valor":65}]'::jsonb, array[]::text[], false, true, 5, null),
   ('un-calabresa', 'espetos', 'Calabresa', 'Espetinho de linguiça calabresa.', 'img/itens/un-calabresa.webp', '[{"rotulo":"Unidade","valor":5}]'::jsonb, array[]::text[], false, true, 6, null),
   ('un-frango-tulipa', 'espetos', 'Frango Tulipa', 'Tulipa de frango temperada na brasa.', 'img/itens/un-frango-tulipa.webp', '[{"rotulo":"Unidade","valor":3}]'::jsonb, array[]::text[], false, true, 7, null),
-  ('un-queijo-cabacinha', 'espetos', 'Queijo Cabacinha', 'Queijo cabacinha tostado na brasa.', 'img/itens/un-queijo-cabacinha.webp', '[]'::jsonb, array[]::text[], false, true, 8, 'Sem preço no cardápio impresso'),
+  ('un-queijo-cabacinha', 'espetos', 'Queijo Cabacinha', 'Queijo cabacinha tostado na brasa.', 'img/itens/un-queijo-cabacinha.webp', '[{"rotulo":"Unidade","valor":25}]'::jsonb, array[]::text[], false, true, 8, null),
   ('por-fritas-queijo-bacon', 'porcoes', 'Fritas com Queijo e Bacon', 'Batata frita crocante coberta com queijo derretido e bacon.', 'img/itens/por-fritas-queijo-bacon.webp', '[{"rotulo":"Meia","valor":50},{"rotulo":"Inteira","valor":65}]'::jsonb, array[]::text[], true, true, 9, null),
   ('por-file-fritas', 'porcoes', 'Filé com Fritas', 'Cubos de filé mignon acebolado com batata frita.', 'img/itens/por-file-fritas.webp', '[{"rotulo":"Meia","valor":95},{"rotulo":"Inteira","valor":120}]'::jsonb, array[]::text[], false, true, 10, null),
   ('por-carne-sol-fritas', 'porcoes', 'Carne de Sol com Fritas ou Aipim', 'Carne de sol acebolada com batata frita ou aipim frito.', 'img/itens/por-carne-sol-fritas.webp', '[{"rotulo":"Meia","valor":75},{"rotulo":"Inteira","valor":95}]'::jsonb, array[]::text[], false, true, 11, null),
@@ -40,14 +40,14 @@ insert into itens (id, categoria, nome, descricao, foto, precos, selos, destaque
   ('por-pastel-camarao', 'porcoes', 'Cestinha de Pastéis de Camarão', '8 pastéis recheados com camarão.', 'img/itens/por-pastel-camarao.webp', '[{"rotulo":"8 un.","valor":48}]'::jsonb, array[]::text[], false, true, 15, null),
   ('por-pastel-siri', 'porcoes', 'Cestinha de Pastéis de Siri', '8 pastéis recheados com siri desfiado.', 'img/itens/por-pastel-siri.webp', '[{"rotulo":"8 un.","valor":55}]'::jsonb, array[]::text[], false, true, 16, null),
   ('por-pastel-carne-queijo', 'porcoes', 'Cestinha de Pastéis de Carne com Queijo', '8 pastéis recheados com carne e queijo.', 'img/itens/por-pastel-carne-queijo.webp', '[{"rotulo":"8 un.","valor":40}]'::jsonb, array[]::text[], false, true, 17, null),
-  ('por-bolinho-carne', 'porcoes', 'Bolinho de Carne', 'Bolinhos de carne crocantes por fora e suculentos por dentro, com molho da casa.', 'img/itens/por-bolinho-carne.webp', '[]'::jsonb, array[]::text[], false, true, 18, 'Item novo (veio das fotos da casa): falta o preço'),
+  ('por-bolinho-carne', 'porcoes', 'Bolinho de Carne', 'Bolinhos de carne crocantes por fora e suculentos por dentro, com molho da casa.', 'img/itens/por-bolinho-carne.webp', '[{"rotulo":"Porção","valor":22}]'::jsonb, array[]::text[], false, true, 18, null),
   ('por-torresmo-rolo', 'porcoes', 'Torresmo de Rolo Defumado', 'Barriga de porco enrolada, defumada e frita até pururucar.', 'img/itens/por-torresmo-rolo.webp', '[{"rotulo":"Porção","valor":40}]'::jsonb, array[]::text[], false, true, 19, null),
   ('por-torresminho', 'porcoes', 'Torresminho', 'Torresminho crocante, perfeito com uma gelada.', 'img/itens/por-torresminho.webp', '[{"rotulo":"Porção","valor":30}]'::jsonb, array[]::text[], false, true, 20, null),
   ('por-file-traira', 'porcoes', 'Filé de Traíra', 'Filé de traíra empanado e frito.', 'img/itens/por-file-traira.webp', '[{"rotulo":"Meia","valor":60},{"rotulo":"Inteira","valor":85}]'::jsonb, array[]::text[], false, true, 21, null),
   ('por-file-peixe', 'porcoes', 'Filé de Tilápia', 'Iscas de filé de tilápia empanadas e fritas, com limão e molho da casa.', 'img/itens/por-file-peixe.webp', '[{"rotulo":"Meia","valor":70},{"rotulo":"Inteira","valor":95}]'::jsonb, array[]::text[], false, true, 22, null),
   ('por-peroa-frito', 'porcoes', 'Peroá Frito', 'Peroá inteiro frito. Acompanha farofa de manteiga, batata frita e vinagrete.', 'img/itens/por-peroa-frito.webp', '[{"rotulo":"Unidade","valor":115}]'::jsonb, array[]::text[], false, true, 23, null),
   ('por-camarao-vg', 'porcoes', 'Camarão VG', 'Camarão VG frito e crocante.', 'img/itens/por-camarao-vg.webp', '[{"rotulo":"Porção","valor":120}]'::jsonb, array[]::text[], false, true, 24, null),
-  ('por-moqueca-robalo', 'porcoes', 'Moqueca de Robalo com Camarão VG', 'Moqueca de robalo com camarão VG.', 'img/itens/por-moqueca-robalo.webp', '[{"rotulo":"Porção","valor":133}]'::jsonb, array[]::text[], false, true, 25, 'Anotação à mão pouco legível no cardápio impresso'),
+  ('por-moqueca-robalo', 'porcoes', 'Moqueca de Robalo com Camarão VG', 'Moqueca de robalo com camarão VG.', 'img/itens/por-moqueca-robalo.webp', '[{"rotulo":"Porção","valor":133}]'::jsonb, array[]::text[], false, true, 25, null),
   ('bot-carne-sol-feijao', 'boteco', 'Carne de Sol no Feijão', 'Pedaços de carne de sol cozidos no feijão, com cebola e cebolinha.', 'img/itens/bot-carne-sol-feijao.webp', '[{"rotulo":"Prato","valor":35}]'::jsonb, array[]::text[], false, true, 26, null),
   ('bot-cudiguim-feijao', 'boteco', 'Cudiguim no Feijão', 'Cudiguim cozido no feijão, receita de raiz.', 'img/itens/bot-cudiguim-feijao.webp', '[{"rotulo":"Prato","valor":12}]'::jsonb, array[]::text[], false, true, 27, null),
   ('bot-dobradinha', 'boteco', 'Dobradinha', 'Dobradinha cozida com feijão branco e temperos.', 'img/itens/bot-dobradinha.webp', '[{"rotulo":"Prato","valor":28}]'::jsonb, array[]::text[], false, true, 28, null),
@@ -55,14 +55,14 @@ insert into itens (id, categoria, nome, descricao, foto, precos, selos, destaque
   ('bot-lingua', 'boteco', 'Língua de Boi', 'Língua de boi ao molho.', 'img/itens/bot-lingua.webp', '[{"rotulo":"Prato","valor":30}]'::jsonb, array[]::text[], false, true, 30, null),
   ('bot-rabada', 'boteco', 'Rabada com Batata', 'Rabada cozida lentamente com batatas.', 'img/itens/bot-rabada.webp', '[{"rotulo":"Prato","valor":35}]'::jsonb, array[]::text[], false, true, 31, null),
   ('bot-costela-porco', 'boteco', 'Costela de Porco', 'Costelinha de porco dourada.', 'img/itens/bot-costela-porco.webp', '[{"rotulo":"Prato","valor":25}]'::jsonb, array[]::text[], false, true, 32, null),
-  ('bot-feijoada', 'boteco', 'Feijoada', 'Feijão com carnes, linguiça e couve, servida com laranja e farofa.', 'img/itens/bot-feijoada.webp', '[]'::jsonb, array[]::text[], false, true, 33, 'Item novo (veio das fotos da casa): falta o preço'),
+  ('bot-feijoada', 'boteco', 'Feijoada', 'Feijão com carnes, linguiça e couve, servida com laranja e farofa.', 'img/itens/bot-feijoada.webp', '[{"rotulo":"Prato","valor":55}]'::jsonb, array[]::text[], false, true, 33, null),
   ('bot-lingua-crispy', 'boteco', 'Língua de Boi com Cebola Crispy', 'Língua de boi ao molho coberta com cebola crocante.', 'img/itens/bot-lingua-crispy.webp', '[{"rotulo":"Prato","valor":42}]'::jsonb, array['novidade']::text[], false, true, 34, null),
   ('dom-arroz-rabada', 'boteco', 'Arroz de Rabada', 'Arroz cremoso com rabada desfiada.', 'img/itens/dom-arroz-rabada.webp', '[{"rotulo":"Prato","valor":40}]'::jsonb, array[]::text[], false, true, 35, null),
   ('dom-carreteiro', 'boteco', 'Arroz Carreteiro', 'Arroz com carne seca e temperos.', 'img/itens/dom-carreteiro.webp', '[{"rotulo":"Prato","valor":35}]'::jsonb, array[]::text[], false, true, 36, null),
   ('dom-galinha', 'boteco', 'Galinha, Arroz, Polenta e Macarrão', 'Comida de vó: galinha ensopada com arroz, polenta e macarrão.', 'img/itens/dom-galinha.webp', '[{"rotulo":"Prato","valor":40}]'::jsonb, array[]::text[], false, true, 37, null),
   ('gua-arroz', 'guarnicoes', 'Arroz', 'Arroz branco soltinho.', 'img/itens/gua-arroz.webp', '[{"rotulo":"Porção","valor":16}]'::jsonb, array[]::text[], false, true, 38, null),
   ('gua-farofa', 'guarnicoes', 'Farofa de Manteiga', 'Farofa amanteigada e crocante.', 'img/itens/gua-farofa.webp', '[{"rotulo":"Porção","valor":21}]'::jsonb, array[]::text[], false, true, 39, null),
-  ('gua-vinagrete', 'guarnicoes', 'Vinagrete', 'Tomate, cebola e pimentão picadinhos no vinagre.', 'img/itens/gua-vinagrete.webp', '[{"rotulo":"Porção","valor":22}]'::jsonb, array[]::text[], false, true, 40, 'Preço escrito à mão, confirmar o valor'),
+  ('gua-vinagrete', 'guarnicoes', 'Vinagrete', 'Tomate, cebola e pimentão picadinhos no vinagre.', 'img/itens/gua-vinagrete.webp', '[{"rotulo":"Porção","valor":22}]'::jsonb, array[]::text[], false, true, 40, null),
   ('gua-tropeiro', 'guarnicoes', 'Feijão Tropeiro', 'Feijão com farinha, linguiça, bacon, ovo e couve.', 'img/itens/gua-tropeiro.webp', '[{"rotulo":"Porção","valor":40}]'::jsonb, array[]::text[], false, true, 41, null),
   ('sob-pudim', 'sobremesas', 'Pudim', 'Pudim de leite com calda de caramelo.', 'img/itens/sob-pudim.webp', '[{"rotulo":"Fatia","valor":15}]'::jsonb, array[]::text[], false, true, 42, null),
   ('sob-petit-gateau', 'sobremesas', 'Petit Gâteau', 'Bolinho de chocolate com recheio cremoso.', 'img/itens/sob-petit-gateau.webp', '[{"rotulo":"Unidade","valor":35}]'::jsonb, array[]::text[], false, true, 43, null),
@@ -75,7 +75,7 @@ insert into itens (id, categoria, nome, descricao, foto, precos, selos, destaque
   ('cer-stella', 'cervejas', 'Stella Artois', 'Garrafa 600ml.', 'img/itens/cer-stella.webp', '[{"rotulo":"600ml","valor":15}]'::jsonb, array[]::text[], false, true, 50, null),
   ('cer-stella-gold', 'cervejas', 'Stella Pure Gold', 'Garrafa 600ml ou long neck.', 'img/itens/cer-stella-gold.webp', '[{"rotulo":"600ml","valor":17},{"rotulo":"Long neck","valor":13}]'::jsonb, array[]::text[], false, true, 51, null),
   ('cer-spaten', 'cervejas', 'Spaten', 'Garrafa 600ml.', 'img/itens/cer-spaten.webp', '[{"rotulo":"600ml","valor":14}]'::jsonb, array[]::text[], false, true, 52, null),
-  ('cer-corona', 'cervejas', 'Corona', 'Garrafa 600ml ou long neck.', 'img/itens/cer-corona.webp', '[{"rotulo":"600ml","valor":16},{"rotulo":"Long neck","valor":13}]'::jsonb, array[]::text[], false, true, 53, 'Garrafa 600ml anotada à mão, confirmar'),
+  ('cer-corona', 'cervejas', 'Corona', 'Garrafa 600ml ou long neck.', 'img/itens/cer-corona.webp', '[{"rotulo":"600ml","valor":16},{"rotulo":"Long neck","valor":13}]'::jsonb, array[]::text[], false, true, 53, null),
   ('cer-heineken-zero', 'cervejas', 'Heineken 0,0', 'Long neck sem álcool.', 'img/itens/cer-heineken-zero.webp', '[{"rotulo":"Long neck","valor":13}]'::jsonb, array['sem-alcool']::text[], false, true, 54, null),
   ('cer-corona-zero', 'cervejas', 'Corona Cero', 'Long neck sem álcool.', 'img/itens/cer-corona-zero.webp', '[{"rotulo":"Long neck","valor":13}]'::jsonb, array['sem-alcool']::text[], false, true, 55, null),
   ('dri-pedra-elefante', 'drinks', 'Pedra do Elefante', 'O drink da casa: gin, maracujá, morango, laranja e frutas vermelhas.', 'img/itens/dri-pedra-elefante.webp', '[{"rotulo":"Copo","valor":30}]'::jsonb, array['da-casa']::text[], true, true, 56, null),
@@ -94,7 +94,7 @@ insert into itens (id, categoria, nome, descricao, foto, precos, selos, destaque
   ('sa-suco-goiaba', 'sem-alcool', 'Suco de Goiaba', 'Suco natural.', 'img/itens/sa-suco-goiaba.webp', '[{"rotulo":"Copo","valor":10}]'::jsonb, array[]::text[], false, true, 69, null),
   ('sa-suco-caju', 'sem-alcool', 'Suco de Caju', 'Suco natural.', 'img/itens/sa-suco-caju.webp', '[{"rotulo":"Copo","valor":10}]'::jsonb, array[]::text[], false, true, 70, null),
   ('sa-suco-acerola', 'sem-alcool', 'Suco de Acerola', 'Suco natural.', 'img/itens/sa-suco-acerola.webp', '[{"rotulo":"Copo","valor":10}]'::jsonb, array[]::text[], false, true, 71, null),
-  ('sa-suco-laranja', 'sem-alcool', 'Suco de Laranja', 'Suco natural.', 'img/itens/sa-suco-laranja.webp', '[{"rotulo":"Copo","valor":15}]'::jsonb, array[]::text[], false, true, 72, 'Anotado à mão, confirmar o valor'),
+  ('sa-suco-laranja', 'sem-alcool', 'Suco de Laranja', 'Suco natural.', 'img/itens/sa-suco-laranja.webp', '[{"rotulo":"Copo","valor":15}]'::jsonb, array[]::text[], false, true, 72, null),
   ('beb-agua', 'bebidas', 'Água Mineral', 'Sem gás.', 'img/itens/beb-agua.webp', '[{"rotulo":"Garrafa","valor":4}]'::jsonb, array[]::text[], false, true, 73, null),
   ('beb-agua-gas', 'bebidas', 'Água Mineral com Gás', 'Com gás.', 'img/itens/beb-agua-gas.webp', '[{"rotulo":"Garrafa","valor":6}]'::jsonb, array[]::text[], false, true, 74, null),
   ('beb-tonica', 'bebidas', 'Água Tônica', 'Lata.', 'img/itens/beb-tonica.webp', '[{"rotulo":"Lata","valor":8}]'::jsonb, array[]::text[], false, true, 75, null),
@@ -110,7 +110,7 @@ insert into itens (id, categoria, nome, descricao, foto, precos, selos, destaque
   ('dos-vinho', 'doses', 'Vinho', 'Taça.', 'img/itens/dos-vinho.webp', '[{"rotulo":"Taça","valor":16}]'::jsonb, array[]::text[], false, true, 85, null),
   ('dos-paratudo', 'doses', 'Paratudo', 'Dose.', 'img/itens/dos-paratudo.webp', '[{"rotulo":"Dose","valor":4}]'::jsonb, array[]::text[], false, true, 86, null),
   ('dos-gengibre', 'doses', 'Gengibre', 'Dose.', 'img/itens/dos-gengibre.webp', '[{"rotulo":"Dose","valor":5}]'::jsonb, array[]::text[], false, true, 87, null),
-  ('dos-cachaca-piont', 'doses', 'Cachaça Piont', 'Dose.', 'img/itens/dos-cachaca-piont.webp', '[{"rotulo":"Dose","valor":5}]'::jsonb, array[]::text[], false, true, 88, 'Confirmar a grafia do nome'),
+  ('dos-cachaca-piont', 'doses', 'Cachaça Piont', 'Dose.', 'img/itens/dos-cachaca-piont.webp', '[{"rotulo":"Dose","valor":5}]'::jsonb, array[]::text[], false, true, 88, null),
   ('dos-cachaca-princesa-isabel', 'doses', 'Cachaça Princesa Isabel', 'Dose.', 'img/itens/dos-cachaca-princesa-isabel.webp', '[{"rotulo":"Dose","valor":15}]'::jsonb, array[]::text[], false, true, 89, null),
   ('dos-cachaca-seleta', 'doses', 'Cachaça Seleta', 'Dose.', 'img/itens/dos-cachaca-seleta.webp', '[{"rotulo":"Dose","valor":10}]'::jsonb, array[]::text[], false, true, 90, null)
 on conflict (id) do nothing;
