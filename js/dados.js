@@ -30,26 +30,40 @@ export function normalizar(dados) {
 /* Fonte local (modo demonstração)                                     */
 /* ------------------------------------------------------------------ */
 
+// Impressão digital do menu.json publicado: quando ele muda, as edições de teste
+// feitas no painel (que ficam só no navegador) são descartadas, para nunca esconder
+// uma versão nova do cardápio.
+let versaoArquivo = "";
+function impressao(texto) {
+  let h = 0;
+  for (let i = 0; i < texto.length; i++) h = (h * 31 + texto.charCodeAt(i)) | 0;
+  return `${texto.length}:${h}`;
+}
+
 async function lerArquivo() {
   const r = await fetch("data/menu.json", { cache: "no-cache" });
   if (!r.ok) throw new Error("Não foi possível carregar o cardápio.");
-  return r.json();
+  const texto = await r.text();
+  versaoArquivo = impressao(texto);
+  return JSON.parse(texto);
 }
 
 const fonteLocal = {
   tipo: "local",
   async carregar() {
-    const salvo = localStorage.getItem(CHAVE_DEMO);
-    if (salvo) {
-      try { return normalizar(JSON.parse(salvo)); } catch { localStorage.removeItem(CHAVE_DEMO); }
-    }
-    return normalizar(await lerArquivo());
+    const arquivo = await lerArquivo();
+    try {
+      const salvo = JSON.parse(localStorage.getItem(CHAVE_DEMO));
+      if (salvo?.versao === versaoArquivo && salvo.dados) return normalizar(salvo.dados);
+    } catch {}
+    localStorage.removeItem(CHAVE_DEMO);
+    return normalizar(arquivo);
   },
   async gravarTudo(dados) {
     try {
-      localStorage.setItem(CHAVE_DEMO, JSON.stringify(dados));
+      localStorage.setItem(CHAVE_DEMO, JSON.stringify({ versao: versaoArquivo, dados }));
     } catch {
-      throw new Error("Sem espaço no navegador para salvar. Use fotos menores ou conecte o Supabase.");
+      throw new Error("Sem espaço no navegador para salvar. Use fotos menores ou conecte o banco de dados.");
     }
   },
   async restaurarOriginal() {
