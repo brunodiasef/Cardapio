@@ -1,1 +1,506 @@
-{}
+{
+ "esp-carne-de-sol": {
+  "titulo": "File:Embutidos en una carniceria del Mercado Municipal de Sao Paulo.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Embutidos_en_una_carniceria_del_Mercado_Municipal_de_Sao_Paulo.jpg",
+  "autor": "Wilfredo Rodríguez (Wilfredor)",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "esp-costela-boi": {
+  "titulo": "File:Costela no Fogo.JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Costela_no_Fogo.JPG",
+  "autor": "Julio Cesar Martins",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "esp-alcatra": {
+  "titulo": "File:Churrasco Campeiro.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Churrasco_Campeiro.jpg",
+  "autor": "Eduardo Gerhardt Martins",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "esp-picanha": {
+  "titulo": "File:Picanha.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Picanha.jpg",
+  "autor": "\"Alexandre M. Plácido\"",
+  "licenca": "Public domain"
+ },
+ "esp-costela-carneiro": {
+  "titulo": "File:Kuzu kaburga grilled.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Kuzu_kaburga_grilled.jpg",
+  "autor": "E4024",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "esp-carne-porco": {
+  "titulo": "File:Grilled pork and beef balls.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Grilled_pork_and_beef_balls.jpg",
+  "autor": "Takeaway",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "un-calabresa": {
+  "titulo": "File:DZ3 1138 Sweet and savory Thai-style grilled sausage balls on skewers fresh off the charcoal grill in Rayong.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:DZ3_1138_Sweet_and_savory_Thai-style_grilled_sausage_balls_on_skewers_fresh_off_the_charcoal_grill_in_Rayong.jpg",
+  "autor": "PattayaPatrol",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "un-frango-tulipa": {
+  "titulo": "File:Chicken Lollipop, Creamy White Sauce Chicken and Lemon Mint Mojito.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Chicken_Lollipop,_Creamy_White_Sauce_Chicken_and_Lemon_Mint_Mojito.jpg",
+  "autor": "Sannidhishetty",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "un-queijo-cabacinha": {
+  "titulo": "File:Queijo coalho.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Queijo_coalho.jpg",
+  "autor": "Thiago Parente Lima",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "por-fritas-queijo-bacon": {
+  "titulo": "File:Klompus Burger With Bacon, Cheese and French Fries.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Klompus_Burger_With_Bacon,_Cheese_and_French_Fries.jpg",
+  "autor": "Yotam Nachum",
+  "licenca": "CC0"
+ },
+ "por-file-fritas": {
+  "titulo": "File:Gastronomia - File Com Fritas - Indaia - PU1JFC.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Gastronomia_-_File_Com_Fritas_-_Indaia_-_PU1JFC.jpg",
+  "autor": "PU1JFC",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "por-frango-passarinho": {
+  "titulo": "File:Leitoa e frango a passarinho (8468274761).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Leitoa_e_frango_a_passarinho_(8468274761).jpg",
+  "autor": "Christian Benseler",
+  "licenca": "CC BY 2.0"
+ },
+ "por-linguica-torresmo-queijo": {
+  "titulo": "File:Pork rind and pork lard.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Pork_rind_and_pork_lard.jpg",
+  "autor": "Qwertyxp2000",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "por-queijo-empanado": {
+  "titulo": "File:Fried Mac and Cheese Sticks (5862479806).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Fried_Mac_and_Cheese_Sticks_(5862479806).jpg",
+  "autor": "Neil Conway from Oakland, USA",
+  "licenca": "CC BY 2.0"
+ },
+ "por-pastel-camarao": {
+  "titulo": "File:Brazilian pastel.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Brazilian_pastel.jpg",
+  "autor": "BuenosAiresPhotographer",
+  "licenca": "CC BY-SA 2.0"
+ },
+ "por-pastel-siri": {
+  "titulo": "File:Pastel - Brazilian fried pastry.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Pastel_-_Brazilian_fried_pastry.jpg",
+  "autor": "Mauro Cateb",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "por-pastel-carne-queijo": {
+  "titulo": "File:Brazilian pastel.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Brazilian_pastel.jpg",
+  "autor": "BuenosAiresPhotographer",
+  "licenca": "CC BY-SA 2.0"
+ },
+ "por-torresmo-rolo": {
+  "titulo": "File:Seasoned Lechon Belly Roll on Display.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Seasoned_Lechon_Belly_Roll_on_Display.jpg",
+  "autor": "LJamesCPH",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "por-torresminho": {
+  "titulo": "File:Chicharrón en concerto.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Chicharr%C3%B3n_en_concerto.jpg",
+  "autor": "Estevoaei",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "por-file-traira": {
+  "titulo": "File:Fried Fish Fillet with Mayonnaise.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Fried_Fish_Fillet_with_Mayonnaise.jpg",
+  "autor": "Ceeseven",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "por-file-peixe": {
+  "titulo": "File:Pimelodus fur draw.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Pimelodus_fur_draw.jpg",
+  "autor": "André Koehne",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "por-peroa-frito": {
+  "titulo": "File:Seasoned Rice with Whole Fish and Green stew.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Seasoned_Rice_with_Whole_Fish_and_Green_stew.jpg",
+  "autor": "Johnnybam",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "por-camarao-vg": {
+  "titulo": "File:Fried shrimp sandwich with rice and beans.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Fried_shrimp_sandwich_with_rice_and_beans.jpg",
+  "autor": "FranHogan",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "por-moqueca-robalo": {
+  "titulo": "File:Moqueca.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Moqueca.jpg",
+  "autor": "BR",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "bot-carne-sol-feijao": {
+  "titulo": "File:Flickr - Dario Sanches - ROLINHA-ROXA (Columbina talpacoti).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Flickr_-_Dario_Sanches_-_ROLINHA-ROXA_(Columbina_talpacoti).jpg",
+  "autor": "Dario Sanches from SÃO PAULO, BRASIL",
+  "licenca": "CC BY-SA 2.0"
+ },
+ "bot-cudiguim-feijao": {
+  "titulo": "File:Feijão Diverso.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Feij%C3%A3o_Diverso.jpg",
+  "autor": "Márcia Cristina Machado",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "bot-dobradinha": {
+  "titulo": "File:Vienna - Double guitar Paris 1690 - 9606.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Vienna_-_Double_guitar_Paris_1690_-_9606.jpg",
+  "autor": "Jorge Royan",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "bot-moela": {
+  "titulo": "File:Ilha da Moela, Guarujá..JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Ilha_da_Moela,_Guaruj%C3%A1..JPG",
+  "autor": "Silvio Bergamini",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "bot-lingua": {
+  "titulo": "File:(MHNT) Ajuga reptans -plant habit.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:(MHNT)_Ajuga_reptans_-plant_habit.jpg",
+  "autor": "Didier Descouens",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "bot-rabada": {
+  "titulo": "File:KAGISO RABADA (15520328880).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:KAGISO_RABADA_(15520328880).jpg",
+  "autor": "NAPARAZZI",
+  "licenca": "CC BY-SA 2.0"
+ },
+ "bot-costela-porco": {
+  "titulo": "File:Pork ribs (1).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Pork_ribs_(1).jpg",
+  "autor": "Fumikas Sagisavas",
+  "licenca": "CC0"
+ },
+ "bot-lingua-crispy": {
+  "titulo": "File:Estofado de Lengua a la peruana.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Estofado_de_Lengua_a_la_peruana.jpg",
+  "autor": "Prof.lumacorno",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "gua-arroz": {
+  "titulo": "File:A bowl of rice.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:A_bowl_of_rice.jpg",
+  "autor": "Douglas Perkins",
+  "licenca": "CC0"
+ },
+ "gua-farofa": {
+  "titulo": "File:Farofa de cebola.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Farofa_de_cebola.jpg",
+  "autor": "Melsj",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "gua-vinagrete": {
+  "titulo": "File:Vinagrete brasileiro.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Vinagrete_brasileiro.jpg",
+  "autor": "Melsj",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "gua-tropeiro": {
+  "titulo": "File:Feijão tropeiro vegano.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Feij%C3%A3o_tropeiro_vegano.jpg",
+  "autor": "Melsj",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "dom-arroz-rabada": {
+  "titulo": "File:Mignon de veau aux truffes et risotto d'épeautre.JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Mignon_de_veau_aux_truffes_et_risotto_d%27%C3%A9peautre.JPG",
+  "autor": "Marianne Casamance",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "dom-carreteiro": {
+  "titulo": "File:Arroz Carreteiro 1.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Arroz_Carreteiro_1.jpg",
+  "autor": "Marcuskuhl",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "dom-galinha": {
+  "titulo": "File:Polenta fritta da sgranocchiare.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Polenta_fritta_da_sgranocchiare.jpg",
+  "autor": "El Mono Español",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "sob-pudim": {
+  "titulo": "File:Pudim de leite (3544235183).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Pudim_de_leite_(3544235183).jpg",
+  "autor": "Marcelo Träsel from Porto Alegre, Brasil",
+  "licenca": "CC BY-SA 2.0"
+ },
+ "sob-petit-gateau": {
+  "titulo": "File:Petit gâteau.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Petit_g%C3%A2teau.jpg",
+  "autor": "JULIANA ANNUNCIATO",
+  "licenca": "CC0"
+ },
+ "sob-delicia-fv": {
+  "titulo": "File:Panna Cotta with fresh berries (detail).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Panna_Cotta_with_fresh_berries_(detail).jpg",
+  "autor": "Kimberly Vardeman",
+  "licenca": "CC BY 2.0"
+ },
+ "cer-brahma": {
+  "titulo": "File:Beer bottles 2018 G1.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Beer_bottles_2018_G1.jpg",
+  "autor": "George Chernilevsky",
+  "licenca": "Public domain"
+ },
+ "cer-antarctica": {
+  "titulo": "File:Tyskie beer bottle with beer glass, Wikimania 2024 (01).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Tyskie_beer_bottle_with_beer_glass,_Wikimania_2024_(01).jpg",
+  "autor": "Bahnfrend",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "cer-antarctica-original": {
+  "titulo": "File:Lager beer in glass.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Lager_beer_in_glass.jpg",
+  "autor": "Bjarki Sigursveinsson",
+  "licenca": "Public domain"
+ },
+ "cer-heineken": {
+  "titulo": "File:John Habraken, WOBO bottle. An example of reusable packaging, Glasfabriek Leerdam for Heineken, 1963.png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:John_Habraken,_WOBO_bottle._An_example_of_reusable_packaging,_Glasfabriek_Leerdam_for_Heineken,_1963.png",
+  "autor": "Unknown authorUnknown author",
+  "licenca": "CC BY 4.0"
+ },
+ "cer-amstel": {
+  "titulo": "File:Amstel Beer advertisement 1922.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Amstel_Beer_advertisement_1922.jpg",
+  "autor": "Unknown authorUnknown author",
+  "licenca": "Public domain"
+ },
+ "cer-stella": {
+  "titulo": "File:Stella Artois chalice filled.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Stella_Artois_chalice_filled.jpg",
+  "autor": "Anheuser-Busch InBev UK",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "cer-stella-gold": {
+  "titulo": "File:Stella Artois beer glass (2).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Stella_Artois_beer_glass_(2).jpg",
+  "autor": "I would appreciate being notified if you use my work outside Wikimedia.\nDo not copy this image illegally by ignoring the terms of the license below, as it is not in the public domain. If you would like special permission to use, license, or purchase the image please contact me to negotiate terms.\n\nMore of my work can be found in my personal gallery.",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "cer-spaten": {
+  "titulo": "File:Spaten beer.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Spaten_beer.jpg",
+  "autor": "whatleydude",
+  "licenca": "CC BY 2.0"
+ },
+ "cer-corona": {
+  "titulo": "File:Corona Extra with Lime.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Corona_Extra_with_Lime.jpg",
+  "autor": "Uttamstef12",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "cer-heineken-zero": {
+  "titulo": "File:Heineken 0.0.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Heineken_0.0.jpg",
+  "autor": "AhmedMX in",
+  "licenca": "CC0"
+ },
+ "cer-corona-zero": {
+  "titulo": "File:Corona Extra beer bottle (2019).png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Corona_Extra_beer_bottle_(2019).png",
+  "autor": "Bruce The Deus",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "dri-pedra-elefante": {
+  "titulo": "File:Red Spritz.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Red_Spritz.jpg",
+  "autor": "JIP",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "dri-gameleira": {
+  "titulo": "File:Porn star martini cocktail.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Porn_star_martini_cocktail.jpg",
+  "autor": "Ben Sutherland",
+  "licenca": "CC BY 2.0"
+ },
+ "dri-escadaria": {
+  "titulo": "File:June Bug Cocktail.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:June_Bug_Cocktail.jpg",
+  "autor": "Inditer",
+  "licenca": "CC0"
+ },
+ "dri-clericot": {
+  "titulo": "File:Clericot - Puebla.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Clericot_-_Puebla.jpg",
+  "autor": "MX",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "dri-caipivodka": {
+  "titulo": "File:15-09-26-RalfR-WLC-0048.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0048.jpg",
+  "autor": "Ralf Roletschek",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "dri-gin-tonica": {
+  "titulo": "File:Gin and Tonic with ingredients.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Gin_and_Tonic_with_ingredients.jpg",
+  "autor": "NotFromUtrecht",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "dri-caipirinha": {
+  "titulo": "File:15-09-26-RalfR-WLC-0048.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0048.jpg",
+  "autor": "Ralf Roletschek",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "dri-soda-italiana": {
+  "titulo": "File:Strawberry Italian soda.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Strawberry_Italian_soda.jpg",
+  "autor": "Jeff Nelson from Canada",
+  "licenca": "CC BY-SA 2.0"
+ },
+ "dri-moscow-mule": {
+  "titulo": "File:Moscow Mule.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Moscow_Mule.jpg",
+  "autor": "edseloh",
+  "licenca": "CC BY-SA 2.0"
+ },
+ "dri-aperol": {
+  "titulo": "File:Aperol Spritz - Santa Ynez Kitchen - Sarah Stierch.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Aperol_Spritz_-_Santa_Ynez_Kitchen_-_Sarah_Stierch.jpg",
+  "autor": "Missvain",
+  "licenca": "CC BY 4.0"
+ },
+ "dri-pina-colada": {
+  "titulo": "File:Piña Colada.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Pi%C3%B1a_Colada.jpg",
+  "autor": "User Barmix on de.wikipedia",
+  "licenca": "Public domain"
+ },
+ "sa-refrigerante": {
+  "titulo": "File:Glass of Cola.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Glass_of_Cola.jpg",
+  "autor": "Cocktailmarler",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "sa-suco-maracuja": {
+  "titulo": "File:Cocktail of passion fruit juice and watermelon juice in a glass.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Cocktail_of_passion_fruit_juice_and_watermelon_juice_in_a_glass.jpg",
+  "autor": "B722N",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "sa-suco-goiaba": {
+  "titulo": "File:Guava Juice 2025 02.png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Guava_Juice_2025_02.png",
+  "autor": "Guava Juice",
+  "licenca": "CC BY 4.0"
+ },
+ "sa-suco-caju": {
+  "titulo": "File:Suco de abacaxi com caju - pineapple and cashew juice - (30332667533).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Suco_de_abacaxi_com_caju_-_pineapple_and_cashew_juice_-_(30332667533).jpg",
+  "autor": "Fernando Cesar Nox from Jundiaí, Brasil",
+  "licenca": "CC BY 2.0"
+ },
+ "sa-suco-laranja": {
+  "titulo": "File:Orange juice 1 edit1.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Orange_juice_1_edit1.jpg",
+  "autor": "Agency of the United States Department of Agriculture\nEdited Version by: Arad",
+  "licenca": "Public domain"
+ },
+ "beb-agua": {
+  "titulo": "File:Home water filters, water purifiers, and bottled water in India.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Home_water_filters,_water_purifiers,_and_bottled_water_in_India.jpg",
+  "autor": "FacetsOfNonStickPans",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "beb-agua-gas": {
+  "titulo": "File:Sparkling Water with Mint in Glass Cup.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Sparkling_Water_with_Mint_in_Glass_Cup.jpg",
+  "autor": "Tony Webster",
+  "licenca": "CC BY 2.0"
+ },
+ "beb-tonica": {
+  "titulo": "File:Tonic water uv.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Tonic_water_uv.jpg",
+  "autor": "User:Splarka from en:wp",
+  "licenca": "Public domain"
+ },
+ "beb-agua-coco": {
+  "titulo": "File:Coconut water vendor.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Coconut_water_vendor.jpg",
+  "autor": "Wilfredo Rodríguez (Wilfredor)",
+  "licenca": "CC0"
+ },
+ "beb-skol-beats": {
+  "titulo": "File:Ingresso skol beats 2008.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Ingresso_skol_beats_2008.jpg",
+  "autor": "Moretti",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "beb-h2o": {
+  "titulo": "File:7up lithiated lemon soda bottle cap.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:7up_lithiated_lemon_soda_bottle_cap.jpg",
+  "autor": "P3829",
+  "licenca": "CC0"
+ },
+ "beb-red-bull": {
+  "titulo": "File:Red Bull Headquarters 1 (DFdB).JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Red_Bull_Headquarters_1_(DFdB).JPG",
+  "autor": "Dein Freund der Baum",
+  "licenca": "CC BY-SA 3.0"
+ },
+ "beb-gatorade": {
+  "titulo": "File:Gatorade Zero Fruit Punch, Canada (French side), 2026-02-19.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Gatorade_Zero_Fruit_Punch,_Canada_(French_side),_2026-02-19.jpg",
+  "autor": "Chris Woodrich",
+  "licenca": "Public domain"
+ },
+ "dos-whisky": {
+  "titulo": "File:Glencairn Whisky Glass...jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Glencairn_Whisky_Glass...jpg",
+  "autor": "Amiko82",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "dos-vodka": {
+  "titulo": "File:Homemade vodka shot in Baku.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Homemade_vodka_shot_in_Baku.jpg",
+  "autor": "Aykhan Zayedzadeh",
+  "licenca": "CC BY 4.0"
+ },
+ "dos-campari": {
+  "titulo": "File:Bottle of Campari (United States).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Bottle_of_Campari_(United_States).jpg",
+  "autor": "Kenneth C. Zirkel",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "dos-aperol": {
+  "titulo": "File:Aperol 002 2025 06 08.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Aperol_002_2025_06_08.jpg",
+  "autor": "Friedrich Haag",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "dos-vinho": {
+  "titulo": "File:Wine being poured into a glass.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Wine_being_poured_into_a_glass.jpg",
+  "autor": "Fabio Ingrosso",
+  "licenca": "CC BY 2.0"
+ },
+ "dos-gengibre": {
+  "titulo": "File:Ginger Liqueur (4107580498).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Ginger_Liqueur_(4107580498).jpg",
+  "autor": "Veganbaking.net from USA",
+  "licenca": "CC BY-SA 2.0"
+ },
+ "dos-cachaca-piont": {
+  "titulo": "File:Cachaca.JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Cachaca.JPG",
+  "autor": "Tom Tom at German Wikipedia",
+  "licenca": "CC BY-SA 3.0"
+ }
+}
