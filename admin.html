@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Painel do cardápio · Pedra do Elefante</title>
+  <meta name="theme-color" content="#1c1a17">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo__marca">
+      <strong>Painel do cardápio</strong>
+      <span id="topo-nome">Pedra do Elefante</span>
+    </div>
+    <div class="topo__acoes">
+      <a class="topo__link" href="./" target="_blank" rel="noopener">Ver cardápio ↗</a>
+      <button class="topo__link" id="sair" hidden>Sair</button>
+    </div>
+  </header>
+
+  <!-- Login (só com Supabase) -->
+  <section class="entrar" id="tela-entrar" hidden>
+    <form class="entrar__caixa" id="form-entrar">
+      <h1>Entrar no painel</h1>
+      <p>Use o e-mail e a senha cadastrados para o restaurante.</p>
+      <label>E-mail<input type="email" name="email" autocomplete="username" required></label>
+      <label>Senha<input type="password" name="senha" autocomplete="current-password" required></label>
+      <p class="erro" id="erro-entrar" role="alert"></p>
+      <button class="botao" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <main class="painel" id="painel" hidden>
+    <div class="faixa-demo" id="faixa-demo" hidden>
+      <div>
+        <strong>Modo demonstração.</strong>
+        As alterações ficam salvas só neste navegador. Ao conectar o banco de dados, elas valem para todos os clientes.
+      </div>
+      <div class="faixa-demo__acoes">
+        <button class="botao botao--claro" id="baixar-json">Baixar dados</button>
+        <button class="botao botao--claro" id="restaurar">Restaurar original</button>
+      </div>
+    </div>
+
+    <nav class="guias" role="tablist">
+      <button class="guia ativa" role="tab" data-guia="itens" aria-selected="true">Itens</button>
+      <button class="guia" role="tab" data-guia="categorias" aria-selected="false">Categorias</button>
+      <button class="guia" role="tab" data-guia="info" aria-selected="false">Informações</button>
+    </nav>
+
+    <!-- Itens -->
+    <section class="guia-conteudo" id="guia-itens">
+      <div class="ferramentas">
+        <input type="search" id="filtro-texto" placeholder="Buscar item…" aria-label="Buscar item">
+        <select id="filtro-categoria" aria-label="Filtrar por categoria"></select>
+        <button class="botao" id="novo-item">+ Novo item</button>
+      </div>
+      <button class="pendencias" id="pendencias" hidden></button>
+      <div id="lista-itens"></div>
+    </section>
+
+    <!-- Categorias -->
+    <section class="guia-conteudo" id="guia-categorias" hidden>
+      <p class="dica">Arraste a ordem com as setas. Categorias desligadas somem do cardápio.</p>
+      <div id="lista-categorias"></div>
+      <button class="botao botao--escuro" id="nova-categoria">+ Nova categoria</button>
+    </section>
+
+    <!-- Informações do restaurante -->
+    <section class="guia-conteudo" id="guia-info" hidden>
+      <form class="formulario" id="form-info">
+        <label>Nome<input name="nome"></label>
+        <label>Subtítulo<input name="subtitulo"></label>
+        <label>Instagram (sem @)<input name="instagram"></label>
+        <label>WhatsApp (com DDD)<input name="whatsapp" inputmode="tel" placeholder="27 99999-9999"></label>
+        <label>Endereço<input name="endereco"></label>
+        <label>Horário de funcionamento<input name="horario" placeholder="Qui a dom, 11h às 22h"></label>
+        <label>Aviso no rodapé<input name="aviso" placeholder="Imagens ilustrativas"></label>
+        <button class="botao" type="submit">Salvar informações</button>
+      </form>
+    </section>
+  </main>
+
+  <dialog class="editor" id="editor"></dialog>
+  <div class="aviso-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
