@@ -5,29 +5,11 @@
   "autor": "Carly &amp; Art",
   "licenca": "CC BY-SA 2.0"
  },
- "esp-costela-boi": {
-  "titulo": "File:Costela no Fogo.JPG",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Costela_no_Fogo.JPG",
-  "autor": "Julio Cesar Martins",
-  "licenca": "CC BY-SA 3.0"
- },
  "esp-alcatra": {
   "titulo": "File:Churrasco carioca.jpg",
   "pagina": "https://commons.wikimedia.org/wiki/File%3AChurrasco_carioca.jpg",
   "autor": "Leonardo \"Leguas\" Carvalho",
   "licenca": "CC BY-SA 2.5"
- },
- "esp-picanha": {
-  "titulo": "File:Picanha.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Picanha.jpg",
-  "autor": "\"Alexandre M. Plácido\"",
-  "licenca": "Public domain"
- },
- "esp-costela-carneiro": {
-  "titulo": "File:Kuzu kaburga grilled.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Kuzu_kaburga_grilled.jpg",
-  "autor": "E4024",
-  "licenca": "CC BY-SA 4.0"
  },
  "esp-carne-porco": {
   "titulo": "File:DZ3 1142 Charred and sticky pork skewers sizzling fresh off the grill - street-food style satay from Rayong Thailand.jpg",
@@ -71,30 +53,6 @@
   "autor": "Christian Benseler",
   "licenca": "CC BY 2.0"
  },
- "por-queijo-empanado": {
-  "titulo": "File:Fried Mac and Cheese Sticks (5862479806).jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Fried_Mac_and_Cheese_Sticks_(5862479806).jpg",
-  "autor": "Neil Conway from Oakland, USA",
-  "licenca": "CC BY 2.0"
- },
- "por-pastel-camarao": {
-  "titulo": "File:Brazilian pastel.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Brazilian_pastel.jpg",
-  "autor": "BuenosAiresPhotographer",
-  "licenca": "CC BY-SA 2.0"
- },
- "por-pastel-siri": {
-  "titulo": "File:Pastel - Brazilian fried pastry.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Pastel_-_Brazilian_fried_pastry.jpg",
-  "autor": "Mauro Cateb",
-  "licenca": "CC BY-SA 4.0"
- },
- "por-pastel-carne-queijo": {
-  "titulo": "File:Brazilian pastel.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Brazilian_pastel.jpg",
-  "autor": "BuenosAiresPhotographer",
-  "licenca": "CC BY-SA 2.0"
- },
  "por-peroa-frito": {
   "titulo": "File:Seasoned Rice with Whole Fish and Green stew.jpg",
   "pagina": "https://commons.wikimedia.org/wiki/File:Seasoned_Rice_with_Whole_Fish_and_Green_stew.jpg",
@@ -119,12 +77,6 @@
   "autor": "Ceeseven",
   "licenca": "CC BY-SA 4.0"
  },
- "bot-costela-porco": {
-  "titulo": "File:Pork ribs on a smoker grill.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Pork_ribs_on_a_smoker_grill.jpg",
-  "autor": "Gatorfan252525",
-  "licenca": "CC BY-SA 4.0"
- },
  "gua-arroz": {
   "titulo": "File:A bowl of rice.jpg",
   "pagina": "https://commons.wikimedia.org/wiki/File:A_bowl_of_rice.jpg",
@@ -140,12 +92,6 @@
  "gua-vinagrete": {
   "titulo": "File:Vinagrete brasileiro.jpg",
   "pagina": "https://commons.wikimedia.org/wiki/File:Vinagrete_brasileiro.jpg",
-  "autor": "Melsj",
-  "licenca": "CC BY-SA 4.0"
- },
- "gua-tropeiro": {
-  "titulo": "File:Feijão tropeiro vegano.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Feij%C3%A3o_tropeiro_vegano.jpg",
   "autor": "Melsj",
   "licenca": "CC BY-SA 4.0"
  },
