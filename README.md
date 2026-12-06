@@ -16,6 +16,14 @@ Ele vem com um painel para o dono atualizar preços, fotos e disponibilidade soz
 - Busca sem acento ("acai" encontra "açaí").
 - Funciona como app (PWA): dá para "Adicionar à tela inicial" e abre rápido mesmo com sinal fraco.
 
+**Pedido direto para o garçom (`garcom.html`)**
+- Cada mesa tem um QR code com o número dela (`…/?mesa=12`).
+- O cliente monta o pedido na "Minha mesa", confere e toca em **Enviar pedido ao garçom**.
+- O pedido chega na hora no celular de todos os garçons, com som e vibração. Quem tocar em
+  **Peguei** assume, e os outros veem quem está cuidando. Depois, **Entregue**.
+- O cliente acompanha na tela dele: enviado, "João recebeu · a caminho", entregue.
+- Sem o Firebase ligado, o mesmo botão envia o pedido pelo WhatsApp do restaurante.
+
 **Para o dono (`admin.html`)**
 - Mudar preço direto na lista, sem abrir nada.
 - Marcar item como esgotado ou disponível com um toque.
@@ -56,6 +64,24 @@ Para valer de verdade, conecte o Supabase:
 
 Qualquer pessoa pode ler o cardápio, mas só quem está em `administradores` consegue alterar
 (regras de RLS em `supabase/schema.sql`).
+
+### Pedidos pelo Firebase
+
+1. Crie um projeto no [Firebase](https://console.firebase.google.com) (plano gratuito Spark).
+2. **Firestore Database** > Criar banco > local `southamerica-east1` (São Paulo), modo produção.
+3. Em **Regras**, cole `firebase/firestore.rules` e publique.
+4. **Authentication** > Método de login > ative **E-mail/senha**. Em **Users**, crie um usuário
+   para cada garçom (ou um usuário só para a equipe). Em Configurações, desligue o cadastro
+   público ("User account management: Enable create").
+5. No Firestore, crie a coleção `equipe` com um documento para cada usuário: o ID do documento
+   é o **UID** do usuário (aparece em Authentication > Users); o conteúdo pode ser `nome: "João"`.
+6. Em **Configurações do projeto** > Seus apps > Web, registre um app e copie o `firebaseConfig`
+   para `js/config.js` (`FIREBASE_CONFIG`).
+
+Os garçons abrem `garcom.html`, entram com e-mail e senha, digitam o nome e deixam a tela aberta.
+
+Para testar sem Firebase, abra o cardápio e o painel com `?demo=1` no mesmo aparelho
+(em `localhost` o modo de teste já vem ligado).
 
 ## Publicar
 
@@ -98,11 +124,15 @@ python3 scripts/fotos_casa.py bot-rabada=rabada.jpg por-torresminho=torresmo.jpg
 ```
 index.html            cardápio público
 admin.html            painel do dono
+garcom.html           painel do garçom (pedidos das mesas)
 css/                  estilos (base, cardápio, painel)
 js/app.js             lógica do cardápio e da "Minha mesa"
 js/admin.js           lógica do painel
 js/dados.js           leitura e gravação (Supabase ou modo demonstração)
-js/config.js          conexão com o Supabase
+js/pedidos.js         envio e acompanhamento dos pedidos (Firebase, teste ou WhatsApp)
+js/garcom.js          lógica do painel do garçom
+js/config.js          conexão com o banco de dados (Supabase / Firebase)
+firebase/             regras de segurança do Firestore
 data/                 cardápio e créditos das fotos
 img/                  ícones e fotos dos itens
 supabase/             esquema do banco e dados iniciais

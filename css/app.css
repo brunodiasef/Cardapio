@@ -319,6 +319,40 @@
 .mesa-acoes { display: grid; gap: 10px; }
 .mesa-nota { margin: 12px 0 0; font-size: 12px; text-align: center; color: var(--tinta-suave); }
 
+.mesa-grupo { margin: 18px 0 4px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-suave); }
+.mesa-item__nome b { color: var(--brasa); }
+.pedido-enviado { margin-top: 10px; }
+.pedido-enviado .mesa-lista { margin-bottom: 6px; }
+.status {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 0; padding: 10px 14px; border-radius: var(--raio-p);
+  background: #fff4d6; color: #7a5300; font-size: 14px; font-weight: 600;
+}
+.status small { font-weight: 500; opacity: 0.8; }
+.status::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.status small { margin-left: auto; }
+.status--novo::before { animation: piscar 1.2s ease-in-out infinite; }
+.status--recebido { background: #e3efe0; color: #2f5a26; }
+.status--entregue, .status--whatsapp { background: var(--papel-2); color: var(--tinta-suave); }
+.status--cancelado { background: #f6dcd9; color: #8a2a22; }
+@keyframes piscar { 50% { opacity: 0.25; } }
+.limpar { justify-self: center; margin-top: 4px; font-size: 14px; color: var(--tinta-suave); }
+
+.campo-mesa, .campo-obs { display: grid; gap: 6px; margin-bottom: 14px; font-size: 14px; font-weight: 600; }
+.campo-mesa input, .campo-obs textarea {
+  width: 100%; min-height: 50px; padding: 10px 14px; border: 1px solid var(--linha); border-radius: var(--raio-p);
+  background: #fff; font-weight: 400;
+}
+.campo-mesa input { max-width: 140px; font-size: 22px; font-weight: 700; }
+.campo-obs textarea { resize: vertical; }
+.confirmar-lista { list-style: none; margin: 0 0 14px; padding: 4px 14px; border-radius: var(--raio-p); background: #fff; }
+.confirmar-lista li { display: flex; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--linha); }
+.confirmar-lista li:last-child { border-bottom: 0; }
+.confirmar-lista b { color: var(--brasa); min-width: 2em; }
+.confirmar-lista span:nth-child(2) { flex: 1; }
+.confirmar-lista small { color: var(--tinta-suave); }
+.confirmar-total { margin-bottom: 16px; }
+
 /* Tela para o garçom */
 .garcom {
   width: 100%; height: 100%; max-width: none; max-height: none; margin: 0;

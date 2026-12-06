@@ -1,5 +1,6 @@
 import { fonte } from "./dados.js";
 import { dinheiro, esc, normalizar, precosValidos, SELOS } from "./util.js";
+import { pedidos, modo as modoPedidos, STATUS, linkWhatsApp } from "./pedidos.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 
@@ -13,12 +14,18 @@ const estado = {
 
 /* ================= Mesa (comanda pessoal) ================= */
 
+const VALIDADE_MESA = 12 * 3600e3; // a comanda some sozinha depois de 12 horas
+
 function carregarMesa() {
+  const vazia = { itens: [], taxa: true, pessoas: 1, pedidos: [], numero: null, inicio: null };
   try {
     const m = JSON.parse(localStorage.getItem("cardapio:mesa"));
-    if (m && Array.isArray(m.itens)) return { taxa: true, pessoas: 1, ...m };
+    if (m && Array.isArray(m.itens)) {
+      if (m.inicio && Date.now() - m.inicio > VALIDADE_MESA) return { ...vazia, taxa: m.taxa ?? true };
+      return { ...vazia, ...m, pedidos: m.pedidos || [] };
+    }
   } catch {}
-  return { itens: [], taxa: true, pessoas: 1 };
+  return vazia;
 }
 
 function salvarMesa() {
@@ -28,20 +35,39 @@ function salvarMesa() {
 
 function adicionarNaMesa(item, preco, qtd = 1) {
   const chave = `${item.id}|${preco.rotulo}`;
-  const existente = estado.mesa.itens.find((l) => l.chave === chave);
+  // Itens já enviados ficam fechados; o mesmo prato pedido de novo vira uma linha nova
+  const existente = estado.mesa.itens.find((l) => l.chave === chave && !l.pedido);
   if (existente) existente.qtd += qtd;
   else estado.mesa.itens.push({ chave, id: item.id, nome: item.nome, rotulo: preco.rotulo, valor: Number(preco.valor), foto: item.foto, qtd });
+  if (!estado.mesa.inicio) estado.mesa.inicio = Date.now();
   salvarMesa();
   const botao = $("#mesa-botao");
   botao.classList.remove("pulo"); void botao.offsetWidth; botao.classList.add("pulo");
   aviso(`${qtd}× ${item.nome} na sua mesa`);
 }
 
-function contasMesa() {
-  const subtotal = estado.mesa.itens.reduce((s, l) => s + l.valor * l.qtd, 0);
+/* Acompanha o status dos pedidos enviados (garçom recebeu, entregou) */
+const assinaturas = {};
+function acompanharPedido(p) {
+  if (modoPedidos === "whatsapp" || assinaturas[p.id] || !["novo", "recebido"].includes(p.status)) return;
+  assinaturas[p.id] = pedidos.acompanhar(p.id, (doc) => {
+    if (!doc || (doc.status === p.status && doc.garcom === p.garcom)) return;
+    p.status = doc.status;
+    p.garcom = doc.garcom || "";
+    salvarMesa();
+    if (p.status === "recebido") aviso(`${p.garcom || "O garçom"} recebeu seu pedido 👍`);
+    if (p.status === "entregue" || p.status === "cancelado") {
+      assinaturas[p.id].then((parar) => parar?.());
+    }
+    redesenharMesa?.();
+  }).catch(() => { delete assinaturas[p.id]; });
+}
+
+function contasMesa(linhas = estado.mesa.itens) {
+  const subtotal = linhas.reduce((s, l) => s + l.valor * l.qtd, 0);
   const taxa = estado.mesa.taxa ? subtotal * 0.1 : 0;
   const total = subtotal + taxa;
-  const qtd = estado.mesa.itens.reduce((s, l) => s + l.qtd, 0);
+  const qtd = linhas.reduce((s, l) => s + l.qtd, 0);
   return { subtotal, taxa, total, qtd, porPessoa: total / Math.max(1, estado.mesa.pessoas) };
 }
 
@@ -311,34 +337,90 @@ function abrirItem(id) {
 
 /* ================= Folha da mesa ================= */
 
+let redesenharMesa = null;
+
+function linhaMesa(l, i, editavel) {
+  const icone = estado.categoriasPorId[estado.itensPorId[l.id]?.categoria]?.icone || "🍽️";
+  return `
+    <li class="mesa-item">
+      <img src="${esc(l.foto)}" alt="" loading="lazy" data-icone="${esc(icone)}">
+      <div class="mesa-item__info">
+        <p class="mesa-item__nome">${editavel ? "" : `<b>${l.qtd}×</b> `}${esc(l.nome)}</p>
+        <p class="mesa-item__sub">${esc(l.rotulo)} · ${dinheiro(l.valor)}</p>
+      </div>
+      ${editavel ? `
+      <div class="contador">
+        <button data-linha="${i}" data-delta="-1" aria-label="Diminuir ${esc(l.nome)}">−</button>
+        <output>${l.qtd}</output>
+        <button data-linha="${i}" data-delta="1" aria-label="Aumentar ${esc(l.nome)}">+</button>
+      </div>` : ""}
+    </li>`;
+}
+
+function textoStatus(p) {
+  if (p.status === "recebido" && p.garcom) return `${p.garcom} recebeu · a caminho`;
+  return STATUS[p.status] || p.status;
+}
+
 function abrirMesa() {
   const d = $("#folha-mesa");
+  const restaurante = estado.dados.restaurante;
+  const podeEnviar = modoPedidos !== "whatsapp" || !!(restaurante.whatsapp || "").replace(/\D/g, "");
+  let etapa = "lista";
+
   const desenhar = () => {
-    const { subtotal, taxa, total, porPessoa } = contasMesa();
     const linhas = estado.mesa.itens;
     if (!linhas.length) { d.close(); return; }
+    const pendentes = linhas.map((l, i) => [l, i]).filter(([l]) => !l.pedido);
+    const numero = estado.mesa.numero;
+
+    if (etapa === "confirmar" && pendentes.length) {
+      const { subtotal } = contasMesa(pendentes.map(([l]) => l));
+      d.innerHTML = `
+        <button class="folha__fechar" data-fechar aria-label="Fechar">✕</button>
+        <div class="folha__corpo">
+          <h2 class="folha__titulo" id="mesa-titulo">Confirmar pedido</h2>
+          <p class="folha__desc">${modoPedidos === "whatsapp" ? "O pedido abre no WhatsApp do restaurante. É só tocar em enviar." : "O pedido vai direto para o celular dos garçons."}</p>
+          <label class="campo-mesa">Número da mesa
+            <input type="number" inputmode="numeric" min="1" max="300" data-numero value="${numero || ""}" placeholder="Ex.: 12" required>
+          </label>
+          <ul class="confirmar-lista">
+            ${pendentes.map(([l]) => `<li><b>${l.qtd}×</b> <span>${esc(l.nome)} <small>${esc(l.rotulo)}</small></span> <span>${dinheiro(l.valor * l.qtd)}</span></li>`).join("")}
+          </ul>
+          <label class="campo-obs">Observação (opcional)
+            <textarea data-obs maxlength="200" rows="2" placeholder="Ex.: picanha ao ponto, sem cebola"></textarea>
+          </label>
+          <div class="resumo__linha resumo__linha--total confirmar-total"><span>Este pedido</span><span>${dinheiro(subtotal)}</span></div>
+          <div class="mesa-acoes">
+            <button class="botao" data-confirmar>${modoPedidos === "whatsapp" ? "Enviar pelo WhatsApp" : "Enviar para o garçom"}</button>
+            <button class="botao botao--claro" data-voltar>Voltar</button>
+          </div>
+        </div>`;
+      return;
+    }
+    etapa = "lista";
+
+    const { subtotal, taxa, total, porPessoa } = contasMesa();
+    const enviados = estado.mesa.pedidos
+      .map((p) => ({ p, itens: linhas.filter((l) => l.pedido === p.id) }))
+      .filter((g) => g.itens.length);
     d.innerHTML = `
       <button class="folha__fechar" data-fechar aria-label="Fechar">✕</button>
       <div class="folha__corpo">
-        <h2 class="folha__titulo" id="mesa-titulo">Minha mesa</h2>
-        <p class="folha__desc">Monte o pedido e veja quanto vai dar antes de chamar o garçom.</p>
-        <ul class="mesa-lista">
-          ${linhas.map((l, i) => `
-            <li class="mesa-item">
-              <img src="${esc(l.foto)}" alt="" loading="lazy" data-icone="${esc(estado.categoriasPorId[estado.itensPorId[l.id]?.categoria]?.icone || "🍽️")}">
-              <div class="mesa-item__info">
-                <p class="mesa-item__nome">${esc(l.nome)}</p>
-                <p class="mesa-item__sub">${esc(l.rotulo)} · ${dinheiro(l.valor)}</p>
-              </div>
-              <div class="contador">
-                <button data-linha="${i}" data-delta="-1" aria-label="Diminuir ${esc(l.nome)}">−</button>
-                <output>${l.qtd}</output>
-                <button data-linha="${i}" data-delta="1" aria-label="Aumentar ${esc(l.nome)}">+</button>
-              </div>
-            </li>`).join("")}
-        </ul>
+        <h2 class="folha__titulo" id="mesa-titulo">${numero ? `Mesa ${numero}` : "Minha mesa"}</h2>
+        <p class="folha__desc">${pendentes.length ? "Confira o pedido e envie para o garçom." : "Acompanhe seus pedidos e o total da mesa."}</p>
+        ${pendentes.length ? `
+          <h3 class="mesa-grupo">Para pedir</h3>
+          <ul class="mesa-lista">${pendentes.map(([l, i]) => linhaMesa(l, i, true)).join("")}</ul>` : ""}
+        ${enviados.length ? `
+          <h3 class="mesa-grupo">Já pedido</h3>
+          ${enviados.map(({ p, itens }) => `
+            <div class="pedido-enviado">
+              <p class="status status--${esc(p.status)}">${esc(textoStatus(p))}<small>${new Date(p.hora).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</small></p>
+              <ul class="mesa-lista">${itens.map((l) => linhaMesa(l, 0, false)).join("")}</ul>
+            </div>`).join("")}` : ""}
         <div class="resumo">
-          <div class="resumo__linha"><span>Subtotal</span><span>${dinheiro(subtotal)}</span></div>
+          <div class="resumo__linha"><span>Subtotal da mesa</span><span>${dinheiro(subtotal)}</span></div>
           <div class="resumo__linha">
             <label><input type="checkbox" data-taxa ${estado.mesa.taxa ? "checked" : ""}> Serviço (10%)</label>
             <span>${dinheiro(taxa)}</span>
@@ -356,12 +438,56 @@ function abrirMesa() {
           </div>
         </div>
         <div class="mesa-acoes">
-          <button class="botao" data-garcom>Mostrar pedido ao garçom</button>
-          <button class="botao botao--claro" data-limpar>Limpar mesa</button>
+          ${pendentes.length && podeEnviar ? `<button class="botao" data-enviar>${modoPedidos === "whatsapp" ? "Enviar pedido pelo WhatsApp" : "Enviar pedido ao garçom"}</button>` : ""}
+          ${pendentes.length ? `<button class="botao ${podeEnviar ? "botao--claro" : ""}" data-garcom>Mostrar na tela ao garçom</button>` : ""}
+          <button class="link limpar" data-limpar>Limpar mesa</button>
         </div>
-        <p class="mesa-nota">Esta lista fica só no seu celular. O pedido é feito com o garçom.</p>
+        <p class="mesa-nota">${modoPedidos === "whatsapp" ? "O total é uma estimativa. A conta oficial é fechada com o garçom." : "O pedido chega na hora para os garçons. O total é uma estimativa; a conta oficial é fechada com o garçom."}</p>
       </div>`;
   };
+
+  async function enviar(botao) {
+    const campo = d.querySelector("[data-numero]");
+    const numero = parseInt(campo.value, 10);
+    if (!(numero >= 1 && numero <= 300)) { campo.focus(); aviso("Informe o número da mesa"); return; }
+    estado.mesa.numero = numero;
+    const pendentes = estado.mesa.itens.filter((l) => !l.pedido);
+    const pedido = {
+      mesa: numero,
+      itens: pendentes.map((l) => ({ id: l.id, nome: l.nome, rotulo: l.rotulo, qtd: l.qtd, valor: l.valor })),
+      obs: d.querySelector("[data-obs]").value.trim().slice(0, 200),
+      total: contasMesa(pendentes).subtotal,
+    };
+    let id, status;
+    if (modoPedidos === "whatsapp") {
+      window.open(linkWhatsApp(estado.dados.restaurante.whatsapp, pedido, dinheiro), "_blank");
+      id = `wa-${Date.now()}`;
+      status = "whatsapp";
+    } else {
+      botao.disabled = true;
+      botao.textContent = "Enviando…";
+      try {
+        id = await pedidos.enviar(pedido);
+        status = "novo";
+      } catch (erro) {
+        console.error(erro);
+        botao.disabled = false;
+        botao.textContent = "Tentar de novo";
+        aviso("Não foi possível enviar. Verifique a internet ou chame o garçom.");
+        return;
+      }
+    }
+    pendentes.forEach((l) => (l.pedido = id));
+    const p = { id, status, garcom: "", hora: Date.now() };
+    estado.mesa.pedidos.unshift(p);
+    salvarMesa();
+    acompanharPedido(p);
+    etapa = "lista";
+    desenhar();
+    d.querySelector(".folha__corpo")?.scrollIntoView({ block: "start" });
+    aviso(modoPedidos === "whatsapp" ? "Pedido pronto no WhatsApp" : "Pedido enviado! ✓");
+  }
+
   d.onclick = (e) => {
     if (e.target === d || e.target.closest("[data-fechar]")) return d.close();
     const b = e.target.closest("button");
@@ -373,11 +499,19 @@ function abrirMesa() {
     } else if (b.dataset.pessoas) {
       estado.mesa.pessoas = Math.max(1, Math.min(30, estado.mesa.pessoas + Number(b.dataset.pessoas)));
     } else if (b.hasAttribute("data-limpar")) {
-      if (!confirm("Limpar todos os itens da sua mesa?")) return;
+      if (!confirm("Limpar a mesa? Os itens e pedidos somem desta tela (o que já foi enviado continua com o garçom).")) return;
       estado.mesa.itens = [];
+      estado.mesa.pedidos = [];
       estado.mesa.pessoas = 1;
+      estado.mesa.inicio = null;
     } else if (b.hasAttribute("data-garcom")) {
       return mostrarAoGarcom();
+    } else if (b.hasAttribute("data-enviar")) {
+      etapa = "confirmar";
+    } else if (b.hasAttribute("data-voltar")) {
+      etapa = "lista";
+    } else if (b.hasAttribute("data-confirmar")) {
+      return enviar(b);
     } else return;
     salvarMesa();
     desenhar();
@@ -385,17 +519,21 @@ function abrirMesa() {
   d.onchange = (e) => {
     if (e.target.matches("[data-taxa]")) { estado.mesa.taxa = e.target.checked; salvarMesa(); desenhar(); }
   };
+  d.onclose = () => { redesenharMesa = null; };
+  redesenharMesa = () => { if (etapa === "lista") desenhar(); };
   desenhar();
   abrirFolha(d);
 }
 
 function mostrarAoGarcom() {
   const d = $("#tela-garcom");
-  const { total } = contasMesa();
+  const pendentes = estado.mesa.itens.filter((l) => !l.pedido);
+  const linhas = pendentes.length ? pendentes : estado.mesa.itens;
+  const { total } = contasMesa(linhas);
   d.innerHTML = `
-    <h2>Pedido</h2>
+    <h2>Pedido${estado.mesa.numero ? ` · Mesa ${estado.mesa.numero}` : ""}</h2>
     <p>Mostre esta tela ao garçom.</p>
-    <ul>${estado.mesa.itens.map((l) => `<li><b>${l.qtd}×</b><span>${esc(l.nome)}<small>${esc(l.rotulo)}</small></span></li>`).join("")}</ul>
+    <ul>${linhas.map((l) => `<li><b>${l.qtd}×</b><span>${esc(l.nome)}<small>${esc(l.rotulo)}</small></span></li>`).join("")}</ul>
     <div class="garcom__total">Total estimado: ${dinheiro(total)}</div>
     <button class="botao" data-voltar style="width:100%">Voltar ao cardápio</button>`;
   d.onclick = (e) => { if (e.target.closest("[data-voltar]")) d.close(); };
@@ -503,8 +641,12 @@ async function iniciar() {
   atualizarBotaoMesa();
 
   // Mantém os itens da mesa com nome/preço atualizados e remove os que saíram do cardápio
-  estado.mesa.itens = estado.mesa.itens.filter((l) => estado.itensPorId[l.id]);
+  estado.mesa.itens = estado.mesa.itens.filter((l) => l.pedido || estado.itensPorId[l.id]);
+  // QR code da mesa: ?mesa=12
+  const numeroMesa = parseInt(new URLSearchParams(location.search).get("mesa"), 10);
+  if (numeroMesa >= 1 && numeroMesa <= 300) estado.mesa.numero = numeroMesa;
   salvarMesa();
+  estado.mesa.pedidos.forEach(acompanharPedido);
 }
 
 iniciar();

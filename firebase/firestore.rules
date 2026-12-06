@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// Regras do Firestore para os pedidos das mesas.
+// Cole este conteúdo em Firebase > Firestore Database > Regras e publique.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // Garçons e dono: quem tem um documento em equipe/{uid}.
+    function daEquipe() {
+      return request.auth != null && exists(/databases/$(db)/documents/equipe/$(request.auth.uid));
+    }
+
+    match /pedidos/{id} {
+      // O cliente acompanha só o próprio pedido (precisa saber o id, que é aleatório).
+      allow get: if true;
+      // Só a equipe vê a lista de pedidos.
+      allow list: if daEquipe();
+
+      // Qualquer cliente pode enviar um pedido, desde que no formato certo.
+      allow create: if request.resource.data.keys().hasOnly(['mesa', 'itens', 'obs', 'total', 'status', 'garcom', 'criado'])
+        && request.resource.data.mesa is int
+        && request.resource.data.mesa >= 1 && request.resource.data.mesa <= 300
+        && request.resource.data.itens is list
+        && request.resource.data.itens.size() > 0 && request.resource.data.itens.size() <= 40
+        && request.resource.data.obs is string && request.resource.data.obs.size() <= 200
+        && request.resource.data.total is number
+        && request.resource.data.status == 'novo'
+        && request.resource.data.garcom == ''
+        && request.resource.data.criado == request.time;
+
+      // A equipe só muda o status e quem pegou.
+      allow update: if daEquipe()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'garcom'])
+        && request.resource.data.status in ['novo', 'recebido', 'entregue', 'cancelado'];
+
+      allow delete: if false;
+    }
+
+    // Lista da equipe: criada à mão no console do Firebase.
+    match /equipe/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}
