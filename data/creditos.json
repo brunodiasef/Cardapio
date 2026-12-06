@@ -1,9 +1,9 @@
 {
  "esp-carne-de-sol": {
-  "titulo": "File:Embutidos en una carniceria del Mercado Municipal de Sao Paulo.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Embutidos_en_una_carniceria_del_Mercado_Municipal_de_Sao_Paulo.jpg",
-  "autor": "Wilfredo Rodríguez (Wilfredor)",
-  "licenca": "CC BY-SA 4.0"
+  "titulo": "File:Anticuchos - Grilled Beef Heart skewers.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Anticuchos_-_Grilled_Beef_Heart_skewers.jpg",
+  "autor": "Carly &amp; Art",
+  "licenca": "CC BY-SA 2.0"
  },
  "esp-costela-boi": {
   "titulo": "File:Costela no Fogo.JPG",
@@ -120,9 +120,9 @@
   "licenca": "CC BY-SA 4.0"
  },
  "por-file-peixe": {
-  "titulo": "File:Pimelodus fur draw.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Pimelodus_fur_draw.jpg",
-  "autor": "André Koehne",
+  "titulo": "File:Fish and chips plate with peas.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_plate_with_peas.jpg",
+  "autor": "Grendelkhan",
   "licenca": "CC BY-SA 4.0"
  },
  "por-peroa-frito": {
@@ -155,12 +155,6 @@
   "autor": "إيان",
   "licenca": "CC BY-SA 4.0"
  },
- "bot-dobradinha": {
-  "titulo": "File:Vienna - Double guitar Paris 1690 - 9606.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Vienna_-_Double_guitar_Paris_1690_-_9606.jpg",
-  "autor": "Jorge Royan",
-  "licenca": "CC BY-SA 3.0"
- },
  "bot-moela": {
   "titulo": "File:09481jfCuisine Foods Fruits Philippines Baliuag Bulacanfvf 09.jpg",
   "pagina": "https://commons.wikimedia.org/wiki/File%3A09481jfCuisine_Foods_Fruits_Philippines_Baliuag_Bulacanfvf_09.jpg",
@@ -168,22 +162,22 @@
   "licenca": "CC0"
  },
  "bot-lingua": {
-  "titulo": "File:(MHNT) Ajuga reptans -plant habit.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:(MHNT)_Ajuga_reptans_-plant_habit.jpg",
-  "autor": "Didier Descouens",
+  "titulo": "File:Braised Beef Tongue with Spaghetti.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Braised_Beef_Tongue_with_Spaghetti.jpg",
+  "autor": "Ceeseven",
   "licenca": "CC BY-SA 4.0"
  },
  "bot-rabada": {
-  "titulo": "File:KAGISO RABADA (15520328880).jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:KAGISO_RABADA_(15520328880).jpg",
-  "autor": "NAPARAZZI",
-  "licenca": "CC BY-SA 2.0"
+  "titulo": "File:Oxtail stew, mashed potato and broccoli (36249955535).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Oxtail_stew,_mashed_potato_and_broccoli_(36249955535).jpg",
+  "autor": "CharmaineZoe's Marvelous Melange from England",
+  "licenca": "CC BY 2.0"
  },
  "bot-costela-porco": {
-  "titulo": "File:Pork ribs (1).jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Pork_ribs_(1).jpg",
-  "autor": "Fumikas Sagisavas",
-  "licenca": "CC0"
+  "titulo": "File:Pork ribs on a smoker grill.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Pork_ribs_on_a_smoker_grill.jpg",
+  "autor": "Gatorfan252525",
+  "licenca": "CC BY-SA 4.0"
  },
  "bot-lingua-crispy": {
   "titulo": "File:Estofado de Lengua a la peruana.jpg",
@@ -222,9 +216,9 @@
   "licenca": "CC BY-SA 4.0"
  },
  "dom-carreteiro": {
-  "titulo": "File:Arroz Carreteiro 1.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Arroz_Carreteiro_1.jpg",
-  "autor": "Marcuskuhl",
+  "titulo": "File:Arroz Carreteiro.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Arroz_Carreteiro.jpg",
+  "autor": "Rayane Mara",
   "licenca": "CC BY-SA 4.0"
  },
  "dom-galinha": {
@@ -252,22 +246,22 @@
   "licenca": "CC BY 2.0"
  },
  "cer-brahma": {
-  "titulo": "File:Beer bottles 2018 G1.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Beer_bottles_2018_G1.jpg",
-  "autor": "George Chernilevsky",
+  "titulo": "File:Beer in glass close up.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Beer_in_glass_close_up.jpg",
+  "autor": "Public Domain Images",
   "licenca": "Public domain"
  },
  "cer-antarctica": {
-  "titulo": "File:Tyskie beer bottle with beer glass, Wikimania 2024 (01).jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Tyskie_beer_bottle_with_beer_glass,_Wikimania_2024_(01).jpg",
-  "autor": "Bahnfrend",
+  "titulo": "File:Von Trapp beer glass with beer 2021 001.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Von_Trapp_beer_glass_with_beer_2021_001.jpg",
+  "autor": "Adam S. Keck",
   "licenca": "CC BY-SA 4.0"
  },
  "cer-antarctica-original": {
-  "titulo": "File:Lager beer in glass.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Lager_beer_in_glass.jpg",
-  "autor": "Bjarki Sigursveinsson",
-  "licenca": "Public domain"
+  "titulo": "File:Beer and pizza on display in a restaurant on a rustic table with focus on the glass of beer.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Beer_and_pizza_on_display_in_a_restaurant_on_a_rustic_table_with_focus_on_the_glass_of_beer.jpg",
+  "autor": "Nenad Stojkovic",
+  "licenca": "CC BY 2.0"
  },
  "cer-heineken": {
   "titulo": "File:John Habraken, WOBO bottle. An example of reusable packaging, Glasfabriek Leerdam for Heineken, 1963.png",
@@ -276,10 +270,10 @@
   "licenca": "CC BY 4.0"
  },
  "cer-amstel": {
-  "titulo": "File:Amstel Beer advertisement 1922.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Amstel_Beer_advertisement_1922.jpg",
-  "autor": "Unknown authorUnknown author",
-  "licenca": "Public domain"
+  "titulo": "File:Dingo Lager can and glass, 2022.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Dingo_Lager_can_and_glass,_2022.jpg",
+  "autor": "Chris Olszewski",
+  "licenca": "CC BY-SA 4.0"
  },
  "cer-stella": {
   "titulo": "File:Stella Artois chalice filled.jpg",
@@ -288,9 +282,9 @@
   "licenca": "CC BY-SA 3.0"
  },
  "cer-stella-gold": {
-  "titulo": "File:Stella Artois beer glass (2).jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Stella_Artois_beer_glass_(2).jpg",
-  "autor": "I would appreciate being notified if you use my work outside Wikimedia.\nDo not copy this image illegally by ignoring the terms of the license below, as it is not in the public domain. If you would like special permission to use, license, or purchase the image please contact me to negotiate terms.\n\nMore of my work can be found in my personal gallery.",
+  "titulo": "File:Stella Artois chalice filled.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Stella_Artois_chalice_filled.jpg",
+  "autor": "Anheuser-Busch InBev UK",
   "licenca": "CC BY-SA 3.0"
  },
  "cer-spaten": {
@@ -336,10 +330,10 @@
   "licenca": "CC0"
  },
  "dri-clericot": {
-  "titulo": "File:Clericot - Puebla.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Clericot_-_Puebla.jpg",
-  "autor": "MX",
-  "licenca": "CC BY-SA 4.0"
+  "titulo": "File:Sangria 001.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Sangria_001.jpg",
+  "autor": "Arnaud 25",
+  "licenca": "CC BY-SA 3.0"
  },
  "dri-caipivodka": {
   "titulo": "File:15-09-26-RalfR-WLC-0048.jpg",
@@ -395,12 +389,6 @@
   "autor": "B722N",
   "licenca": "CC BY-SA 4.0"
  },
- "sa-suco-goiaba": {
-  "titulo": "File:Guava Juice 2025 02.png",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Guava_Juice_2025_02.png",
-  "autor": "Guava Juice",
-  "licenca": "CC BY 4.0"
- },
  "sa-suco-caju": {
   "titulo": "File:Suco de abacaxi com caju - pineapple and cashew juice - (30332667533).jpg",
   "pagina": "https://commons.wikimedia.org/wiki/File:Suco_de_abacaxi_com_caju_-_pineapple_and_cashew_juice_-_(30332667533).jpg",
@@ -412,12 +400,6 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Orange_juice_1_edit1.jpg",
   "autor": "Agency of the United States Department of Agriculture\nEdited Version by: Arad",
   "licenca": "Public domain"
- },
- "beb-agua": {
-  "titulo": "File:Home water filters, water purifiers, and bottled water in India.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Home_water_filters,_water_purifiers,_and_bottled_water_in_India.jpg",
-  "autor": "FacetsOfNonStickPans",
-  "licenca": "CC BY-SA 4.0"
  },
  "beb-agua-gas": {
   "titulo": "File:Sparkling Water with Mint in Glass Cup.jpg",
@@ -438,22 +420,10 @@
   "licenca": "CC0"
  },
  "beb-skol-beats": {
-  "titulo": "File:Ingresso skol beats 2008.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Ingresso_skol_beats_2008.jpg",
-  "autor": "Moretti",
-  "licenca": "CC BY-SA 3.0"
- },
- "beb-h2o": {
-  "titulo": "File:7up lithiated lemon soda bottle cap.jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:7up_lithiated_lemon_soda_bottle_cap.jpg",
-  "autor": "P3829",
-  "licenca": "CC0"
- },
- "beb-red-bull": {
-  "titulo": "File:Red Bull Headquarters 1 (DFdB).JPG",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Red_Bull_Headquarters_1_(DFdB).JPG",
-  "autor": "Dein Freund der Baum",
-  "licenca": "CC BY-SA 3.0"
+  "titulo": "File:Grüne Wiese, Cocktail-0492.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Gr%C3%BCne_Wiese,_Cocktail-0492.jpg",
+  "autor": "Raimond Spekking",
+  "licenca": "CC BY-SA 4.0"
  },
  "beb-gatorade": {
   "titulo": "File:Gatorade Zero Fruit Punch, Canada (French side), 2026-02-19.jpg",
@@ -508,5 +478,29 @@
   "pagina": "https://commons.wikimedia.org/wiki/File%3AFriedmanioc.jpg",
   "autor": "Bdieu",
   "licenca": "CC BY 3.0"
+ },
+ "dos-paratudo": {
+  "titulo": "File:Shot Glass Huta Telekhany Cieliachany Russian Empire before 1915 02.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Shot_Glass_Huta_Telekhany_Cieliachany_Russian_Empire_before_1915_02.jpg",
+  "autor": "Chernikhov, Turok and Rosenblum",
+  "licenca": "Public domain"
+ },
+ "dos-cachaca-princesa-isabel": {
+  "titulo": "File:Cachaças BH MG.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Cacha%C3%A7as_BH_MG.jpg",
+  "autor": "Impeachment Fora Moraes Xandão",
+  "licenca": "CC BY-SA 4.0"
+ },
+ "dos-cachaca-seleta": {
+  "titulo": "File:Cachaça de Ortigueira, Paraná.1.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Cacha%C3%A7a_de_Ortigueira,_Paran%C3%A1.1.jpg",
+  "autor": "Simplus Menegati",
+  "licenca": "CC0"
+ },
+ "sa-suco-acerola": {
+  "titulo": "File:Malpighia glabra blossom and fruit.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Malpighia_glabra_blossom_and_fruit.jpg",
+  "autor": "Eric Gaba (Sting - fr:Sting)",
+  "licenca": "CC BY-SA 3.0"
  }
 }
