@@ -57,15 +57,16 @@ Como os dados ficam guardados (para gastar poucas leituras; o plano grátis dá 
 - Enquanto `cardapio/atual` não existir, o cardápio continua vindo de `data/menu.json`.
 - `pedidos/{id}`: os pedidos das mesas.
 
-**Primeira vez (uma vez só):**
+**Usuários:** há dois em Authentication > Users, um do dono e um dos garçons. Os UIDs deles estão
+em `firebase/firestore.rules` (funções `dono()` e `equipe()`). Para trocar ou acrescentar alguém,
+edite a lista e publique as regras (`firebase deploy --only firestore`, ou cole em
+Firestore Database > Regras).
 
-1. Em **Authentication > Users**, crie um usuário para o dono e um para os garçons (e-mail e senha).
-2. Copie o **UID** de cada um e troque `UID_DO_DONO` e `UID_DOS_GARCONS` em `firebase/firestore.rules`.
-   Publique as regras (`firebase deploy --only firestore`, ou cole em Firestore Database > Regras).
-3. Em `js/config.js`, mude `PEDIDOS_NO_FIREBASE` para `true` (antes disso, o pedido da mesa vai
-   pelo WhatsApp, porque ninguém conseguiria ver os pedidos no Firebase).
-4. O dono entra em `admin.html` e toca em **Enviar cardápio para o banco**. Pronto: daí em diante,
-   o que ele muda no painel vale para todos os clientes.
+**Primeira vez:** o dono entra em `admin.html` e toca em **Enviar cardápio para o banco**. Daí em
+diante, o que ele muda no painel vale para todos os clientes.
+
+Os pedidos das mesas vão pelo Firebase (`PEDIDOS_NO_FIREBASE = true` em `js/config.js`). Com
+`false`, eles vão pelo WhatsApp do restaurante.
 
 O rodapé do painel mostra o UID de quem está conectado, para conferir.
 
@@ -75,8 +76,8 @@ O rodapé do painel mostra o UID de quem está conectado, para conferir.
 ### Pedidos
 
 Os garçons abrem `garcom.html`, entram com e-mail e senha, digitam o nome e deixam a tela aberta.
-Em `localhost`, sem os pedidos no Firebase, o modo de teste já vem ligado (entre abas do mesmo
-navegador); no site publicado, `?demo=1` liga o mesmo modo.
+Com os pedidos no Firebase, o teste também vale em `localhost`: os pedidos vão para o banco de
+verdade. Para testar sem mexer nele, use o emulador (abaixo).
 
 ### Testar no computador com o Firebase Emulator
 

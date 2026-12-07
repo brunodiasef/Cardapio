@@ -19,4 +19,4 @@ export const FIREBASE_CONFIG = {
 // Só ligue (true) depois que os UIDs dos garçons estiverem nas regras do Firestore:
 // antes disso ninguém conseguiria ver os pedidos. Com false, o pedido vai pelo
 // WhatsApp do restaurante (ou pelo modo de teste, em localhost).
-export const PEDIDOS_NO_FIREBASE = false;
+export const PEDIDOS_NO_FIREBASE = true;

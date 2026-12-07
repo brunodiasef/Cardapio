@@ -10,12 +10,12 @@ service cloud.firestore {
 
     // Dono: único que altera o cardápio.
     function dono() {
-      return request.auth != null && request.auth.uid in ['UID_DO_DONO'];
+      return request.auth != null && request.auth.uid in ['lAOWnnCzEscEBUUSJFvZAetWbeM2'];
     }
 
     // Equipe (dono e garçons): vê e atende os pedidos das mesas.
     function equipe() {
-      return request.auth != null && request.auth.uid in ['UID_DO_DONO', 'UID_DOS_GARCONS'];
+      return request.auth != null && request.auth.uid in ['lAOWnnCzEscEBUUSJFvZAetWbeM2', '4gxX9eGS70QbtEVX1BZJlCEjoVE3'];
     }
 
     // Cardápio inteiro num documento só (cardapio/atual): qualquer um lê, só o dono grava.
