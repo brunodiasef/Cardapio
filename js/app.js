@@ -724,19 +724,18 @@ function crescerFoto(origem, d, abrir) {
   const destino = d.querySelector(".item-foto img");
   if (!origem || !destino || !document.startViewTransition || menosMovimento.matches || !origem.naturalWidth) return abrir();
   origem.style.viewTransitionName = "foto-prato";
-  d.classList.add("crescendo"); // a folha não faz a própria animação de entrada ao mesmo tempo
+  // A folha não faz a própria animação de entrada ao mesmo tempo. A marcação só sai quando
+  // a folha fecha: tirar antes faria a animação de entrada recomeçar (a tela "piscava").
+  d.classList.add("crescendo");
+  d.addEventListener("close", () => d.classList.remove("crescendo"), { once: true });
   const transicao = document.startViewTransition(() => {
     origem.style.viewTransitionName = "";
     destino.style.viewTransitionName = "foto-prato";
     abrir();
   });
-  const limpar = () => {
-    destino.style.viewTransitionName = "";
-    d.classList.remove("crescendo");
-  };
+  const limpar = () => { destino.style.viewTransitionName = ""; };
   transicao.finished.finally(limpar);
   setTimeout(limpar, 1200); // garantia: nunca deixa a foto "presa" na transição
-
 }
 
 /* ================= Folha da mesa ================= */
