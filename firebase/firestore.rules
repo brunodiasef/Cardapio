@@ -13,9 +13,31 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid in ['lAOWnnCzEscEBUUSJFvZAetWbeM2'];
     }
 
-    // Equipe (dono e garçons): vê e atende os pedidos das mesas.
+    // Garçom cadastrado pelo dono no painel (aba "Garçons") e ainda ativo.
+    function garcomAtivo() {
+      return request.auth != null
+        && exists(/databases/$(db)/documents/equipe/$(request.auth.uid))
+        && get(/databases/$(db)/documents/equipe/$(request.auth.uid)).data.ativo == true;
+    }
+
+    // Equipe: vê e atende os pedidos das mesas. O dono, o login de equipe (usado por todos
+    // antes do cadastro individual) e os garçons ativos.
     function equipe() {
-      return request.auth != null && request.auth.uid in ['lAOWnnCzEscEBUUSJFvZAetWbeM2', '4gxX9eGS70QbtEVX1BZJlCEjoVE3'];
+      return request.auth != null
+        && (request.auth.uid in ['lAOWnnCzEscEBUUSJFvZAetWbeM2', '4gxX9eGS70QbtEVX1BZJlCEjoVE3'] || garcomAtivo());
+    }
+
+    // Garçons cadastrados: equipe/{uid} = { nome, email, ativo, criado }.
+    // O dono vê e altera todos; cada garçom só lê o próprio (para o painel mostrar o nome dele).
+    match /equipe/{uid} {
+      allow read: if dono() || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if dono()
+        && request.resource.data.keys().hasOnly(['nome', 'email', 'ativo', 'criado'])
+        && request.resource.data.nome is string
+        && request.resource.data.nome.size() >= 1 && request.resource.data.nome.size() <= 30
+        && request.resource.data.email is string && request.resource.data.email.size() <= 120
+        && request.resource.data.ativo is bool;
+      allow delete: if dono();
     }
 
     // Cardápio inteiro num documento só (cardapio/atual): qualquer um lê, só o dono grava.
@@ -36,22 +58,23 @@ service cloud.firestore {
       // Só a equipe vê a lista de pedidos.
       allow list: if equipe();
 
-      // Qualquer cliente pode enviar um pedido, desde que no formato certo.
-      allow create: if request.resource.data.keys().hasOnly(['mesa', 'itens', 'obs', 'total', 'status', 'garcom', 'criado'])
+      // Qualquer cliente pode enviar um pedido ou pedir a conta (tipo 'conta'), desde que no formato certo.
+      allow create: if request.resource.data.keys().hasOnly(['tipo', 'mesa', 'itens', 'obs', 'total', 'status', 'garcom', 'criado'])
+        && (!('tipo' in request.resource.data) || request.resource.data.tipo in ['pedido', 'conta'])
         && request.resource.data.mesa is int
         && request.resource.data.mesa >= 1 && request.resource.data.mesa <= 300
         && request.resource.data.itens is list
-        && request.resource.data.itens.size() > 0 && request.resource.data.itens.size() <= 40
+        && request.resource.data.itens.size() > 0 && request.resource.data.itens.size() <= 80
         && request.resource.data.obs is string && request.resource.data.obs.size() <= 200
         && request.resource.data.total is number
         && request.resource.data.status == 'novo'
         && request.resource.data.garcom == ''
         && request.resource.data.criado == request.time;
 
-      // A equipe só muda o status e quem pegou.
+      // A equipe só muda o status e quem pegou ('pago' = conta paga).
       allow update: if equipe()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'garcom'])
-        && request.resource.data.status in ['novo', 'recebido', 'entregue', 'cancelado'];
+        && request.resource.data.status in ['novo', 'recebido', 'entregue', 'cancelado', 'pago'];
 
       allow delete: if false;
     }

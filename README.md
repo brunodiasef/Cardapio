@@ -55,12 +55,17 @@ Como os dados ficam guardados (para gastar poucas leituras; o plano grátis dá 
   até ~900 KB. O celular guarda os pacotes e só baixa de novo quando mudam.
 - As fotos que já vêm com o site (`img/itens/*.webp`) continuam como arquivos e não gastam leitura.
 - Enquanto `cardapio/atual` não existir, o cardápio continua vindo de `data/menu.json`.
-- `pedidos/{id}`: os pedidos das mesas.
+- `pedidos/{id}`: os pedidos das mesas e os pedidos de conta (`tipo: "conta"`).
+- `equipe/{uid}`: os garçons cadastrados pelo dono.
 
-**Usuários:** há dois em Authentication > Users, um do dono e um dos garçons. Os UIDs deles estão
-em `firebase/firestore.rules` (funções `dono()` e `equipe()`). Para trocar ou acrescentar alguém,
-edite a lista e publique as regras (`firebase deploy --only firestore`, ou cole em
-Firestore Database > Regras).
+**Usuários:**
+- **Dono:** o UID está em `firebase/firestore.rules` (função `dono()`). Só ele altera o cardápio.
+- **Garçons:** o dono cadastra cada um na aba **Garçons** do painel (nome, e-mail e senha). Cada garçom
+  entra no painel de pedidos com a própria conta e o nome dele aparece sozinho. Para tirar o acesso,
+  o dono desliga o garçom na mesma aba (a conta continua existindo; para apagar de vez, use
+  Authentication > Users no Firebase). Os cadastros ficam em `equipe/{uid}`.
+- **Login de equipe:** a conta compartilhada criada no começo continua funcionando (UID na função
+  `equipe()`); quem usa ela digita o próprio nome ao abrir o painel.
 
 **Primeira vez:** o dono entra em `admin.html` e toca em **Enviar cardápio para o banco**. Daí em
 diante, o que ele muda no painel vale para todos os clientes.
@@ -73,9 +78,16 @@ O rodapé do painel mostra o UID de quem está conectado, para conferir.
 **Sem Firebase** (`FIREBASE_CONFIG = null`), o site roda em **modo demonstração**: lê
 `data/menu.json` e o painel salva as alterações só no navegador de quem editou.
 
-### Pedidos
+### Pedidos e conta
 
-Os garçons abrem `garcom.html`, entram com e-mail e senha, digitam o nome e deixam a tela aberta.
+Os garçons abrem `garcom.html`, entram com e-mail e senha e deixam a tela aberta.
+
+1. O cliente monta o pedido em **Minha mesa** e envia. O garçom toca em **Peguei** e depois em **Entregue**.
+2. Depois de algum pedido entregue, aparece para o cliente o botão **Pedir a conta**: ele confere os
+   itens, escolhe os 10%, divide por pessoa e diz como vai pagar (cartão, Pix ou dinheiro).
+3. A conta chega no painel do garçom como um cartão **🧾 Conta**, com o total a cobrar e a forma de
+   pagamento. Ele toca em **Peguei** (o cliente vê que ele está trazendo a conta) e, depois de
+   receber, em **Marcar como paga**. Aí a comanda do celular do cliente fecha sozinha.
 Com os pedidos no Firebase, o teste também vale em `localhost`: os pedidos vão para o banco de
 verdade. Para testar sem mexer nele, use o emulador (abaixo).
 

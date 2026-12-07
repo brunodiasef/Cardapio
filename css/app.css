@@ -401,3 +401,17 @@
 }
 .linha__foto .foto-reserva { font-size: 34px; }
 .card__foto .foto-reserva, .item-foto .foto-reserva { font-size: 64px; }
+
+/* Pedir a conta */
+.conta-status .status { margin-bottom: 0; }
+.status--pago { background: #e3efe0; color: #2f5a26; }
+.formas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 16px; padding: 0; border: 0; }
+.formas legend { margin-bottom: 8px; padding: 0; font-size: 14px; font-weight: 600; }
+.forma { position: relative; }
+.forma input { position: absolute; opacity: 0; }
+.forma span {
+  display: grid; place-items: center; min-height: 46px; border: 1.5px solid var(--linha); border-radius: var(--raio-p);
+  background: #fff; font-weight: 600; cursor: pointer;
+}
+.forma input:checked + span { border-color: var(--brasa); background: var(--brasa-clara); color: var(--brasa-2); }
+.forma input:focus-visible + span { outline: 2px solid var(--brasa); outline-offset: 2px; }

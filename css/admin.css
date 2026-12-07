@@ -139,3 +139,13 @@ body { background: #f3efe6; }
 /* Quem está conectado (ajuda a achar o UID para as regras do Firestore) */
 .quem { margin: 24px 16px 32px; text-align: center; font-size: 12px; color: var(--tinta-suave); word-break: break-all; }
 .quem:empty { display: none; }
+
+/* Garçons */
+.formulario--garcom { margin: 4px 0 24px; padding: 16px; border-radius: var(--raio-p); background: #fff; box-shadow: var(--sombra); }
+.formulario--garcom h3, .titulo-lista { margin: 0; font-family: var(--fonte-titulo); font-size: 18px; }
+.titulo-lista { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.titulo-lista .dica { margin: 0; font-family: var(--fonte-texto); font-size: 13px; font-weight: 400; }
+.garcom-admin { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; padding: 12px 14px; border-radius: var(--raio-p); background: #fff; box-shadow: var(--sombra); }
+.garcom-admin__info { display: grid; min-width: 0; }
+.garcom-admin__info span { color: var(--tinta-suave); font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+.garcom-admin--desligado { opacity: 0.6; }

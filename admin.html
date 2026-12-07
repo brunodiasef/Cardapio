@@ -64,6 +64,7 @@
       <button class="guia ativa" role="tab" data-guia="itens" aria-selected="true">Itens</button>
       <button class="guia" role="tab" data-guia="categorias" aria-selected="false">Categorias</button>
       <button class="guia" role="tab" data-guia="info" aria-selected="false">Informações</button>
+      <button class="guia" role="tab" data-guia="garcons" aria-selected="false" id="guia-botao-garcons" hidden>Garçons</button>
     </nav>
 
     <!-- Itens -->
@@ -97,6 +98,22 @@
         <label>Aviso no rodapé<input name="aviso" placeholder="Imagens ilustrativas"></label>
         <button class="botao" type="submit">Salvar informações</button>
       </form>
+    </section>
+
+    <!-- Garçons (só com o Firebase ligado) -->
+    <section class="guia-conteudo" id="guia-garcons" hidden>
+      <p class="dica">Cada garçom entra no painel de pedidos com o próprio e-mail e senha, e o nome dele
+        aparece sozinho quando pega um pedido. Quem for desligado perde o acesso na hora.</p>
+      <form class="formulario formulario--garcom" id="form-garcom">
+        <h3>Cadastrar garçom</h3>
+        <label>Nome<input name="nome" maxlength="30" required placeholder="Ex.: João" autocomplete="off"></label>
+        <label>E-mail<input name="email" type="email" required placeholder="joao@email.com" autocomplete="off"></label>
+        <label>Senha (mínimo 6 letras ou números)<input name="senha" type="text" minlength="6" required autocomplete="new-password"></label>
+        <p class="erro" id="erro-garcom" role="alert"></p>
+        <button class="botao" type="submit">Cadastrar garçom</button>
+      </form>
+      <h3 class="titulo-lista">Garçons <span class="dica" id="resumo-garcons"></span></h3>
+      <div id="lista-garcons"></div>
     </section>
   </main>
 

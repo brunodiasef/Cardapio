@@ -1,4 +1,5 @@
 import { fonte, usandoBanco } from "./dados.js";
+import { iniciarEquipe } from "./equipe.js";
 import { esc, normalizar, prepararFoto, SELOS, slug } from "./util.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -441,6 +442,7 @@ async function iniciar() {
     return;
   }
   $("#quem").textContent = `Conectado como ${usuario.email} · código do usuário (UID): ${usuario.uid}`;
+  iniciarEquipe(aviso);
   abrirPainel();
 }
 

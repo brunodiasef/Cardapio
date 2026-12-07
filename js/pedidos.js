@@ -23,6 +23,7 @@ export const STATUS = {
   recebido: "Garçom a caminho",
   entregue: "Entregue",
   cancelado: "Cancelado",
+  pago: "Pago",
   whatsapp: "Enviado pelo WhatsApp",
 };
 
@@ -67,7 +68,13 @@ const viaFirebase = {
   },
   async aoMudarUsuario(cb) {
     const { auth, a } = await firebase();
-    return auth.onAuthStateChanged(a, (u) => cb(u ? { email: u.email } : null));
+    return auth.onAuthStateChanged(a, (u) => cb(u ? { email: u.email, uid: u.uid } : null));
+  },
+  /** Cadastro do garçom feito pelo dono (equipe/{uid}): { nome, ativo }. null = login de equipe. */
+  async perfil(uid) {
+    const { fs, db } = await firebase();
+    const s = await fs.getDoc(fs.doc(db, "equipe", uid));
+    return s.exists() ? s.data() : null;
   },
 };
 
@@ -114,20 +121,21 @@ const viaDemo = {
   async entrar() {},
   async sair() {},
   async aoMudarUsuario(cb) { cb({ email: "demonstracao" }); return () => {}; },
+  async perfil() { return null; },
 };
 
 export const pedidos = modo === "firebase" ? viaFirebase : viaDemo;
 
 /* ================= WhatsApp ================= */
 
-export function linkWhatsApp(numero, { mesa, itens, obs, total }, dinheiro) {
+export function linkWhatsApp(numero, { tipo, mesa, itens, obs, total }, dinheiro) {
   const n = String(numero || "").replace(/\D/g, "");
   if (!n) return "";
   const linhas = [
-    `*Pedido · Mesa ${mesa}*`,
+    `*${tipo === "conta" ? "Conta" : "Pedido"} · Mesa ${mesa}*`,
     ...itens.map((l) => `${l.qtd}× ${l.nome}${l.rotulo ? ` (${l.rotulo})` : ""}`),
     obs ? `Obs.: ${obs}` : "",
-    `Total estimado: ${dinheiro(total)}`,
+    `${tipo === "conta" ? "Total" : "Total estimado"}: ${dinheiro(total)}`,
   ].filter(Boolean);
   return `https://wa.me/${n.startsWith("55") ? n : "55" + n}?text=${encodeURIComponent(linhas.join("\n"))}`;
 }

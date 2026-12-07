@@ -62,24 +62,30 @@ function tempo(criado) {
 
 function cartao(p) {
   const atrasado = p.status === "novo" && Date.now() - p.criado > ATRASO_MIN * 60000;
-  const acoes = {
+  const conta = p.tipo === "conta";
+  const acoes = conta ? {
+    novo: `<button class="botao" data-pegar="${esc(p.id)}">Peguei</button>`,
+    recebido: `<span class="com">Com ${esc(p.garcom || "alguém")}</span><button class="botao botao--verde" data-pagar="${esc(p.id)}">Marcar como paga</button>`,
+    pago: `<span class="com">Paga${p.garcom ? ` · ${esc(p.garcom)}` : ""}</span>`,
+    cancelado: `<span class="com">Cancelada${p.garcom ? ` · ${esc(p.garcom)}` : ""}</span>`,
+  }[p.status] || "" : {
     novo: `<button class="botao" data-pegar="${esc(p.id)}">Peguei</button>`,
     recebido: `<span class="com">Com ${esc(p.garcom || "alguém")}</span><button class="botao botao--verde" data-entregar="${esc(p.id)}">Entregue</button>`,
     entregue: `<span class="com">Entregue${p.garcom ? ` · ${esc(p.garcom)}` : ""}</span>`,
     cancelado: `<span class="com">Cancelado${p.garcom ? ` · ${esc(p.garcom)}` : ""}</span>`,
   }[p.status] || "";
   return `
-    <article class="pedido pedido--${esc(p.status)} ${atrasado ? "pedido--atrasado" : ""}">
+    <article class="pedido pedido--${esc(p.status)} ${conta ? "pedido--conta" : ""} ${atrasado ? "pedido--atrasado" : ""}">
       <header class="pedido__topo">
-        <strong class="pedido__mesa">Mesa ${esc(p.mesa)}</strong>
+        <strong class="pedido__mesa">${conta ? "🧾 Conta · " : ""}Mesa ${esc(p.mesa)}</strong>
         <span class="pedido__tempo">${tempo(p.criado)}</span>
       </header>
       <ul class="pedido__itens">
         ${(p.itens || []).map((l) => `<li><b>${esc(l.qtd)}×</b><span>${esc(l.nome)}${l.rotulo ? ` <small>${esc(l.rotulo)}</small>` : ""}</span></li>`).join("")}
       </ul>
-      ${p.obs ? `<p class="pedido__obs">📝 ${esc(p.obs)}</p>` : ""}
+      ${p.obs ? `<p class="pedido__obs">${conta ? "💳" : "📝"} ${esc(p.obs)}</p>` : ""}
       <footer class="pedido__rodape">
-        <span class="pedido__total">${dinheiro(p.total || 0)}</span>
+        <span class="pedido__total">${conta ? "<small>Total a cobrar</small> " : ""}${dinheiro(p.total || 0)}</span>
         <div class="pedido__acoes">
           ${["novo", "recebido"].includes(p.status) ? `<button class="cancelar" data-cancelar="${esc(p.id)}" aria-label="Cancelar pedido da mesa ${esc(p.mesa)}">Cancelar</button>` : ""}
           ${acoes}
@@ -136,7 +142,8 @@ $("#painel").addEventListener("click", (e) => {
   if (!b) return;
   if (b.dataset.pegar) acao(b.dataset.pegar, { status: "recebido", garcom: estado.nome }, b);
   else if (b.dataset.entregar) acao(b.dataset.entregar, { status: "entregue" }, b);
-  else if (b.dataset.cancelar && confirm("Cancelar este pedido? O cliente vê o pedido como cancelado.")) {
+  else if (b.dataset.pagar && confirm("Confirmar que esta conta foi paga?")) acao(b.dataset.pagar, { status: "pago" }, b);
+  else if (b.dataset.cancelar && confirm("Cancelar? O cliente vê como cancelado.")) {
     acao(b.dataset.cancelar, { status: "cancelado", garcom: estado.nome }, b);
   }
 });
@@ -170,8 +177,8 @@ $("#form-entrar").addEventListener("submit", async (e) => {
   $("#erro-entrar").textContent = "";
   try {
     await pedidos.entrar(f.email.value.trim(), f.senha.value);
-  } catch {
-    $("#erro-entrar").textContent = "E-mail ou senha incorretos.";
+  } catch (erro) {
+    $("#erro-entrar").textContent = erro?.message || "E-mail ou senha incorretos.";
   }
 });
 
@@ -184,15 +191,30 @@ $("#sair").addEventListener("click", async () => {
 if (modo === "whatsapp") {
   mostrar("tela-sem-banco");
 } else {
-  pedidos.aoMudarUsuario((usuario) => {
+  pedidos.aoMudarUsuario(async (usuario) => {
     $("#sair").hidden = !usuario || modo === "demo";
     if (!usuario) {
       estado.parar?.();
       mostrar("tela-entrar");
       return;
     }
+    // Garçom cadastrado pelo dono: o nome vem do cadastro. Login de equipe: ele digita o nome.
+    let perfil = null;
+    try { perfil = usuario.uid ? await pedidos.perfil(usuario.uid) : null; } catch {}
+    if (perfil && !perfil.ativo) {
+      await pedidos.sair();
+      $("#erro-entrar").textContent = "Seu acesso foi desligado. Fale com o dono do restaurante.";
+      return;
+    }
+    const campo = $("#form-nome").nome;
+    campo.readOnly = Boolean(perfil);
+    $("#titulo-nome").textContent = perfil ? `Olá, ${perfil.nome}!` : "Quem está no turno?";
+    $("#texto-nome").textContent = perfil
+      ? "Toque no botão para começar. Os pedidos chegam com som e vibração."
+      : "Seu nome aparece para os colegas quando você pega um pedido.";
+    campo.closest("label").hidden = Boolean(perfil);
     // Sempre pede um toque antes de começar: é o que libera o som no celular
-    $("#form-nome").nome.value = estado.nome || (usuario.email || "").split("@")[0].replace(/^demonstracao$/, "");
+    campo.value = perfil?.nome || estado.nome || (usuario.email || "").split("@")[0].replace(/^demonstracao$/, "");
     mostrar("tela-nome");
   });
 }

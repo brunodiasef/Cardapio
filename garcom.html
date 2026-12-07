@@ -37,7 +37,7 @@
   <section class="tela-centro" id="tela-entrar" hidden>
     <form class="caixa" id="form-entrar">
       <h1>Entrar</h1>
-      <p>Use o e-mail e a senha da equipe.</p>
+      <p>Use o seu e-mail e senha (ou o login da equipe).</p>
       <label>E-mail<input type="email" name="email" autocomplete="username" required></label>
       <label>Senha<input type="password" name="senha" autocomplete="current-password" required></label>
       <p class="erro" id="erro-entrar" role="alert"></p>
@@ -48,8 +48,8 @@
   <!-- Nome do garçom e início (destrava o som) -->
   <section class="tela-centro" id="tela-nome" hidden>
     <form class="caixa" id="form-nome">
-      <h1>Quem está no turno?</h1>
-      <p>Seu nome aparece para os colegas quando você pega um pedido.</p>
+      <h1 id="titulo-nome">Quem está no turno?</h1>
+      <p id="texto-nome">Seu nome aparece para os colegas quando você pega um pedido.</p>
       <label>Seu nome<input name="nome" maxlength="20" autocomplete="given-name" required placeholder="Ex.: João"></label>
       <button class="botao" type="submit">Começar a receber pedidos</button>
     </form>

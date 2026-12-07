@@ -79,3 +79,11 @@ body { background: #141210; color: #f1ebe0; }
 .cancelar { border: 0; background: none; color: #8d8475; font-size: 14px; text-decoration: underline; }
 
 .dica { margin-top: 28px; text-align: center; color: #8d8475; font-size: 13px; }
+
+/* Pedido de conta */
+.pedido--conta { background: #2e2a22; }
+.pedido--conta.pedido--recebido { border-color: var(--madeira-2); }
+.pedido--conta .pedido__mesa { color: var(--madeira); }
+.pedido--conta .pedido__total { color: var(--madeira); font-size: 18px; }
+.pedido--conta .pedido__total small { display: block; font-size: 11px; font-weight: 500; color: #bfb4a2; }
+.pedido--pago { opacity: 0.6; }

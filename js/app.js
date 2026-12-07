@@ -18,7 +18,7 @@ const estado = {
 /* ================= Mesa (comanda pessoal) ================= */
 
 function comandaVazia() {
-  return { itens: [], taxa: true, pessoas: 1, pedidos: [], numero: null, inicio: null };
+  return { itens: [], taxa: true, pessoas: 1, pedidos: [], numero: null, inicio: null, conta: null };
 }
 
 function carregarMesa() {
@@ -61,11 +61,66 @@ function acompanharPedido(p) {
     p.garcom = doc.garcom || "";
     salvarMesa();
     if (p.status === "recebido") aviso(`${p.garcom || "O garçom"} recebeu seu pedido 👍`);
+    if (p.status === "entregue") aviso("Pedido entregue! Bom apetite. Quando quiser, peça a conta em Minha mesa.");
     if (p.status === "entregue" || p.status === "cancelado") {
       assinaturas[p.id].then((parar) => parar?.());
     }
     redesenharMesa?.();
   }).catch(() => { delete assinaturas[p.id]; });
+}
+
+/* ================= Conta ================= */
+
+const FORMAS = ["Cartão", "Pix", "Dinheiro"];
+const contaAberta = () => ["novo", "recebido", "whatsapp"].includes(estado.mesa.conta?.status);
+
+/** Itens que já foram pedidos (e não cancelados): é o que entra na conta. */
+function linhasDaConta() {
+  const cancelados = new Set(estado.mesa.pedidos.filter((p) => p.status === "cancelado").map((p) => p.id));
+  return estado.mesa.itens.filter((l) => l.pedido && !cancelados.has(l.pedido));
+}
+
+/** Pode pedir a conta: algum pedido já foi entregue (no WhatsApp: já enviado) e não há conta aberta. */
+function podePedirConta() {
+  const pronto = modoPedidos === "whatsapp"
+    ? estado.mesa.pedidos.some((p) => p.status === "whatsapp")
+    : estado.mesa.pedidos.some((p) => p.status === "entregue");
+  return pronto && !contaAberta() && linhasDaConta().length > 0;
+}
+
+function textoConta(c) {
+  if (c.status === "novo") return "Conta pedida · aguardando o garçom";
+  if (c.status === "recebido") return `${c.garcom || "O garçom"} está trazendo a conta`;
+  if (c.status === "pago") return "Conta paga ✓";
+  if (c.status === "whatsapp") return "Conta pedida pelo WhatsApp";
+  if (c.status === "cancelado") return "Pedido de conta cancelado";
+  return c.status;
+}
+
+/** Conta paga: a comanda deste celular fecha (fica só o número da mesa e a escolha dos 10%). */
+function fecharComanda() {
+  estado.mesa = { ...comandaVazia(), numero: estado.mesa.numero, taxa: estado.mesa.taxa };
+  salvarMesa();
+}
+
+function acompanharConta(c) {
+  if (!c || modoPedidos === "whatsapp" || assinaturas[c.id] || !["novo", "recebido"].includes(c.status)) return;
+  assinaturas[c.id] = pedidos.acompanhar(c.id, (doc) => {
+    if (!doc || (doc.status === c.status && doc.garcom === c.garcom)) return;
+    c.status = doc.status;
+    c.garcom = doc.garcom || "";
+    if (["pago", "cancelado"].includes(c.status)) assinaturas[c.id].then((parar) => parar?.());
+    if (c.status === "pago") {
+      fecharComanda();
+      aviso("Conta paga ✓ Obrigado pela visita!");
+      $("#folha-mesa").open && $("#folha-mesa").close();
+      return;
+    }
+    salvarMesa();
+    if (c.status === "recebido") aviso(`${c.garcom || "O garçom"} está trazendo a conta 🧾`);
+    if (c.status === "cancelado") aviso("O pedido de conta foi cancelado. Chame o garçom se precisar.");
+    redesenharMesa?.();
+  }).catch(() => { delete assinaturas[c.id]; });
 }
 
 function contasMesa(linhas = estado.mesa.itens) {
@@ -403,6 +458,46 @@ function abrirMesa() {
         </div>`;
       return;
     }
+    if (etapa === "conta" && podePedirConta()) {
+      const conta = linhasDaConta();
+      const { subtotal, taxa, total, porPessoa } = contasMesa(conta);
+      d.innerHTML = `
+        <button class="folha__fechar" data-fechar aria-label="Fechar">✕</button>
+        <div class="folha__corpo">
+          <h2 class="folha__titulo" id="mesa-titulo">Pedir a conta</h2>
+          <p class="folha__desc">${modoPedidos === "whatsapp" ? "O pedido de conta abre no WhatsApp do restaurante." : "O garçom recebe na hora e traz a conta até a mesa."}</p>
+          <ul class="confirmar-lista">
+            ${conta.map((l) => `<li><b>${l.qtd}×</b> <span>${esc(l.nome)} <small>${esc(l.rotulo)}</small></span> <span>${dinheiro(l.valor * l.qtd)}</span></li>`).join("")}
+          </ul>
+          <div class="resumo">
+            <div class="resumo__linha"><span>Subtotal</span><span>${dinheiro(subtotal)}</span></div>
+            <div class="resumo__linha">
+              <label><input type="checkbox" data-taxa ${estado.mesa.taxa ? "checked" : ""}> Serviço (10%)</label>
+              <span>${dinheiro(taxa)}</span>
+            </div>
+            <div class="resumo__linha resumo__linha--total"><span>Total</span><span>${dinheiro(total)}</span></div>
+            <div class="resumo__linha">
+              <span class="dividir">Dividir por
+                <span class="contador">
+                  <button data-pessoas="-1" aria-label="Menos pessoas">−</button>
+                  <output>${estado.mesa.pessoas}</output>
+                  <button data-pessoas="1" aria-label="Mais pessoas">+</button>
+                </span>
+              </span>
+              <strong>${estado.mesa.pessoas > 1 ? `${dinheiro(porPessoa)} cada` : ""}</strong>
+            </div>
+          </div>
+          <fieldset class="formas">
+            <legend>Como vai pagar?</legend>
+            ${FORMAS.map((f, i) => `<label class="forma"><input type="radio" name="forma" value="${f}" ${(estado.mesa.forma || FORMAS[0]) === f ? "checked" : ""}><span>${f}</span></label>`).join("")}
+          </fieldset>
+          <div class="mesa-acoes">
+            <button class="botao" data-confirmar-conta>${modoPedidos === "whatsapp" ? "Pedir a conta pelo WhatsApp" : "Pedir a conta ao garçom"}</button>
+            <button class="botao botao--claro" data-voltar>Voltar</button>
+          </div>
+        </div>`;
+      return;
+    }
     etapa = "lista";
 
     const { subtotal, taxa, total, porPessoa } = contasMesa();
@@ -424,6 +519,10 @@ function abrirMesa() {
               <p class="status status--${esc(p.status)}">${esc(textoStatus(p))}<small>${new Date(p.hora).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</small></p>
               <ul class="mesa-lista">${itens.map((l) => linhaMesa(l, 0, false)).join("")}</ul>
             </div>`).join("")}` : ""}
+        ${estado.mesa.conta && estado.mesa.conta.status !== "pago" ? `
+          <div class="pedido-enviado conta-status">
+            <p class="status status--${esc(estado.mesa.conta.status)}">🧾 ${esc(textoConta(estado.mesa.conta))}<small>${new Date(estado.mesa.conta.hora).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</small></p>
+          </div>` : ""}
         <div class="resumo">
           <div class="resumo__linha"><span>Subtotal da mesa</span><span>${dinheiro(subtotal)}</span></div>
           <div class="resumo__linha">
@@ -445,6 +544,7 @@ function abrirMesa() {
         <div class="mesa-acoes">
           ${pendentes.length && podeEnviar ? `<button class="botao" data-enviar>${modoPedidos === "whatsapp" ? "Enviar pedido pelo WhatsApp" : "Enviar pedido ao garçom"}</button>` : ""}
           ${pendentes.length ? `<button class="botao ${podeEnviar ? "botao--claro" : ""}" data-garcom>Mostrar na tela ao garçom</button>` : ""}
+          ${podePedirConta() ? `<button class="botao botao--escuro" data-pedir-conta>🧾 Pedir a conta</button>` : ""}
           <button class="link limpar" data-limpar>Limpar mesa</button>
         </div>
         <p class="mesa-nota">${modoPedidos === "whatsapp" ? "O total é uma estimativa. A conta oficial é fechada com o garçom." : "O pedido chega na hora para os garçons. O total é uma estimativa; a conta oficial é fechada com o garçom."}</p>
@@ -493,6 +593,52 @@ function abrirMesa() {
     aviso(modoPedidos === "whatsapp" ? "Pedido pronto no WhatsApp" : "Pedido enviado! ✓");
   }
 
+  async function enviarConta(botao) {
+    const forma = d.querySelector('[name="forma"]:checked')?.value || FORMAS[0];
+    estado.mesa.forma = forma;
+    const conta = linhasDaConta();
+    const { total, porPessoa } = contasMesa(conta);
+    const pessoas = estado.mesa.pessoas;
+    const obs = [
+      `Pagamento: ${forma}`,
+      pessoas > 1 ? `dividir por ${pessoas} (${dinheiro(porPessoa)} cada)` : "",
+      estado.mesa.taxa ? "com 10%" : "sem 10%",
+    ].filter(Boolean).join(" · ");
+    const pedido = {
+      tipo: "conta",
+      mesa: estado.mesa.numero || 0,
+      itens: conta.map((l) => ({ id: l.id, nome: l.nome, rotulo: l.rotulo, qtd: l.qtd, valor: l.valor })),
+      obs,
+      total,
+    };
+    if (!(pedido.mesa >= 1)) { aviso("Abra o cardápio pelo QR code da mesa ou chame o garçom"); return; }
+    let id, status;
+    if (modoPedidos === "whatsapp") {
+      window.open(linkWhatsApp(estado.dados.restaurante.whatsapp, pedido, dinheiro), "_blank");
+      id = `wa-${Date.now()}`;
+      status = "whatsapp";
+    } else {
+      botao.disabled = true;
+      botao.textContent = "Enviando…";
+      try {
+        id = await pedidos.enviar(pedido);
+        status = "novo";
+      } catch (erro) {
+        console.error(erro);
+        botao.disabled = false;
+        botao.textContent = "Tentar de novo";
+        aviso("Não foi possível pedir a conta. Verifique a internet ou chame o garçom.");
+        return;
+      }
+    }
+    estado.mesa.conta = { id, status, garcom: "", hora: Date.now(), total };
+    salvarMesa();
+    acompanharConta(estado.mesa.conta);
+    etapa = "lista";
+    desenhar();
+    aviso(modoPedidos === "whatsapp" ? "Pedido de conta pronto no WhatsApp" : "Conta pedida! O garçom já foi avisado ✓");
+  }
+
   d.onclick = (e) => {
     if (e.target === d || e.target.closest("[data-fechar]")) return d.close();
     const b = e.target.closest("button");
@@ -509,8 +655,13 @@ function abrirMesa() {
       estado.mesa.pedidos = [];
       estado.mesa.pessoas = 1;
       estado.mesa.inicio = null;
+      estado.mesa.conta = null;
     } else if (b.hasAttribute("data-garcom")) {
       return mostrarAoGarcom();
+    } else if (b.hasAttribute("data-pedir-conta")) {
+      etapa = "conta";
+    } else if (b.hasAttribute("data-confirmar-conta")) {
+      return enviarConta(b);
     } else if (b.hasAttribute("data-enviar")) {
       etapa = "confirmar";
     } else if (b.hasAttribute("data-voltar")) {
@@ -659,6 +810,7 @@ async function iniciar() {
   }
   salvarMesa();
   estado.mesa.pedidos.forEach(acompanharPedido);
+  acompanharConta(estado.mesa.conta);
 }
 
 iniciar();
