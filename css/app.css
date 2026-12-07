@@ -439,3 +439,43 @@
 }
 .forma input:checked + span { border-color: var(--brasa); background: var(--brasa-clara); color: var(--brasa-2); }
 .forma input:focus-visible + span { outline: 2px solid var(--brasa); outline-offset: 2px; }
+
+/* ================= Movimento =================
+   Tudo aqui fica dentro de "no-preference": quem pediu ao celular para reduzir
+   movimento vê o site parado, já no estado final (logo desenhada, itens à vista). */
+.voo {
+  position: fixed; z-index: 200; margin: 0; object-fit: cover; pointer-events: none;
+  border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Abertura: o traço da pedra se desenha, depois o espeto, e a chama acende */
+  .logo__traco path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tracar 1.1s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+  .logo__traco path:nth-child(3) { animation-delay: 0.1s; animation-duration: 1.2s; }   /* contorno da pedra */
+  .logo__traco path:nth-child(4) { animation-delay: 0.6s; animation-duration: 0.8s; }   /* vincos da pedra */
+  .logo__traco path:nth-child(5) { animation-delay: 0.8s; animation-duration: 0.5s; }   /* detalhes */
+  .logo__traco path:nth-child(1) { animation-delay: 1s; animation-duration: 0.5s; }     /* espeto */
+  .logo__traco path:nth-child(2) {                                                       /* chama */
+    fill: rgba(216, 88, 42, 0); transform-box: fill-box; transform-origin: 50% 100%;
+    animation: tracar 0.35s 1.3s ease-out forwards, acender 0.6s 1.55s ease-out forwards, tremular 2.6s 2.2s ease-in-out infinite;
+  }
+  .logo__arco { animation: aparecer 0.9s 0.3s ease-out both; }
+  .logo__nome { animation: subir-suave 0.6s 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .capa__frase { animation: subir-suave 0.6s 1.25s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .capa__acoes { animation: subir-suave 0.6s 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+  /* 3 e 4. Itens e títulos surgem ao rolar (a classe sai depois, para o card voltar ao normal) */
+  .revelar { opacity: 0; transform: translateY(26px); transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--atraso, 0s); }
+  .secao__cabeca.revelar { transform: translateX(-40px); }
+  .secao__cabeca.revelar .secao__desc { opacity: 0; transition: opacity 0.5s 0.3s ease; }
+  .revelar.visivel, .secao__cabeca.revelar.visivel { opacity: 1; transform: none; }
+  .secao__cabeca.revelar.visivel .secao__desc { opacity: 1; }
+
+  /* 5. O número da mesa "pega" o prato que chegou voando */
+  .mesa-botao__qtd.chegou { animation: chegou 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+}
+@keyframes tracar { to { stroke-dashoffset: 0; } }
+@keyframes acender { to { fill: var(--brasa); stroke: var(--brasa); } }
+@keyframes tremular { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(0.94, 1.08); } 60% { transform: scale(1.04, 0.96); } }
+@keyframes aparecer { from { opacity: 0; } }
+@keyframes subir-suave { from { opacity: 0; transform: translateY(14px); } }
+@keyframes chegou { 40% { transform: scale(1.4); } }

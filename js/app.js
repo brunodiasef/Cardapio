@@ -267,6 +267,94 @@ function secao(categoria, itens) {
     </section>`;
 }
 
+/* ================= Movimento ================= */
+
+// Quem pediu ao celular para reduzir movimento não vê voo, camadas nem itens surgindo.
+const menosMovimento = matchMedia("(prefers-reduced-motion: reduce)");
+
+/** 2. Capa em camadas: ao rolar, madeira, onda e logo andam em velocidades diferentes. */
+function capaEmCamadas() {
+  const capa = $(".capa");
+  if (!capa || menosMovimento.matches) return;
+  const madeira = $(".capa__madeira"), onda = $(".capa__onda"), conteudo = $(".capa__conteudo");
+  let quadro = 0, ultimo = -1;
+  const mover = () => {
+    quadro = 0;
+    const altura = capa.offsetHeight;
+    const y = Math.min(Math.max(window.scrollY, 0), altura);
+    if (y === ultimo) return;
+    ultimo = y;
+    madeira.style.transform = `translate3d(0, ${y * 0.45}px, 0)`;
+    onda.style.transform = `translate3d(${-y * 0.3}px, 0, 0)`;
+    conteudo.style.transform = `translate3d(0, ${y * 0.3}px, 0)`;
+    conteudo.style.opacity = String(Math.max(0, 1 - y / (altura * 1.1)));
+  };
+  addEventListener("scroll", () => { if (!quadro) quadro = requestAnimationFrame(mover); }, { passive: true });
+  mover();
+}
+
+/** 3 e 4. Cards, linhas e títulos das categorias surgem quando entram na tela. */
+let revelador;
+function observarRevelar() {
+  if (menosMovimento.matches || !("IntersectionObserver" in window)) return;
+  revelador?.disconnect();
+  revelador = new IntersectionObserver((entradas) => {
+    let n = 0;
+    for (const e of entradas) {
+      if (!e.isIntersecting) continue;
+      const el = e.target;
+      revelador.unobserve(el);
+      const atraso = Math.min(n++, 5) * 70; // os que chegam juntos entram um depois do outro
+      el.style.setProperty("--atraso", `${atraso}ms`);
+      el.classList.add("visivel");
+      // depois de aparecer, volta ao estilo normal (hover, toque etc.)
+      setTimeout(() => { el.classList.remove("revelar", "visivel"); el.style.removeProperty("--atraso"); }, 800 + atraso);
+    }
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.1 });
+  document.querySelectorAll(".card, .linha, .secao__cabeca, .lugar__titulo, .lugar__frase").forEach((el) => {
+    if (el.dataset.revelado) return;
+    el.dataset.revelado = "1";
+    el.classList.add("revelar");
+  });
+  document.querySelectorAll(".revelar").forEach((el) => revelador.observe(el));
+}
+
+/** 5. A foto do prato voa até o botão "Minha mesa" e o número "pega" ela. */
+function voarParaMesa(img) {
+  if (!img || menosMovimento.matches || !img.naturalWidth) return;
+  const de = img.getBoundingClientRect();
+  if (!de.width || de.bottom < 0 || de.top > innerHeight) return;
+  const botao = $("#mesa-botao"), alvo = $("#mesa-qtd");
+  if (botao.hidden) return;
+  // mede o destino na posição final (sem a animação de entrada do botão)
+  const animacao = botao.style.animation;
+  botao.style.animation = "none";
+  const para = alvo.getBoundingClientRect();
+  botao.style.animation = animacao;
+  const voo = document.createElement("img");
+  voo.src = img.currentSrc || img.src;
+  voo.alt = "";
+  voo.className = "voo";
+  Object.assign(voo.style, { left: `${de.left}px`, top: `${de.top}px`, width: `${de.width}px`, height: `${de.height}px` });
+  document.body.append(voo);
+  const dx = para.left + para.width / 2 - (de.left + de.width / 2);
+  const dy = para.top + para.height / 2 - (de.top + de.height / 2);
+  const fim = Math.max(0.06, 40 / Math.max(de.width, de.height));
+  const meio = (1 + fim) / 2;
+  const voando = voo.animate([
+    { transform: "translate(0, 0) scale(1)", opacity: 1 },
+    { transform: `translate(${dx * 0.4}px, ${dy * 0.4 - 80}px) scale(${meio})`, opacity: 1, offset: 0.45 },
+    { transform: `translate(${dx}px, ${dy}px) scale(${fim})`, opacity: 0.7, borderRadius: "50%" },
+  ], { duration: 720, easing: "cubic-bezier(0.45, 0, 0.25, 1)" });
+  voando.onfinish = voando.oncancel = () => {
+    voo.remove();
+    alvo.classList.remove("chegou");
+    void alvo.offsetWidth;
+    alvo.classList.add("chegou");
+    navigator.vibrate?.(12);
+  };
+}
+
 /**
  * Carrossel com foco no meio (destaques e fotos do lugar): a foto mais perto do meio
  * fica nítida e maior; as das laterais ficam desfocadas. Tocar numa foto lateral traz
@@ -351,6 +439,7 @@ function renderizar() {
   html += categorias.map((c) => secao(c, itens.filter((i) => i.categoria === c.id))).join("");
   main.innerHTML = html;
   ativarCarrossel($(".destaques .carrossel"), $(".destaques .carrossel__pontos"));
+  observarRevelar();
   observarSecoes();
 }
 
@@ -430,6 +519,7 @@ function abrirItem(id) {
     if (e.target.closest("[data-adicionar]")) {
       const sel = d.querySelector('input[name="tamanho"]:checked');
       adicionarNaMesa(item, precos[sel.value], qtd);
+      voarParaMesa(d.querySelector(".item-foto img"));
       d.close();
     }
   };
@@ -770,7 +860,8 @@ document.addEventListener("click", (e) => {
   const rapido = e.target.closest("[data-rapido]");
   if (rapido) {
     const item = estado.itensPorId[rapido.dataset.rapido];
-    return adicionarNaMesa(item, precosValidos(item)[0]);
+    adicionarNaMesa(item, precosValidos(item)[0]);
+    return voarParaMesa(rapido.closest(".card, .linha")?.querySelector("img"));
   }
   const ir = e.target.closest("[data-ir]");
   if (ir) {
@@ -856,6 +947,7 @@ async function iniciar() {
 }
 
 iniciar();
+capaEmCamadas();
 
 // Fotos do lugar: mesmo carrossel, com pontinhos criados aqui (são fixas no index.html)
 {
