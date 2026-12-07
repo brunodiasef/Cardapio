@@ -4,6 +4,9 @@ import { pedidos, modo as modoPedidos, STATUS, linkWhatsApp } from "./pedidos.js
 
 const $ = (s, el = document) => el.querySelector(s);
 
+// Precisa vir antes de "estado": carregarMesa() usa este valor logo na criação dele.
+const VALIDADE_MESA = 12 * 3600e3; // a comanda some sozinha depois de 12 horas
+
 const estado = {
   dados: null,
   categoriasPorId: {},
@@ -14,10 +17,12 @@ const estado = {
 
 /* ================= Mesa (comanda pessoal) ================= */
 
-const VALIDADE_MESA = 12 * 3600e3; // a comanda some sozinha depois de 12 horas
+function comandaVazia() {
+  return { itens: [], taxa: true, pessoas: 1, pedidos: [], numero: null, inicio: null };
+}
 
 function carregarMesa() {
-  const vazia = { itens: [], taxa: true, pessoas: 1, pedidos: [], numero: null, inicio: null };
+  const vazia = comandaVazia();
   try {
     const m = JSON.parse(localStorage.getItem("cardapio:mesa"));
     if (m && Array.isArray(m.itens)) {
@@ -644,7 +649,14 @@ async function iniciar() {
   estado.mesa.itens = estado.mesa.itens.filter((l) => l.pedido || estado.itensPorId[l.id]);
   // QR code da mesa: ?mesa=12
   const numeroMesa = parseInt(new URLSearchParams(location.search).get("mesa"), 10);
-  if (numeroMesa >= 1 && numeroMesa <= 300) estado.mesa.numero = numeroMesa;
+  if (numeroMesa >= 1 && numeroMesa <= 300) {
+    // A comanda fica guardada no celular. Se ele leu o QR de OUTRA mesa, a comanda antiga
+    // (itens e pedidos daquela mesa) não vale aqui: começa uma nova, só mantendo a escolha dos 10%.
+    if (estado.mesa.numero && estado.mesa.numero !== numeroMesa) {
+      estado.mesa = { ...comandaVazia(), taxa: estado.mesa.taxa };
+    }
+    estado.mesa.numero = numeroMesa;
+  }
   salvarMesa();
   estado.mesa.pedidos.forEach(acompanharPedido);
 }
