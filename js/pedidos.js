@@ -1,22 +1,22 @@
 // Pedidos da mesa para o painel do garçom.
 //
 // Três modos:
-// - "firebase": com FIREBASE_CONFIG preenchido em js/config.js. O pedido vai para o
+// - "firebase": com FIREBASE_CONFIG e PEDIDOS_NO_FIREBASE em js/config.js. O pedido vai para o
 //   Firestore e aparece na hora no painel dos garçons (garcom.html).
 // - "demo": para testar sem banco de dados (localhost ou ?demo=1 na URL). Os pedidos
 //   ficam no navegador e passam entre abas do mesmo aparelho.
 // - "whatsapp": site publicado sem banco de dados. O pedido é enviado pelo WhatsApp
 //   do restaurante.
-import { FIREBASE_CONFIG } from "./config.js";
+import { erroLogin, firebase, noEmulador, temFirebase } from "./firebase.js";
+import { PEDIDOS_NO_FIREBASE } from "./config.js";
 
-const SDK = "https://www.gstatic.com/firebasejs/10.12.2";
 const JANELA_HORAS = 12; // o painel mostra os pedidos das últimas 12 horas
 
 const params = new URLSearchParams(location.search);
 if (params.has("demo")) localStorage.setItem("cardapio:demo-pedidos", "1");
 const ehDemo = ["localhost", "127.0.0.1"].includes(location.hostname) || localStorage.getItem("cardapio:demo-pedidos") === "1";
 
-export const modo = FIREBASE_CONFIG?.projectId ? "firebase" : ehDemo ? "demo" : "whatsapp";
+export const modo = temFirebase && (PEDIDOS_NO_FIREBASE || noEmulador) ? "firebase" : ehDemo ? "demo" : "whatsapp";
 
 export const STATUS = {
   novo: "Enviado · aguardando o garçom",
@@ -27,19 +27,6 @@ export const STATUS = {
 };
 
 /* ================= Firebase ================= */
-
-let fb;
-async function firebase() {
-  if (fb) return fb;
-  const [{ initializeApp }, fs, auth] = await Promise.all([
-    import(`${SDK}/firebase-app.js`),
-    import(`${SDK}/firebase-firestore.js`),
-    import(`${SDK}/firebase-auth.js`),
-  ]);
-  const app = initializeApp(FIREBASE_CONFIG);
-  fb = { fs, auth, db: fs.getFirestore(app), a: auth.getAuth(app) };
-  return fb;
-}
 
 function doDoc(snap) {
   const d = snap.data();
@@ -68,7 +55,11 @@ const viaFirebase = {
   },
   async entrar(email, senha) {
     const { auth, a } = await firebase();
-    await auth.signInWithEmailAndPassword(a, email, senha);
+    try {
+      await auth.signInWithEmailAndPassword(a, email, senha);
+    } catch (e) {
+      throw new Error(erroLogin(e));
+    }
   },
   async sair() {
     const { auth, a } = await firebase();

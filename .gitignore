@@ -2,3 +2,7 @@
 __pycache__/
 *.pyc
 node_modules/
+.claude/
+firebase-debug.log
+firestore-debug.log
+.firebase/

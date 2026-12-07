@@ -38,50 +38,51 @@ Ele vem com um painel para o dono atualizar preços, fotos e disponibilidade soz
 É um site estático, sem etapa de build. Para testar no computador:
 
 ```bash
-python3 -m http.server 8080
+python -m http.server 8080
 # abra http://localhost:8080 (cardápio) e http://localhost:8080/admin.html (painel)
 ```
 
-### Modo demonstração x banco de dados
+### Banco de dados: Firebase
 
-Enquanto `js/config.js` estiver vazio, o site roda em **modo demonstração**: lê
-`data/menu.json`, e o painel salva as alterações só no navegador de quem editou.
-Isso serve para apresentar ao dono.
+O site usa o projeto Firebase **pedra-do-elefante-cardapio** (plano grátis Spark), com o banco
+Firestore em São Paulo (`southamerica-east1`) e login por e-mail/senha. A configuração
+pública fica em `js/config.js`; quem protege os dados são as regras em `firebase/firestore.rules`.
 
-Para valer de verdade, conecte o Supabase:
+Como os dados ficam guardados (para gastar poucas leituras; o plano grátis dá 50 mil por dia):
 
-1. Crie um projeto no [Supabase](https://supabase.com) (o plano gratuito atende).
-2. No **SQL Editor**, rode `supabase/schema.sql` e depois `supabase/seed.sql`.
-3. Em **Authentication > Users**, crie o usuário do dono (e-mail e senha).
-4. No SQL Editor, dê permissão de edição a ele:
-   ```sql
-   insert into administradores (user_id)
-   select id from auth.users where email = 'email-do-dono@exemplo.com';
-   ```
-5. Em **Authentication > Sign In / Providers**, desligue "Allow new users to sign up".
-6. Preencha `js/config.js` com a URL do projeto e a chave pública (anon/publishable),
-   em **Project Settings > API**.
+- `cardapio/atual`: o cardápio inteiro num documento só. Cada visita ao cardápio = 1 leitura.
+- `fotos/lote-1`, `fotos/lote-2`…: as fotos trocadas pelo painel (~50–80 KB cada), em pacotes de
+  até ~900 KB. O celular guarda os pacotes e só baixa de novo quando mudam.
+- As fotos que já vêm com o site (`img/itens/*.webp`) continuam como arquivos e não gastam leitura.
+- Enquanto `cardapio/atual` não existir, o cardápio continua vindo de `data/menu.json`.
+- `pedidos/{id}`: os pedidos das mesas.
 
-Qualquer pessoa pode ler o cardápio, mas só quem está em `administradores` consegue alterar
-(regras de RLS em `supabase/schema.sql`).
+**Primeira vez (uma vez só):**
 
-### Pedidos pelo Firebase
+1. Em **Authentication > Users**, crie um usuário para o dono e um para os garçons (e-mail e senha).
+2. Copie o **UID** de cada um e troque `UID_DO_DONO` e `UID_DOS_GARCONS` em `firebase/firestore.rules`.
+   Publique as regras (`firebase deploy --only firestore`, ou cole em Firestore Database > Regras).
+3. Em `js/config.js`, mude `PEDIDOS_NO_FIREBASE` para `true` (antes disso, o pedido da mesa vai
+   pelo WhatsApp, porque ninguém conseguiria ver os pedidos no Firebase).
+4. O dono entra em `admin.html` e toca em **Enviar cardápio para o banco**. Pronto: daí em diante,
+   o que ele muda no painel vale para todos os clientes.
 
-1. Crie um projeto no [Firebase](https://console.firebase.google.com) (plano gratuito Spark).
-2. **Firestore Database** > Criar banco > local `southamerica-east1` (São Paulo), modo produção.
-3. Em **Regras**, cole `firebase/firestore.rules` e publique.
-4. **Authentication** > Método de login > ative **E-mail/senha**. Em **Users**, crie um usuário
-   para cada garçom (ou um usuário só para a equipe). Em Configurações, desligue o cadastro
-   público ("User account management: Enable create").
-5. No Firestore, crie a coleção `equipe` com um documento para cada usuário: o ID do documento
-   é o **UID** do usuário (aparece em Authentication > Users); o conteúdo pode ser `nome: "João"`.
-6. Em **Configurações do projeto** > Seus apps > Web, registre um app e copie o `firebaseConfig`
-   para `js/config.js` (`FIREBASE_CONFIG`).
+O rodapé do painel mostra o UID de quem está conectado, para conferir.
+
+**Sem Firebase** (`FIREBASE_CONFIG = null`), o site roda em **modo demonstração**: lê
+`data/menu.json` e o painel salva as alterações só no navegador de quem editou.
+
+### Pedidos
 
 Os garçons abrem `garcom.html`, entram com e-mail e senha, digitam o nome e deixam a tela aberta.
+Em `localhost`, sem os pedidos no Firebase, o modo de teste já vem ligado (entre abas do mesmo
+navegador); no site publicado, `?demo=1` liga o mesmo modo.
 
-Para testar sem Firebase, abra o cardápio e o painel com `?demo=1` no mesmo aparelho
-(em `localhost` o modo de teste já vem ligado).
+### Testar no computador com o Firebase Emulator
+
+Para testar gravações sem mexer no banco de verdade: rode o emulador (Firestore na porta 8081,
+Auth na 9099) com uma cópia das regras e abra `http://localhost:8080/?emulador=1` ou
+`admin.html?emulador=1`. O endereço com `?emulador=1` só vale em `localhost`.
 
 ## Publicar
 
@@ -114,10 +115,8 @@ python3 scripts/fotos_casa.py bot-rabada=rabada.jpg por-torresminho=torresmo.jpg
 
 ## Dados
 
-- `data/menu.json`: o cardápio transcrito do impresso. Itens com `"conferir"` precisam de
-  confirmação com o restaurante.
-- `scripts/gerar-seed.mjs`: gera `supabase/seed.sql` a partir do `menu.json`
-  (`node scripts/gerar-seed.mjs`).
+- `data/menu.json`: o cardápio transcrito do impresso (usado até o cardápio ir para o Firestore).
+  Itens com `"conferir"` precisam de confirmação com o restaurante.
 
 ## Estrutura
 
@@ -128,14 +127,15 @@ garcom.html           painel do garçom (pedidos das mesas)
 css/                  estilos (base, cardápio, painel)
 js/app.js             lógica do cardápio e da "Minha mesa"
 js/admin.js           lógica do painel
-js/dados.js           leitura e gravação (Supabase ou modo demonstração)
+js/dados.js           leitura e gravação do cardápio (Firestore ou modo demonstração)
+js/firebase.js        carrega o Firebase só quando precisa
 js/pedidos.js         envio e acompanhamento dos pedidos (Firebase, teste ou WhatsApp)
 js/garcom.js          lógica do painel do garçom
-js/config.js          conexão com o banco de dados (Supabase / Firebase)
+js/config.js          conexão com o Firebase
 firebase/             regras de segurança do Firestore
+firebase.json         configuração do Firebase CLI (regras, login)
 data/                 cardápio e créditos das fotos
 img/                  ícones e fotos dos itens
-supabase/             esquema do banco e dados iniciais
-scripts/              utilitários (fotos, seed)
+scripts/              utilitários (fotos)
 sw.js                 service worker (funciona com sinal fraco)
 ```

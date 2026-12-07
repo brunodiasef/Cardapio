@@ -1,0 +1,50 @@
+// Firebase carregado só quando precisa (painéis, envio de pedido).
+// O cardápio público lê os dados pela API REST (js/dados.js), sem baixar o SDK.
+import { FIREBASE_CONFIG } from "./config.js";
+
+const SDK = "https://www.gstatic.com/firebasejs/10.12.2";
+
+export const temFirebase = Boolean(FIREBASE_CONFIG?.projectId);
+
+// Teste no computador com o Firebase Emulator (firestore na 8081, auth na 9099):
+// abra http://localhost:8080/?emulador=1 (vale até fechar a aba). Nunca vale no site publicado.
+const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+if (local && new URLSearchParams(location.search).has("emulador")) sessionStorage.setItem("cardapio:emulador", "1");
+export const noEmulador = local && sessionStorage.getItem("cardapio:emulador") === "1";
+
+let pronto;
+/** Devolve { fs, auth, db, a }: módulos do Firestore e do Auth, o banco e a autenticação. */
+export function firebase() {
+  if (!pronto) {
+    pronto = Promise.all([
+      import(`${SDK}/firebase-app.js`),
+      import(`${SDK}/firebase-firestore.js`),
+      import(`${SDK}/firebase-auth.js`),
+    ]).then(([{ initializeApp }, fs, auth]) => {
+      const app = initializeApp(FIREBASE_CONFIG);
+      const db = fs.getFirestore(app), a = auth.getAuth(app);
+      if (noEmulador) {
+        fs.connectFirestoreEmulator(db, "127.0.0.1", 8081);
+        auth.connectAuthEmulator(a, "http://127.0.0.1:9099", { disableWarnings: true });
+      }
+      return { fs, auth, db, a };
+    });
+  }
+  return pronto;
+}
+
+/** Espera o Firebase dizer se há alguém logado (ele lembra o login entre visitas). */
+export async function usuarioAtual() {
+  const { auth, a } = await firebase();
+  await a.authStateReady();
+  return a.currentUser;
+}
+
+/** Mensagens de erro do login em português. */
+export function erroLogin(erro) {
+  const c = erro?.code || "";
+  if (/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)) return "E-mail ou senha incorretos.";
+  if (c.includes("too-many-requests")) return "Muitas tentativas. Espere alguns minutos e tente de novo.";
+  if (c.includes("network")) return "Sem internet. Confira a conexão e tente de novo.";
+  return "Não foi possível entrar. Tente de novo.";
+}

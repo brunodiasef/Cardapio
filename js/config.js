@@ -1,16 +1,22 @@
-// Conexão com o Supabase.
+// Conexão com o Firebase (projeto "pedra-do-elefante-cardapio").
 //
-// Enquanto estes campos estiverem vazios, o cardápio roda em MODO DEMONSTRAÇÃO:
-// lê data/menu.json e as edições do painel ficam salvas só no navegador.
-//
-// Para ligar o banco de dados, preencha com os dados do projeto
-// (Supabase > Project Settings > API). A chave "anon"/"publishable" é pública
-// por natureza: a segurança vem das regras (RLS) em supabase/schema.sql.
-export const SUPABASE_URL = "";
-export const SUPABASE_ANON_KEY = "";
+// Este objeto é público por natureza (aparece no site de qualquer jeito): quem protege
+// os dados são as regras em firebase/firestore.rules. Com ele preenchido:
+// - o cardápio é lido do Firestore (cardapio/atual); se o banco ainda estiver vazio,
+//   continua vindo de data/menu.json;
+// - o painel do dono (admin.html) pede e-mail e senha e grava no Firestore.
+// Com null, tudo roda em MODO DEMONSTRAÇÃO (data/menu.json, edições só no navegador).
+export const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBh-7Ef0e1z49TrpWMFPtgKAZoXiRIFe50",
+  authDomain: "pedra-do-elefante-cardapio.firebaseapp.com",
+  projectId: "pedra-do-elefante-cardapio",
+  storageBucket: "pedra-do-elefante-cardapio.firebasestorage.app",
+  messagingSenderId: "875494621302",
+  appId: "1:875494621302:web:820511c6c6e2fa54d59f57",
+};
 
-// Firebase: pedidos da mesa direto no painel do garçom (garcom.html).
-// Cole aqui o objeto firebaseConfig do app Web (Firebase > Configurações do projeto).
-// Ele é público por natureza: a segurança vem das regras em firebase/firestore.rules.
-// Enquanto for null, o pedido é enviado pelo WhatsApp do restaurante.
-export const FIREBASE_CONFIG = null;
+// Pedidos das mesas direto no painel do garçom (garcom.html).
+// Só ligue (true) depois que os UIDs dos garçons estiverem nas regras do Firestore:
+// antes disso ninguém conseguiria ver os pedidos. Com false, o pedido vai pelo
+// WhatsApp do restaurante (ou pelo modo de teste, em localhost).
+export const PEDIDOS_NO_FIREBASE = false;

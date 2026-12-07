@@ -1,9 +1,10 @@
 // Service worker: deixa o cardápio abrir rápido e funcionar com sinal fraco.
 // Tudo vai à rede primeiro (perguntando ao servidor se mudou), para o cliente
 // sempre ver preço e foto atualizados. O cache só entra sem sinal ou com rede lenta.
-const VERSAO = "cardapio-v3";
+const VERSAO = "cardapio-v4";
+const FOTOS_DO_BANCO = "cardapio-fotos"; // pacotes de fotos do Firestore (guardados por js/dados.js)
 const ESPERA_FOTO = 3000; // ms antes de mostrar a foto guardada
-const ESSENCIAIS = ["./", "index.html", "css/base.css", "css/app.css", "js/app.js", "js/dados.js", "js/util.js", "js/config.js", "js/pedidos.js", "data/menu.json", "img/icone.svg"];
+const ESSENCIAIS = ["./", "index.html", "css/base.css", "css/app.css", "js/app.js", "js/dados.js", "js/util.js", "js/config.js", "js/pedidos.js", "js/firebase.js", "data/menu.json", "img/icone.svg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(ESSENCIAIS)).then(() => self.skipWaiting()));
@@ -12,7 +13,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((chaves) => Promise.all(chaves.filter((k) => k !== VERSAO).map((k) => caches.delete(k))))
+      .then((chaves) => Promise.all(chaves.filter((k) => k !== VERSAO && k !== FOTOS_DO_BANCO).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });

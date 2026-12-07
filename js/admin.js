@@ -1,5 +1,5 @@
-import { fonte, usandoSupabase } from "./dados.js";
-import { blobParaDataURL, esc, normalizar, prepararFoto, SELOS, slug } from "./util.js";
+import { fonte, usandoBanco } from "./dados.js";
+import { esc, normalizar, prepararFoto, SELOS, slug } from "./util.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 
@@ -16,11 +16,12 @@ function aviso(texto) {
   tempoAviso = setTimeout(() => t.classList.remove("visivel"), 2200);
 }
 
-async function gravar(acao, msg = "Salvo ✓") {
+// O cardápio inteiro é gravado de uma vez (1 documento no Firestore).
+async function gravar(msg = "Salvo ✓") {
   try {
-    if (fonte.tipo === "local") await fonte.gravarTudo(estado.dados);
-    else await acao();
+    await fonte.gravarTudo(estado.dados);
     aviso(msg);
+    atualizarFaixaBanco();
     return true;
   } catch (erro) {
     alert(erro.message || "Não foi possível salvar.");
@@ -28,8 +29,8 @@ async function gravar(acao, msg = "Salvo ✓") {
   }
 }
 
-const salvarItem = (item, msg) => gravar(() => fonte.salvarItem(item), msg);
-const salvarCategoria = (cat, msg) => gravar(() => fonte.salvarCategoria(cat), msg);
+const salvarItem = (item, msg) => gravar(msg);
+const salvarCategoria = (cat, msg) => gravar(msg);
 
 /* ================= Lista de itens ================= */
 
@@ -216,7 +217,7 @@ function abrirEditor(id) {
   d.querySelector("#excluir")?.addEventListener("click", async () => {
     if (!confirm(`Excluir "${original.nome}" do cardápio?`)) return;
     estado.dados.itens = estado.dados.itens.filter((i) => i.id !== original.id);
-    await gravar(() => fonte.excluirItem(original.id), "Item excluído");
+    await gravar("Item excluído");
     d.close();
     renderizarItens();
   });
@@ -247,7 +248,7 @@ function abrirEditor(id) {
     botao.textContent = "Salvando…";
     try {
       if (novaFoto) {
-        item.foto = fonte.tipo === "local" ? await blobParaDataURL(novaFoto) : await fonte.enviarFoto(novaFoto, item.id);
+        item.foto = await fonte.enviarFoto(novaFoto, item.id);
       }
     } catch (erro) {
       alert(erro.message);
@@ -320,11 +321,10 @@ $("#lista-categorias").addEventListener("click", async (e) => {
   const j = i + Number(b.dataset.mover);
   [lista[i], lista[j]] = [lista[j], lista[i]];
   lista.forEach((c, n) => (c.ordem = n));
-  await gravar(() => Promise.all([salvarCatSemAviso(lista[i]), salvarCatSemAviso(lista[j])]), "Ordem atualizada ✓");
+  await gravar("Ordem atualizada ✓");
   renderizarCategorias();
   renderizarItens();
 });
-const salvarCatSemAviso = (c) => fonte.salvarCategoria(c);
 
 $("#nova-categoria").addEventListener("click", async () => {
   const nome = prompt("Nome da nova categoria:");
@@ -351,7 +351,7 @@ $("#form-info").addEventListener("submit", async (e) => {
   const novos = {};
   for (const el of e.target.elements) if (el.name) novos[el.name] = el.value.trim();
   Object.assign(r, novos);
-  await gravar(() => fonte.salvarRestaurante(novos), "Informações salvas ✓");
+  await gravar("Informações salvas ✓");
   $("#topo-nome").textContent = r.nome;
 });
 
@@ -390,8 +390,9 @@ async function abrirPainel() {
   }
   $("#tela-entrar").hidden = true;
   $("#painel").hidden = false;
-  $("#faixa-demo").hidden = usandoSupabase;
-  $("#sair").hidden = !usandoSupabase;
+  $("#faixa-demo").hidden = usandoBanco;
+  $("#sair").hidden = !usandoBanco;
+  atualizarFaixaBanco();
   $("#topo-nome").textContent = estado.dados.restaurante.nome || "";
   preencherFiltroCategorias();
   renderizarItens();
@@ -405,16 +406,42 @@ $("#form-entrar").addEventListener("submit", async (e) => {
   $("#erro-entrar").textContent = "";
   try {
     await fonte.entrar(f.email.value.trim(), f.senha.value);
-    abrirPainel();
+    iniciar();
   } catch (erro) {
     $("#erro-entrar").textContent = erro.message;
   }
 });
 
-$("#sair").addEventListener("click", () => {
-  fonte.sair();
+$("#sair").addEventListener("click", async () => {
+  await fonte.sair();
   location.reload();
 });
 
-if (usandoSupabase && !fonte.logado()) $("#tela-entrar").hidden = false;
-else abrirPainel();
+/* ================= Banco de dados (Firebase) ================= */
+
+// Enquanto o cardápio não estiver no Firestore, o painel mostra o data/menu.json e
+// oferece enviá-lo. Qualquer alteração salva também envia o cardápio inteiro.
+function atualizarFaixaBanco() {
+  $("#faixa-banco").hidden = !(usandoBanco && fonte.bancoVazio());
+}
+$("#enviar-banco").addEventListener("click", async (e) => {
+  e.target.disabled = true;
+  e.target.textContent = "Enviando…";
+  const ok = await gravar("Cardápio enviado ao banco ✓");
+  e.target.disabled = false;
+  e.target.textContent = "Enviar cardápio para o banco";
+  if (ok) atualizarFaixaBanco();
+});
+
+async function iniciar() {
+  if (!usandoBanco) return abrirPainel();
+  const usuario = await fonte.usuario().catch(() => null);
+  if (!usuario) {
+    $("#tela-entrar").hidden = false;
+    return;
+  }
+  $("#quem").textContent = `Conectado como ${usuario.email} · código do usuário (UID): ${usuario.uid}`;
+  abrirPainel();
+}
+
+iniciar();

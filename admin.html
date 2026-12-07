@@ -24,7 +24,7 @@
     </div>
   </header>
 
-  <!-- Login (só com Supabase) -->
+  <!-- Login (só com o Firebase ligado) -->
   <section class="entrar" id="tela-entrar" hidden>
     <form class="entrar__caixa" id="form-entrar">
       <h1>Entrar no painel</h1>
@@ -45,6 +45,17 @@
       <div class="faixa-demo__acoes">
         <button class="botao botao--claro" id="baixar-json">Baixar dados</button>
         <button class="botao botao--claro" id="restaurar">Restaurar original</button>
+      </div>
+    </div>
+
+    <div class="faixa-demo" id="faixa-banco" hidden>
+      <div>
+        <strong>O cardápio ainda não está no banco de dados.</strong>
+        Os clientes continuam vendo o cardápio do site. Envie uma vez para começar a editar de verdade
+        (qualquer alteração salva também envia).
+      </div>
+      <div class="faixa-demo__acoes">
+        <button class="botao botao--claro" id="enviar-banco">Enviar cardápio para o banco</button>
       </div>
     </div>
 
@@ -91,6 +102,7 @@
   <dialog class="editor" id="editor"></dialog>
   <div class="aviso-toast" id="toast" role="status" aria-live="polite"></div>
 
+  <p class="quem" id="quem"></p>
   <script type="module" src="js/admin.js"></script>
 </body>
 </html>

@@ -38,7 +38,7 @@ function adicionarNaMesa(item, preco, qtd = 1) {
   // Itens já enviados ficam fechados; o mesmo prato pedido de novo vira uma linha nova
   const existente = estado.mesa.itens.find((l) => l.chave === chave && !l.pedido);
   if (existente) existente.qtd += qtd;
-  else estado.mesa.itens.push({ chave, id: item.id, nome: item.nome, rotulo: preco.rotulo, valor: Number(preco.valor), foto: item.foto, qtd });
+  else estado.mesa.itens.push({ chave, id: item.id, nome: item.nome, rotulo: preco.rotulo, valor: Number(preco.valor), foto: item.foto.startsWith("data:") ? "" : item.foto, qtd });
   if (!estado.mesa.inicio) estado.mesa.inicio = Date.now();
   salvarMesa();
   const botao = $("#mesa-botao");
@@ -343,7 +343,7 @@ function linhaMesa(l, i, editavel) {
   const icone = estado.categoriasPorId[estado.itensPorId[l.id]?.categoria]?.icone || "🍽️";
   return `
     <li class="mesa-item">
-      <img src="${esc(l.foto)}" alt="" loading="lazy" data-icone="${esc(icone)}">
+      <img src="${esc(estado.itensPorId[l.id]?.foto || l.foto)}" alt="" loading="lazy" data-icone="${esc(icone)}">
       <div class="mesa-item__info">
         <p class="mesa-item__nome">${editavel ? "" : `<b>${l.qtd}×</b> `}${esc(l.nome)}</p>
         <p class="mesa-item__sub">${esc(l.rotulo)} · ${dinheiro(l.valor)}</p>

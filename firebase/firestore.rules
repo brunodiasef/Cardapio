@@ -1,20 +1,40 @@
 rules_version = '2';
 
-// Regras do Firestore para os pedidos das mesas.
-// Cole este conteúdo em Firebase > Firestore Database > Regras e publique.
+// Regras do Firestore do cardápio digital (Pedra do Elefante).
+// Publicadas pelo Firebase CLI (firebase deploy --only firestore). Também podem ser
+// coladas em Firebase > Firestore Database > Regras.
+//
+// Quem é quem: os UIDs ficam em Authentication > Users > "UID do usuário".
 service cloud.firestore {
   match /databases/{db}/documents {
 
-    // Garçons e dono: quem tem um documento em equipe/{uid}.
-    function daEquipe() {
-      return request.auth != null && exists(/databases/$(db)/documents/equipe/$(request.auth.uid));
+    // Dono: único que altera o cardápio.
+    function dono() {
+      return request.auth != null && request.auth.uid in ['UID_DO_DONO'];
+    }
+
+    // Equipe (dono e garçons): vê e atende os pedidos das mesas.
+    function equipe() {
+      return request.auth != null && request.auth.uid in ['UID_DO_DONO', 'UID_DOS_GARCONS'];
+    }
+
+    // Cardápio inteiro num documento só (cardapio/atual): qualquer um lê, só o dono grava.
+    match /cardapio/{doc} {
+      allow read: if true;
+      allow write: if dono();
+    }
+
+    // Fotos trocadas pelo painel, em pacotes de até ~900 KB (fotos/lote-1, fotos/lote-2...).
+    match /fotos/{lote} {
+      allow read: if true;
+      allow write: if dono();
     }
 
     match /pedidos/{id} {
       // O cliente acompanha só o próprio pedido (precisa saber o id, que é aleatório).
       allow get: if true;
       // Só a equipe vê a lista de pedidos.
-      allow list: if daEquipe();
+      allow list: if equipe();
 
       // Qualquer cliente pode enviar um pedido, desde que no formato certo.
       allow create: if request.resource.data.keys().hasOnly(['mesa', 'itens', 'obs', 'total', 'status', 'garcom', 'criado'])
@@ -29,17 +49,11 @@ service cloud.firestore {
         && request.resource.data.criado == request.time;
 
       // A equipe só muda o status e quem pegou.
-      allow update: if daEquipe()
+      allow update: if equipe()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'garcom'])
         && request.resource.data.status in ['novo', 'recebido', 'entregue', 'cancelado'];
 
       allow delete: if false;
-    }
-
-    // Lista da equipe: criada à mão no console do Firebase.
-    match /equipe/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
-      allow write: if false;
     }
   }
 }
