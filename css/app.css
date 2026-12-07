@@ -223,13 +223,25 @@
 .lugar { padding: 36px 0 8px; background: var(--carvao); color: var(--madeira); text-align: center; }
 .lugar__titulo { margin: 0; font-family: var(--fonte-caps); font-size: 26px; letter-spacing: 0.16em; text-transform: uppercase; }
 .lugar__frase { max-width: 34ch; margin: 6px auto 18px; padding: 0 20px; font-family: var(--fonte-titulo); font-style: italic; color: #bfb4a2; }
+/* Mesmo carrossel dos destaques: 3 fotos à vista, a do meio em foco e as laterais desfocadas */
+.lugar__janela { max-width: var(--largura); margin: 0 auto; }
 .lugar__fotos {
-  display: grid; grid-auto-flow: column; grid-auto-columns: min(62vw, 240px); gap: 10px;
-  max-width: var(--largura); margin: 0 auto; padding: 0 20px 6px;
+  --col: min(56vw, 300px);
+  position: relative;
+  display: grid; grid-auto-flow: column; grid-auto-columns: var(--col); gap: 4px;
+  padding: 6px calc(50% - var(--col) / 2) 12px;
   overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
 }
 .lugar__fotos::-webkit-scrollbar { display: none; }
-.lugar__fotos img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--raio); scroll-snap-align: center; }
+.lugar__fotos img {
+  width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--raio); scroll-snap-align: center;
+  transform: scale(0.84); filter: blur(3px) brightness(0.6) saturate(0.85); cursor: pointer;
+  transition: transform 0.35s ease, filter 0.35s ease, box-shadow 0.35s ease;
+}
+.lugar__fotos img.em-foco { transform: none; filter: none; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); cursor: default; }
+.lugar .carrossel__pontos { padding-bottom: 6px; }
+.lugar .carrossel__pontos span { background: rgba(232, 211, 172, 0.28); }
+.lugar .carrossel__pontos span.ativo { background: var(--brasa); }
 
 /* ================= Rodapé ================= */
 .rodape {
@@ -393,6 +405,7 @@
   .cardapio { padding-inline: 24px; }
   .secao__titulo { font-size: 30px; }
   .carrossel { --col: 320px; margin: 0; padding-inline: calc(50% - var(--col) / 2); gap: 10px; }
+  .lugar__fotos { --col: 320px; gap: 10px; }
 }
 @media (max-width: 420px) {
   .capa__conteudo { padding-left: 22%; padding-right: 12px; }

@@ -268,14 +268,14 @@ function secao(categoria, itens) {
 }
 
 /**
- * Carrossel dos destaques: a foto mais perto do meio fica em foco (nítida e maior);
- * as das laterais ficam desfocadas. Tocar numa foto lateral traz ela para o meio.
+ * Carrossel com foco no meio (destaques e fotos do lugar): a foto mais perto do meio
+ * fica nítida e maior; as das laterais ficam desfocadas. Tocar numa foto lateral traz
+ * ela para o meio. "pontos" é a fileira de pontinhos que mostra qual está em foco.
  */
-function ativarCarrossel() {
-  const trilho = document.querySelector(".carrossel");
+function ativarCarrossel(trilho, caixaPontos) {
   if (!trilho) return;
   const cards = [...trilho.children];
-  const pontos = [...document.querySelectorAll(".carrossel__pontos span")];
+  const pontos = caixaPontos ? [...caixaPontos.children] : [];
   let quadro = 0;
   const marcar = () => {
     quadro = 0;
@@ -295,7 +295,7 @@ function ativarCarrossel() {
   trilho.addEventListener("scroll", () => { if (!quadro) quadro = requestAnimationFrame(marcar); }, { passive: true });
   // Foto lateral: o toque só traz para o meio (não abre o item)
   trilho.addEventListener("click", (e) => {
-    const card = e.target.closest(".destaque");
+    const card = cards.find((c) => c.contains(e.target));
     if (card && !card.classList.contains("em-foco")) {
       e.preventDefault();
       e.stopPropagation();
@@ -350,7 +350,7 @@ function renderizar() {
 
   html += categorias.map((c) => secao(c, itens.filter((i) => i.categoria === c.id))).join("");
   main.innerHTML = html;
-  ativarCarrossel();
+  ativarCarrossel($(".destaques .carrossel"), $(".destaques .carrossel__pontos"));
   observarSecoes();
 }
 
@@ -856,6 +856,19 @@ async function iniciar() {
 }
 
 iniciar();
+
+// Fotos do lugar: mesmo carrossel, com pontinhos criados aqui (são fixas no index.html)
+{
+  const fotos = $(".lugar__fotos");
+  if (fotos?.children.length > 1) {
+    const pontos = document.createElement("div");
+    pontos.className = "carrossel__pontos";
+    pontos.setAttribute("aria-hidden", "true");
+    pontos.innerHTML = [...fotos.children].map(() => "<span></span>").join("");
+    fotos.after(pontos);
+  }
+  ativarCarrossel(fotos, $(".lugar .carrossel__pontos"));
+}
 
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   // Quando sai uma versão nova do site, recarrega uma vez para mostrar a novidade
