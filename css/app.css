@@ -479,3 +479,85 @@
 @keyframes aparecer { from { opacity: 0; } }
 @keyframes subir-suave { from { opacity: 0; transform: translateY(14px); } }
 @keyframes chegou { 40% { transform: scale(1.4); } }
+
+/* ================= Movimento (parte 2) ================= */
+
+/* 8. Abas: vidro fosco e uma pílula que desliza até a categoria da tela */
+.abas { background: rgba(28, 26, 23, 0.84); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
+.abas__lista { position: relative; }
+.abas__marcador {
+  position: absolute; left: 0; top: 50%; height: 42px; margin-top: -21px; width: 0;
+  border-radius: 999px; background: var(--madeira); opacity: 0; pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.3, 1.25, 0.5, 1), width 0.45s cubic-bezier(0.3, 1.25, 0.5, 1), opacity 0.2s;
+}
+.aba { position: relative; z-index: 1; }
+.aba.ativa { background: transparent; color: var(--carvao); }
+
+/* 6. A foto do card cresce até a tela do prato */
+::view-transition-group(foto-prato) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); border-radius: 16px; overflow: clip; }
+::view-transition-old(foto-prato), ::view-transition-new(foto-prato) { height: 100%; object-fit: cover; animation-duration: 0.45s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }
+.folha.crescendo[open] { animation: none; }
+
+/* 7. Total da mesa rolando: números da mesma largura, para não "tremer" */
+.mesa-botao strong, .resumo__linha span, .resumo__linha strong { font-variant-numeric: tabular-nums; }
+#mesa-total.rolando { color: #fff; }
+
+/* 9. Linha do tempo do pedido */
+.etapas { position: relative; margin-bottom: 10px; padding: 12px 10px 8px; border-radius: 14px; background: #fff; box-shadow: var(--sombra); }
+.etapas ol { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; }
+.etapas li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center; color: var(--tinta-suave); }
+.etapas li::before { content: ""; box-sizing: border-box; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #d6ccbb; background: #fff; transition: background 0.3s, border-color 0.3s; }
+.etapas li.feito { color: var(--tinta); }
+.etapas li.feito::before { border-color: var(--verde); background: var(--verde); }
+.etapas li.esperando::before { border-color: var(--brasa); animation: pulsar 1.4s ease-in-out infinite; }
+.etapas li.agora::before { animation: estalo 0.5s 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.etapas__check { position: absolute; top: 0; left: 50%; width: 18px; height: 18px; margin-left: -9px; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.etapas__check path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.etapas__check.agora path { animation: riscar 0.45s 0.8s ease-out both; }
+.etapas__barra { position: absolute; z-index: 0; top: 20px; left: 16.67%; right: 16.67%; height: 3px; border-radius: 3px; background: #e6ddcd; }
+.etapas__barra span { display: block; width: var(--ate); height: 100%; border-radius: inherit; background: var(--verde); }
+.etapas__barra span.anima { animation: encher 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.etapas small { display: block; margin-top: 6px; font-size: 11px; text-align: right; color: var(--tinta-suave); }
+@keyframes encher { from { width: var(--de); } to { width: var(--ate); } }
+@keyframes estalo { 0% { transform: scale(0.6); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes pulsar { 50% { box-shadow: 0 0 0 5px rgba(216, 88, 42, 0.18); } }
+@keyframes riscar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* 10. Conta paga: agradecimento com brasas subindo */
+.festa {
+  position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 24px;
+  background: rgba(20, 18, 15, 0.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  overflow: hidden; animation: aparecer 0.3s ease-out; transition: opacity 0.35s;
+}
+.festa.saindo { opacity: 0; }
+.festa__cartao {
+  position: relative; z-index: 1; display: grid; justify-items: center; gap: 8px;
+  width: min(100%, 340px); padding: 26px 22px 20px; border-radius: 22px;
+  background: var(--papel); text-align: center; box-shadow: var(--sombra-forte);
+  animation: festa-entra 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.festa__icone { display: inline-block; font-size: 46px; transform-origin: 50% 90%; animation: tremular 1.6s ease-in-out infinite; }
+.festa__cartao strong { font-family: var(--fonte-titulo); font-size: 28px; color: var(--verde); }
+.festa__cartao p { margin: 0 0 8px; color: var(--tinta-suave); }
+.festa__brasa { position: absolute; bottom: -12px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 8px 2px rgba(240, 138, 60, 0.55); }
+@keyframes festa-entra { from { opacity: 0; transform: scale(0.8) translateY(20px); } }
+
+/* 11. No computador, "Minha mesa" fica fixa numa coluna à direita */
+@media (min-width: 1100px) {
+  body.com-lateral { padding-right: 380px; }
+  .folha.lateral {
+    position: fixed; inset: 0 0 0 auto; z-index: 25;
+    width: 380px; max-width: none; height: 100dvh; max-height: none; margin: 0;
+    border-radius: 0; box-shadow: -14px 0 40px rgba(28, 26, 23, 0.14);
+  }
+  .folha.lateral[open] { animation: lateral-entra 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+@keyframes lateral-entra { from { transform: translateX(60px); opacity: 0; } }
+
+/* 12. Cards que inclinam com o mouse, com um brilho que segue o ponteiro */
+.card.inclinado { transition: transform 0.08s linear, box-shadow 0.2s; box-shadow: 0 18px 40px rgba(28, 26, 23, 0.18); }
+.card.inclinado::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(circle at var(--brilho-x, 50%) var(--brilho-y, 50%), rgba(255, 255, 255, 0.22), transparent 55%);
+}

@@ -53,10 +53,43 @@ function adicionarNaMesa(item, preco, qtd = 1) {
 
 /* Acompanha o status dos pedidos enviados (garçom recebeu, entregou) */
 const assinaturas = {};
+const statusAnterior = {}; // pedido → status antes da última mudança (para animar a linha do tempo)
+
+/* 9. Linha do tempo do pedido: Enviado → A caminho → Entregue */
+const ETAPAS = { novo: 0, recebido: 1, entregue: 2 };
+function linhaDoTempo(p) {
+  const hora = `<small>${new Date(p.hora).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</small>`;
+  if (!(p.status in ETAPAS)) {
+    return `<p class="status status--${esc(p.status)}">${esc(textoStatus(p))}${hora}</p>`;
+  }
+  const n = ETAPAS[p.status];
+  const antes = statusAnterior[p.id];
+  const de = antes in ETAPAS ? ETAPAS[antes] : n;
+  delete statusAnterior[p.id]; // anima uma vez só
+  const passo = (i, texto, extra = "") => {
+    const classe = i <= n ? "feito" : i === n + 1 ? "esperando" : "";
+    const chegouAgora = de < i && i <= n ? "agora" : "";
+    return `<li class="${classe} ${chegouAgora}">${extra}${texto}</li>`;
+  };
+  const check = n === 2
+    ? `<svg class="etapas__check ${de < 2 ? "agora" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>`
+    : "";
+  return `
+    <div class="etapas" style="--de:${de * 50}%; --ate:${n * 50}%" aria-label="${esc(textoStatus(p))}">
+      <div class="etapas__barra"><span class="${de !== n ? "anima" : ""}"></span></div>
+      <ol>
+        ${passo(0, "Enviado")}
+        ${passo(1, p.garcom ? `${esc(p.garcom)} a caminho` : "A caminho")}
+        ${passo(2, "Entregue", check)}
+      </ol>
+      ${hora}
+    </div>`;
+}
 function acompanharPedido(p) {
   if (modoPedidos === "whatsapp" || assinaturas[p.id] || !["novo", "recebido"].includes(p.status)) return;
   assinaturas[p.id] = pedidos.acompanhar(p.id, (doc) => {
     if (!doc || (doc.status === p.status && doc.garcom === p.garcom)) return;
+    statusAnterior[p.id] = p.status; // a linha do tempo anima a partir daqui
     p.status = doc.status;
     p.garcom = doc.garcom || "";
     salvarMesa();
@@ -112,8 +145,8 @@ function acompanharConta(c) {
     if (["pago", "cancelado"].includes(c.status)) assinaturas[c.id].then((parar) => parar?.());
     if (c.status === "pago") {
       fecharComanda();
-      aviso("Conta paga ✓ Obrigado pela visita!");
       $("#folha-mesa").open && $("#folha-mesa").close();
+      comemorar();
       return;
     }
     salvarMesa();
@@ -133,9 +166,83 @@ function contasMesa(linhas = estado.mesa.itens) {
 
 function atualizarBotaoMesa() {
   const { qtd, subtotal } = contasMesa();
-  $("#mesa-botao").hidden = qtd === 0;
+  $("#mesa-botao").hidden = qtd === 0 || lateralAberta();
   $("#mesa-qtd").textContent = qtd;
-  $("#mesa-total").textContent = dinheiro(subtotal);
+  rolarTotal(subtotal);
+  sincronizarLateral();
+}
+
+/* 7. O total da mesa "rola" até o valor novo, como um contador */
+let totalMostrado = null, quadroTotal = 0, garantiaTotal = 0;
+function rolarTotal(alvo) {
+  const el = $("#mesa-total");
+  cancelAnimationFrame(quadroTotal);
+  clearTimeout(garantiaTotal);
+  const inicio = totalMostrado;
+  if (inicio === null || inicio === alvo || menosMovimento.matches) {
+    totalMostrado = alvo;
+    el.textContent = dinheiro(alvo);
+    return;
+  }
+  const t0 = performance.now(), duracao = 650;
+  el.classList.add("rolando");
+  const passo = (agora) => {
+    const t = Math.min(1, (agora - t0) / duracao);
+    const suave = 1 - Math.pow(1 - t, 3);
+    totalMostrado = inicio + (alvo - inicio) * suave;
+    el.textContent = dinheiro(totalMostrado);
+    if (t < 1) quadroTotal = requestAnimationFrame(passo);
+    else { totalMostrado = alvo; el.textContent = dinheiro(alvo); el.classList.remove("rolando"); }
+  };
+  quadroTotal = requestAnimationFrame(passo);
+  // garantia: se a tela parar de desenhar (cliente trocou de aba), o valor final aparece mesmo assim
+  garantiaTotal = setTimeout(() => {
+    cancelAnimationFrame(quadroTotal);
+    totalMostrado = alvo;
+    el.textContent = dinheiro(alvo);
+    el.classList.remove("rolando");
+  }, duracao + 150);
+}
+
+/* 10. Conta paga: brasas sobem e aparece o agradecimento */
+function comemorar() {
+  document.querySelector(".festa")?.remove();
+  const festa = document.createElement("div");
+  festa.className = "festa";
+  festa.setAttribute("role", "status");
+  festa.innerHTML = `
+    <div class="festa__cartao">
+      <span class="festa__icone" aria-hidden="true">🔥</span>
+      <strong>Conta paga ✓</strong>
+      <p>Obrigado pela visita!<br>Volte sempre à Pedra do Elefante.</p>
+      <button class="botao" data-fechar-festa>Fechar</button>
+    </div>`;
+  document.body.append(festa);
+  const fechar = () => {
+    festa.classList.add("saindo");
+    setTimeout(() => festa.remove(), 350);
+  };
+  festa.addEventListener("click", fechar);
+  setTimeout(fechar, 4500);
+  if (menosMovimento.matches) return;
+  const cores = ["#d8582a", "#f08a3c", "#f6c15b", "#e8d3ac"];
+  for (let i = 0; i < 34; i++) {
+    const brasa = document.createElement("span");
+    brasa.className = "festa__brasa";
+    const tamanho = 4 + Math.random() * 7;
+    Object.assign(brasa.style, {
+      left: `${Math.random() * 100}%`, width: `${tamanho}px`, height: `${tamanho}px`,
+      background: cores[i % cores.length],
+    });
+    festa.append(brasa);
+    const subida = innerHeight * (0.55 + Math.random() * 0.5);
+    const deriva = (Math.random() - 0.5) * 160;
+    brasa.animate([
+      { transform: "translate(0, 0) scale(1)", opacity: 0 },
+      { opacity: 1, offset: 0.15 },
+      { transform: `translate(${deriva}px, ${-subida}px) scale(0.3)`, opacity: 0 },
+    ], { duration: 1800 + Math.random() * 1600, delay: Math.random() * 700, easing: "cubic-bezier(0.2, 0.6, 0.4, 1)", fill: "both" });
+  }
 }
 
 /* ================= Utilidades de interface ================= */
@@ -324,8 +431,10 @@ function voarParaMesa(img) {
   if (!img || menosMovimento.matches || !img.naturalWidth) return;
   const de = img.getBoundingClientRect();
   if (!de.width || de.bottom < 0 || de.top > innerHeight) return;
-  const botao = $("#mesa-botao"), alvo = $("#mesa-qtd");
-  if (botao.hidden) return;
+  const botao = $("#mesa-botao");
+  // No computador com a mesa aberta ao lado, o prato voa para o título dela
+  const alvo = lateralAberta() ? $("#folha-mesa .folha__titulo") : $("#mesa-qtd");
+  if (!alvo || (!lateralAberta() && botao.hidden)) return;
   // mede o destino na posição final (sem a animação de entrada do botão)
   const animacao = botao.style.animation;
   botao.style.animation = "none";
@@ -393,6 +502,68 @@ function ativarCarrossel(trilho, caixaPontos) {
   // Começa com a 2ª foto no meio, para já aparecerem as três
   if (cards.length >= 3) centralizar(cards[1], false);
   marcar();
+  // Se a largura mudar (girar o celular, abrir a mesa ao lado no PC), recentraliza a foto em foco
+  if ("ResizeObserver" in window) {
+    let largura = trilho.clientWidth;
+    new ResizeObserver(() => {
+      if (trilho.clientWidth === largura) return;
+      largura = trilho.clientWidth;
+      const foco = trilho.querySelector(".em-foco");
+      if (foco) centralizar(foco, false);
+    }).observe(trilho);
+  }
+}
+
+/* ================= 11. No computador: "Minha mesa" fixa ao lado ================= */
+
+const telaLarga = matchMedia("(min-width: 1100px)");
+let lateralEscondida = false; // o cliente fechou a coluna no ✕ (volta ao tocar no botão)
+const lateralAberta = () => $("#folha-mesa").open && $("#folha-mesa").classList.contains("lateral");
+
+function sincronizarLateral() {
+  if (!estado.dados) return;
+  const d = $("#folha-mesa");
+  const temAlgo = estado.mesa.itens.length > 0;
+  if (telaLarga.matches && temAlgo && !lateralEscondida) {
+    if (!d.open) abrirMesa({ lateral: true });
+    else if (lateralAberta()) redesenharMesa?.();
+  } else if (lateralAberta() && (!telaLarga.matches || !temAlgo)) {
+    d.close();
+  }
+  document.body.classList.toggle("com-lateral", lateralAberta());
+}
+telaLarga.addEventListener("change", () => { lateralEscondida = false; sincronizarLateral(); atualizarBotaoMesa(); });
+
+/* ================= 12. Cards que inclinam seguindo o mouse (só no PC) ================= */
+
+function inclinarCards() {
+  if (menosMovimento.matches || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const main = $("#cardapio");
+  let atual = null, quadro = 0, evento = null;
+  const soltar = (card) => {
+    if (!card) return;
+    card.classList.remove("inclinado");
+    card.style.transform = "";
+  };
+  const mover = () => {
+    quadro = 0;
+    const card = evento.target.closest?.(".card");
+    if (card !== atual) { soltar(atual); atual = card; }
+    if (!card || card.classList.contains("revelar")) return;
+    const r = card.getBoundingClientRect();
+    const x = (evento.clientX - r.left) / r.width - 0.5;   // -0,5 a 0,5
+    const y = (evento.clientY - r.top) / r.height - 0.5;
+    card.classList.add("inclinado");
+    card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg) translateY(-4px)`;
+    card.style.setProperty("--brilho-x", `${((x + 0.5) * 100).toFixed(1)}%`);
+    card.style.setProperty("--brilho-y", `${((y + 0.5) * 100).toFixed(1)}%`);
+  };
+  main.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    evento = e;
+    if (!quadro) quadro = requestAnimationFrame(mover);
+  });
+  main.addEventListener("pointerleave", () => { soltar(atual); atual = null; });
 }
 
 function renderizar() {
@@ -445,10 +616,26 @@ function renderizar() {
 
 function renderizarAbas() {
   const abas = $("#abas");
-  abas.innerHTML = categoriasVisiveis()
+  // 8. O marcador é uma "pílula" só, que desliza até a aba da categoria na tela
+  abas.innerHTML = `<span class="abas__marcador" aria-hidden="true"></span>` + categoriasVisiveis()
     .map((c) => `<button class="aba" data-ir="${esc(c.id)}">${c.icone ? `<span aria-hidden="true">${esc(c.icone)}</span>` : ""}${esc(c.nome)}</button>`)
     .join("");
+  // As fontes carregam depois e mudam a largura das abas: reposiciona o marcador
+  document.fonts?.ready.then(() => moverMarcador(false));
 }
+
+function moverMarcador(suave = true) {
+  const marcador = $(".abas__marcador");
+  const ativa = $(".aba.ativa");
+  if (!marcador) return;
+  if (!ativa) { marcador.style.opacity = "0"; return; }
+  if (!suave) marcador.style.transition = "none";
+  marcador.style.width = `${ativa.offsetWidth}px`;
+  marcador.style.transform = `translateX(${ativa.offsetLeft}px)`;
+  marcador.style.opacity = "1";
+  if (!suave) { void marcador.offsetWidth; marcador.style.transition = ""; }
+}
+addEventListener("resize", () => moverMarcador(false));
 
 let observador;
 function observarSecoes() {
@@ -461,6 +648,7 @@ function observarSecoes() {
 }
 
 function marcarAba(id) {
+  const primeira = !$(".aba.ativa");
   document.querySelectorAll(".aba").forEach((a) => {
     const ativa = a.dataset.ir === id;
     a.classList.toggle("ativa", ativa);
@@ -469,11 +657,12 @@ function marcarAba(id) {
       lista.scrollTo({ left: a.offsetLeft - lista.clientWidth / 2 + a.clientWidth / 2, behavior: "smooth" });
     }
   });
+  moverMarcador(!primeira);
 }
 
 /* ================= Folha do item ================= */
 
-function abrirItem(id) {
+function abrirItem(id, origem = null) {
   const item = estado.itensPorId[id];
   if (!item) return;
   const precos = precosValidos(item);
@@ -524,7 +713,30 @@ function abrirItem(id) {
     }
   };
   atualizar();
-  abrirFolha(d);
+  crescerFoto(origem, d, () => abrirFolha(d));
+}
+
+/**
+ * 6. A foto do card cresce até virar a foto da tela do prato (View Transitions).
+ * Em navegadores sem esse recurso, ou com "reduzir movimento", a tela só abre.
+ */
+function crescerFoto(origem, d, abrir) {
+  const destino = d.querySelector(".item-foto img");
+  if (!origem || !destino || !document.startViewTransition || menosMovimento.matches || !origem.naturalWidth) return abrir();
+  origem.style.viewTransitionName = "foto-prato";
+  d.classList.add("crescendo"); // a folha não faz a própria animação de entrada ao mesmo tempo
+  const transicao = document.startViewTransition(() => {
+    origem.style.viewTransitionName = "";
+    destino.style.viewTransitionName = "foto-prato";
+    abrir();
+  });
+  const limpar = () => {
+    destino.style.viewTransitionName = "";
+    d.classList.remove("crescendo");
+  };
+  transicao.finished.finally(limpar);
+  setTimeout(limpar, 1200); // garantia: nunca deixa a foto "presa" na transição
+
 }
 
 /* ================= Folha da mesa ================= */
@@ -554,7 +766,7 @@ function textoStatus(p) {
   return STATUS[p.status] || p.status;
 }
 
-function abrirMesa() {
+function abrirMesa({ lateral = false } = {}) {
   const d = $("#folha-mesa");
   const restaurante = estado.dados.restaurante;
   const podeEnviar = modoPedidos !== "whatsapp" || !!(restaurante.whatsapp || "").replace(/\D/g, "");
@@ -648,7 +860,7 @@ function abrirMesa() {
           <h3 class="mesa-grupo">Já pedido</h3>
           ${enviados.map(({ p, itens }) => `
             <div class="pedido-enviado">
-              <p class="status status--${esc(p.status)}">${esc(textoStatus(p))}<small>${new Date(p.hora).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</small></p>
+              ${linhaDoTempo(p)}
               <ul class="mesa-lista">${itens.map((l) => linhaMesa(l, 0, false)).join("")}</ul>
             </div>`).join("")}` : ""}
         ${estado.mesa.conta && estado.mesa.conta.status !== "pago" ? `
@@ -772,7 +984,11 @@ function abrirMesa() {
   }
 
   d.onclick = (e) => {
-    if (e.target === d || e.target.closest("[data-fechar]")) return d.close();
+    if (e.target.closest("[data-fechar]")) {
+      if (lateralAberta()) lateralEscondida = true; // no PC: fica fechada até tocar no botão da mesa
+      return d.close();
+    }
+    if (e.target === d && !lateralAberta()) return d.close();
     const b = e.target.closest("button");
     if (!b) return;
     if (b.dataset.linha !== undefined) {
@@ -807,10 +1023,23 @@ function abrirMesa() {
   d.onchange = (e) => {
     if (e.target.matches("[data-taxa]")) { estado.mesa.taxa = e.target.checked; salvarMesa(); desenhar(); }
   };
-  d.onclose = () => { redesenharMesa = null; };
+  d.onclose = () => {
+    redesenharMesa = null;
+    d.classList.remove("lateral");
+    document.body.classList.remove("com-lateral");
+    setTimeout(atualizarBotaoMesa); // mostra o botão da mesa de novo (ou reabre a coluna no PC)
+  };
   redesenharMesa = () => { if (etapa === "lista") desenhar(); };
+  d.classList.toggle("lateral", lateral);
   desenhar();
-  abrirFolha(d);
+  if (!estado.mesa.itens.length) return;
+  if (lateral) {
+    if (!d.open) d.show(); // sem fundo escuro: o cardápio continua usável ao lado
+    document.body.classList.add("com-lateral");
+    $("#mesa-botao").hidden = true;
+  } else {
+    abrirFolha(d);
+  }
 }
 
 function mostrarAoGarcom() {
@@ -856,7 +1085,7 @@ async function abrirCreditos() {
 
 document.addEventListener("click", (e) => {
   const abrir = e.target.closest("[data-abrir]");
-  if (abrir && !abrir.closest("dialog")) return abrirItem(abrir.dataset.abrir);
+  if (abrir && !abrir.closest("dialog")) return abrirItem(abrir.dataset.abrir, abrir.querySelector("img"));
   const rapido = e.target.closest("[data-rapido]");
   if (rapido) {
     const item = estado.itensPorId[rapido.dataset.rapido];
@@ -870,7 +1099,11 @@ document.addEventListener("click", (e) => {
   }
 });
 
-$("#mesa-botao").addEventListener("click", abrirMesa);
+$("#mesa-botao").addEventListener("click", () => {
+  lateralEscondida = false;
+  if (telaLarga.matches) sincronizarLateral();
+  else abrirMesa();
+});
 $("#abrir-creditos").addEventListener("click", abrirCreditos);
 
 $("#abrir-busca").addEventListener("click", () => {
@@ -948,6 +1181,7 @@ async function iniciar() {
 
 iniciar();
 capaEmCamadas();
+inclinarCards();
 
 // Fotos do lugar: mesmo carrossel, com pontinhos criados aqui (são fixas no index.html)
 {
