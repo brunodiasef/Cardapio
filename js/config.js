@@ -15,6 +15,10 @@ export const FIREBASE_CONFIG = {
   appId: "1:875494621302:web:820511c6c6e2fa54d59f57",
 };
 
+// Endereço publicado do cardápio: é para onde apontam os QR codes das mesas (qrcodes.html).
+// Se o site mudar de endereço, troque aqui e imprima os QR codes de novo.
+export const ENDERECO_DO_CARDAPIO = "https://brunodiasef.github.io/Cardapio/";
+
 // Pedidos das mesas direto no painel do garçom (garcom.html).
 // Só ligue (true) depois que os UIDs dos garçons estiverem nas regras do Firestore:
 // antes disso ninguém conseguiria ver os pedidos. Com false, o pedido vai pelo

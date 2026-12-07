@@ -1,0 +1,67 @@
+/* QR codes das mesas: 4 cartões (tamanho A6) por folha A4. */
+
+body { background: var(--papel-2); }
+
+.controles {
+  max-width: 900px; margin: 0 auto; padding: 24px 16px 8px;
+}
+.controles h1 { margin: 0 0 6px; font-family: var(--fonte-titulo); font-size: 28px; }
+.controles p { margin: 0; color: var(--tinta-suave); max-width: 640px; }
+.controles__form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-top: 16px; }
+.controles__form label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
+.controles__form input {
+  width: 110px; min-height: 44px; padding: 0 12px; border: 1px solid var(--linha); border-radius: var(--raio-p);
+  font: inherit; font-size: 18px; background: #fff;
+}
+.controles__dica { margin-top: 10px !important; font-weight: 600; color: var(--tinta) !important; }
+
+.folhas { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 16px 16px 48px; }
+
+/* Folha A4 */
+.folha {
+  width: 210mm; height: 297mm; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+  background: #fff; box-shadow: var(--sombra-forte); overflow: hidden;
+}
+
+/* Cartão A6 (105 × 148,5 mm), com linha tracejada para recortar */
+.cartao {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  padding: 0 9mm 6mm; outline: 0.3mm dashed #b9ad98; outline-offset: -0.15mm;
+  color: var(--carvao); text-align: center; overflow: hidden;
+}
+.cartao__topo {
+  width: calc(100% + 18mm); margin-bottom: 3mm; padding: 4mm 0 3mm;
+  display: flex; flex-direction: column; align-items: center;
+  background: var(--madeira);
+  border-bottom: 1.2mm solid var(--carvao);
+}
+.cartao__logo { width: 34mm; height: auto; }
+.cartao__arco { font-family: var(--fonte-caps); font-weight: 600; font-size: 19px; letter-spacing: 0.42em; fill: var(--carvao); }
+.cartao__traco path { fill: none; stroke: var(--carvao); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cartao__traco path:nth-child(2) { fill: var(--brasa); stroke: var(--brasa); }
+.cartao__nome { margin-top: -1.5mm; font-family: var(--fonte-caps); font-weight: 700; font-size: 5.2mm; letter-spacing: 0.16em; }
+
+.cartao__mesa { display: flex; align-items: baseline; justify-content: center; gap: 2.5mm; margin: 0 0 2.5mm; line-height: 1; }
+.cartao__mesa span { font-family: var(--fonte-caps); font-weight: 600; font-size: 6mm; letter-spacing: 0.2em; text-transform: uppercase; color: var(--tinta-suave); }
+.cartao__mesa strong { font-family: var(--fonte-titulo); font-size: 13mm; color: var(--brasa-2); }
+
+.cartao__qr { width: 52mm; height: 52mm; padding: 1.5mm; border: 0.6mm solid var(--carvao); border-radius: 3mm; background: #fff; }
+
+.cartao__chamada { margin: 3mm 0 1mm; font-family: var(--fonte-caps); font-weight: 700; font-size: 5.4mm; letter-spacing: 0.04em; text-transform: uppercase; }
+.cartao__sub { margin: 0; max-width: 72mm; font-size: 3.3mm; line-height: 1.35; color: var(--tinta-suave); }
+.cartao__url { margin: auto 0 0; padding-top: 2mm; font-size: 2.6mm; color: #9a8f80; letter-spacing: 0.02em; }
+
+/* No celular, a folha encolhe para caber na tela (a impressão continua em A4) */
+@media screen and (max-width: 860px) { .folha { zoom: 0.8; } }
+@media screen and (max-width: 680px) { .folha { zoom: 0.55; } }
+@media screen and (max-width: 460px) { .folha { zoom: 0.44; } }
+
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .controles { display: none; }
+  .folhas { padding: 0; gap: 0; }
+  .folha { box-shadow: none; break-after: page; }
+  .folha:last-child { break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

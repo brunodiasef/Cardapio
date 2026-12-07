@@ -85,6 +85,21 @@ Para testar gravações sem mexer no banco de verdade: rode o emulador (Firestor
 Auth na 9099) com uma cópia das regras e abra `http://localhost:8080/?emulador=1` ou
 `admin.html?emulador=1`. O endereço com `?emulador=1` só vale em `localhost`.
 
+## QR codes das mesas
+
+Abra `qrcodes.html` (no painel do dono: **QR das mesas ↗**). A página gera um cartão por mesa,
+4 por folha A4, cada um apontando para `…/Cardapio/?mesa=N`. Imprima, recorte na linha tracejada
+e plastifique.
+
+- **Hoje:** mesas de 1 a 20.
+- **Mesa nova:** preencha "Da mesa" e "até a mesa" só com as novas (ex.: 21 até 24), toque em
+  **Gerar** e depois em **Imprimir**. Não precisa mudar nada no site: o cardápio aceita mesas de 1 a 300.
+- **Reimprimir uma mesa** (QR rasgado ou perdido): gere de N até N.
+- Se o site mudar de endereço, troque `ENDERECO_DO_CARDAPIO` em `js/config.js` e imprima de novo.
+
+Os QR codes são feitos com a biblioteca [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator)
+(licença MIT), guardada em `js/vendor/qrcode.mjs`.
+
 ## Publicar
 
 Qualquer hospedagem de site estático serve (Vercel, Netlify, GitHub Pages). Publique a pasta
@@ -125,6 +140,7 @@ python3 scripts/fotos_casa.py bot-rabada=rabada.jpg por-torresminho=torresmo.jpg
 index.html            cardápio público
 admin.html            painel do dono
 garcom.html           painel do garçom (pedidos das mesas)
+qrcodes.html          QR codes das mesas para imprimir
 css/                  estilos (base, cardápio, painel)
 js/app.js             lógica do cardápio e da "Minha mesa"
 js/admin.js           lógica do painel
