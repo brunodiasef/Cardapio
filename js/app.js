@@ -267,6 +267,46 @@ function secao(categoria, itens) {
     </section>`;
 }
 
+/**
+ * Carrossel dos destaques: a foto mais perto do meio fica em foco (nítida e maior);
+ * as das laterais ficam desfocadas. Tocar numa foto lateral traz ela para o meio.
+ */
+function ativarCarrossel() {
+  const trilho = document.querySelector(".carrossel");
+  if (!trilho) return;
+  const cards = [...trilho.children];
+  const pontos = [...document.querySelectorAll(".carrossel__pontos span")];
+  let quadro = 0;
+  const marcar = () => {
+    quadro = 0;
+    const meio = trilho.scrollLeft + trilho.clientWidth / 2;
+    let foco = 0, menor = Infinity;
+    cards.forEach((c, i) => {
+      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - meio);
+      if (d < menor) { menor = d; foco = i; }
+    });
+    cards.forEach((c, i) => c.classList.toggle("em-foco", i === foco));
+    pontos.forEach((p, i) => p.classList.toggle("ativo", i === foco));
+  };
+  const centralizar = (card, suave = true) => trilho.scrollTo({
+    left: card.offsetLeft + card.offsetWidth / 2 - trilho.clientWidth / 2,
+    behavior: suave ? "smooth" : "auto",
+  });
+  trilho.addEventListener("scroll", () => { if (!quadro) quadro = requestAnimationFrame(marcar); }, { passive: true });
+  // Foto lateral: o toque só traz para o meio (não abre o item)
+  trilho.addEventListener("click", (e) => {
+    const card = e.target.closest(".destaque");
+    if (card && !card.classList.contains("em-foco")) {
+      e.preventDefault();
+      e.stopPropagation();
+      centralizar(card);
+    }
+  }, true);
+  // Começa com a 2ª foto no meio, para já aparecerem as três
+  if (cards.length >= 3) centralizar(cards[1], false);
+  marcar();
+}
+
 function renderizar() {
   const { itens } = estado.dados;
   const main = $("#cardapio");
@@ -304,11 +344,13 @@ function renderizar() {
             <span class="destaque__info"><span class="destaque__nome">${esc(i.nome)}</span><span class="destaque__preco">${precoCurto(i)}</span></span>
           </button>`)
         .join("")}</div>
+      ${destaques.length > 1 ? `<div class="carrossel__pontos" aria-hidden="true">${destaques.map(() => "<span></span>").join("")}</div>` : ""}
     </section>`;
   }
 
   html += categorias.map((c) => secao(c, itens.filter((i) => i.categoria === c.id))).join("");
   main.innerHTML = html;
+  ativarCarrossel();
   observarSecoes();
 }
 
