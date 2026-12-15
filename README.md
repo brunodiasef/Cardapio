@@ -153,6 +153,7 @@ index.html            cardápio público
 admin.html            painel do dono
 garcom.html           painel do garçom (pedidos das mesas)
 qrcodes.html          QR codes das mesas para imprimir
+proposta/             proposta comercial do cardápio (site com animações, fora do Google)
 css/                  estilos (base, cardápio, painel)
 js/app.js             lógica do cardápio e da "Minha mesa"
 js/admin.js           lógica do painel

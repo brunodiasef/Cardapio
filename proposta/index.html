@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta cardápio digital</title>
+<meta name="robots" content="noindex, nofollow">
+<script>
+  // Esconde a abertura só até a animação assumir (e nunca por mais de 3 s, se algo falhar)
+  if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    document.documentElement.classList.add("pre");
+    setTimeout(function () { document.documentElement.classList.remove("pre"); }, 3000);
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE proposta para o dono ler no celular: calorosa, direta, com o movimento contando a história
+   IDEA o próprio cardápio da casa: madeira, carvão e brasa; o preço sai como comanda da impressora
+   PICTURE um celular fixo na tela que troca de tela a cada passo do pedido, conforme a rolagem
+   COLOUR carvão #1c1a17 nas faixas, madeira #e8d3ac de apoio, brasa #d8582a para o que importa
+   TYPE Fraunces nos títulos + Inter no texto + Barlow Condensed nos rótulos da comanda
+   LAYOUT laptop: texto à esquerda e celular à direita no palco fixo; celular: título, aparelho, texto */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#171512);--ink:light-dark(#2a2620,#efe6d6);--suave:light-dark(#6f665a,#b9ad98);--carvao:#1c1a17;--madeira:#e8d3ac;--brasa:#d8582a;--papel:light-dark(#fff,#221f1b);--linha:light-dark(rgba(42,38,32,.13),rgba(239,230,214,.14));--verde:light-dark(#4f7a43,#8cc07c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,56px)}
+h2{font-size:clamp(28px,4.4vw,40px)}
+h3{font-size:21px}
+p{margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1140px;margin:0 auto}
+.botao{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--brasa);color:#fff;font-weight:600;text-decoration:none}
+.botao:hover{background:#b8441b}
+.botao:focus-visible{outline:3px solid var(--madeira);outline-offset:3px}
+.progresso{display:none;position:fixed;inset:0 0 auto 0;height:4px;z-index:50;background:var(--brasa);transform:scaleX(0);transform-origin:0 50%}
+.anim .progresso{display:block}
+.pre .topo__txt,.pre .fones{visibility:hidden}
+
+/* Abertura */
+.topo{background:var(--carvao);color:#f4ead8;padding-bottom:0;overflow:hidden;position:relative}
+.topo::before{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:repeating-linear-gradient(90deg,rgba(120,82,40,.10) 0 1px,transparent 1px 9px),linear-gradient(90deg,#e2c89a,#f0dfc0 40%,#e2c89a)}
+.topo .in{position:relative}
+.marca{display:flex;align-items:center;gap:12px;margin-bottom:26px;color:var(--madeira);font:600 15px/1.2 Inter,sans-serif}
+.marca svg{width:46px;height:auto;flex:none;overflow:visible}
+.topo h1{max-width:16ch;color:#fff}
+.pal{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.pal>span{display:inline-block}
+.topo .sub{max-width:52ch;margin-top:14px;font-size:18px;color:#d9cdb8}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px;font-size:14px;color:#b9ad98}
+.fones{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,3vw,34px);margin-top:clamp(28px,4vw,48px)}
+.fone{width:clamp(150px,24vw,250px);border-radius:30px;border:7px solid #0e0d0b;background:#0e0d0b;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.fone img{width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.fones .meio{width:clamp(170px,27vw,280px);margin-bottom:22px;position:relative;z-index:1}
+.fones .lado.e{transform:translateY(26px) rotate(-4deg)}
+.fones .lado.d{transform:translateY(26px) rotate(4deg)}
+
+/* Passo a passo (sem animação: grade de 4; com animação: palco fixo) */
+.sec-tit{max-width:760px}
+.sec-tit p{margin-top:12px;color:var(--suave);font-size:17px}
+.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:34px}
+.passo{display:flex;flex-direction:column;gap:12px}
+.passo .fone{width:100%;border-width:6px;border-radius:24px;box-shadow:0 14px 30px rgba(28,26,23,.18)}
+.passo .fone.qr{background:#fff;border-color:var(--carvao);border-radius:14px}
+.passo .fone.qr img{aspect-ratio:794/1123;object-fit:contain}
+.passo h3{display:flex;gap:10px;align-items:baseline}
+.passo h3::before{content:attr(data-n);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brasa);color:#fff;font:700 15px/1 Inter,sans-serif;transform:translateY(-3px)}
+.passo p{margin-top:6px;color:var(--suave);font-size:15px}
+.marcas{display:none}
+.anim .como{min-height:100vh;min-height:100svh;display:grid;padding-block:clamp(14px,3vh,36px)}
+.anim .como .in{width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:1fr auto auto auto 1fr;grid-template-areas:". vis" "tit vis" "txt vis" "marcas vis" ". vis";column-gap:clamp(24px,5vw,72px);row-gap:22px}
+.anim .como .sec-tit{grid-area:tit}
+.anim .passos,.anim .passo{display:contents}
+.anim .passo .fone{grid-area:vis;place-self:center;width:auto;height:min(74svh,640px);aspect-ratio:390/844;border-width:7px;border-radius:30px}
+.anim .passo .fone img{height:100%;aspect-ratio:auto}
+.anim .passo .fone.qr{height:min(58svh,500px);aspect-ratio:794/1123;border-radius:14px}
+.anim .passo:nth-child(n+3) .fone{background:transparent;box-shadow:none}
+.anim .passo__txt{grid-area:txt}
+.anim .passo h3{font-size:clamp(24px,3.2vw,32px);align-items:center}
+.anim .passo h3::before{width:38px;height:38px;font-size:18px;transform:none}
+.anim .passo p{margin-top:10px;font-size:18px;max-width:34ch}
+.anim .marcas{grid-area:marcas;display:flex;gap:8px}
+.marcas span{width:34px;height:5px;border-radius:5px;background:var(--linha);transition:background .3s,width .3s}
+.marcas span.on{width:56px;background:var(--brasa)}
+
+/* Equipe */
+.equipe{background:var(--papel);border-block:1px solid var(--linha);overflow:hidden}
+.duas{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tela-pc{border-radius:14px;overflow:hidden;border:1px solid var(--linha);box-shadow:0 18px 40px rgba(28,26,23,.16)}
+.tela-pc img{width:100%;height:auto}
+.lista{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.lista li{padding-left:30px;position:relative}
+.lista li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--verde);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm-1.6 17.2-5-5 1.8-1.8 3.2 3.2 7-7 1.8 1.8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm-1.6 17.2-5-5 1.8-1.8 3.2 3.2 7-7 1.8 1.8z'/%3E%3C/svg%3E") center/contain no-repeat}
+.lista b{display:block}
+.lista span{color:var(--suave);font-size:15px}
+
+/* Investimento */
+.preco{background:var(--carvao);color:#f4ead8}
+.preco .sec-tit p{color:#c9bca5}
+.comandas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:34px;align-items:start}
+.comanda{position:relative;background:#fffdf8;color:#2a2620;padding:24px 24px 28px;border-radius:4px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.comanda::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 8px 0,#fffdf8 7px,transparent 7.5px) 0 0/16px 10px repeat-x}
+.comanda.rec{outline:3px solid var(--brasa);outline-offset:6px}
+.selo{position:absolute;top:-14px;right:18px;background:var(--brasa);color:#fff;font:700 13px/1 Inter,sans-serif;padding:8px 12px;border-radius:999px}
+.cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:2px dashed #cdbfa6;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.cab b{font-size:26px;letter-spacing:.03em}
+.cab span{font-size:15px;color:#6f665a}
+.itens{list-style:none;margin:14px 0;padding:0}
+.itens li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dotted #d6cab4;font-size:15px}
+.itens li span:last-child{white-space:nowrap;color:#6f665a}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:16px}
+.total small{display:block;font-size:14px;color:#6f665a}
+.total strong{font:700 clamp(30px,5vw,40px)/1 Fraunces,Georgia,serif;color:#b8441b;white-space:nowrap}
+.total .mais{font-size:15px;color:#2a2620;white-space:nowrap}
+.obs{margin-top:14px;font-size:14px;color:#6f665a}
+.compara{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.compara div{border-top:1px solid rgba(244,234,216,.2);padding-top:14px}
+.compara b{display:block;color:#fff;font-size:17px}
+.compara span{color:#c9bca5;font-size:15px}
+
+/* Como começamos e fecho */
+.etapas{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.etapas li{background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:20px}
+.etapas b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px;margin-bottom:6px}
+.etapas span{color:var(--suave);font-size:15px}
+.fecho{position:relative;overflow:hidden;background:var(--carvao);color:#f4ead8;text-align:center}
+.fecho .in{position:relative;z-index:1;display:grid;justify-items:center;gap:16px}
+.fecho h2{color:#fff;max-width:18ch}
+.fecho p{max-width:46ch;color:#d9cdb8;font-size:17px}
+.fecho .fim{margin-top:18px;font-size:14px;color:#b9ad98}
+.fecho .fim b{color:#f4ead8}
+.brasas{position:absolute;inset:0;pointer-events:none}
+.brasas span{position:absolute;bottom:-12px;border-radius:50%;box-shadow:0 0 8px 2px rgba(240,138,60,.5)}
+
+@media(max-width:860px){.passos{grid-template-columns:repeat(2,minmax(0,1fr))}.duas,.comandas,.compara,.etapas{grid-template-columns:minmax(0,1fr)}.comandas{gap:40px}}
+@media(max-width:760px){
+  .anim .como .in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-template-areas:"tit" "vis" "txt" "marcas";row-gap:14px;justify-items:center;align-content:center;text-align:center}
+  .anim .como .sec-tit p{display:none}
+  .anim .como h2{font-size:24px}
+  .anim .passo .fone{height:min(50svh,440px);border-width:6px;border-radius:26px}
+  .anim .passo .fone.qr{height:min(40svh,350px)}
+  .anim .passo__txt{min-height:8.6em}
+  .anim .passo h3{justify-content:center;font-size:22px}
+  .anim .passo h3::before{width:30px;height:30px;font-size:15px}
+  .anim .passo p{font-size:16px;margin-inline:auto}
+}
+@media(max-width:600px){.fones .lado{display:none}.fones .meio{width:min(68vw,270px);margin-bottom:0}.topo::before{height:30%}.passos{gap:22px 14px}.passo h3{font-size:17px;gap:8px}.passo h3::before{width:26px;height:26px;font-size:13px}.passo p{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="progresso" aria-hidden="true"></div>
+
+<header class="band topo">
+  <div class="in">
+    <div class="topo__txt">
+      <div class="marca">
+        <svg viewBox="0 0 240 170" aria-hidden="true"><g fill="none" stroke="#e8d3ac" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" stroke-dasharray="1" d="M58 150c14-6 22-20 34-36 12-16 26-24 44-22 20 2 30 14 38 26 6 9 14 14 22 16"/><path pathLength="1" stroke-dasharray="1" d="M92 114c6 8 6 18 2 30M138 96c6 12 10 26 2 40-4 7-10 10-18 12"/><path pathLength="1" stroke-dasharray="1" d="M104 52h32M108 58h24"/></g><path class="chama" d="M120 50c-5-6 1-10 0-16 6 4 8 10 3 16z" fill="#d8582a"/></svg>
+        <span>Proposta para a Pedra do Elefante · Espetaria e Bar</span>
+      </div>
+      <h1>O cardápio da casa no celular de cada mesa</h1>
+      <p class="sub">Já está pronto e funcionando: fotos dos pratos da casa, pedido que chega direto no celular do garçom e a conta pedida pela mesa. É só imprimir os QR codes e começar.</p>
+      <div class="acoes">
+        <a class="botao" href="https://brunodiasef.github.io/Cardapio/" target="_blank" rel="noopener">Abrir o cardápio ao vivo</a>
+        <span>brunodiasef.github.io/Cardapio</span>
+      </div>
+    </div>
+    <div class="fones" aria-label="Telas do cardápio no celular">
+      <div class="fone lado e"><img src="img/capa.jpg" alt="Capa do cardápio com a logo da Pedra do Elefante e os pratos mais pedidos"></div>
+      <div class="fone meio"><img src="img/prato.jpg" alt="Prato aberto com foto grande, tamanhos e botão de adicionar"></div>
+      <div class="fone lado d"><img src="img/mesa.jpg" alt="Tela Minha mesa com o pedido entregue e o total"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band como">
+  <div class="in">
+    <div class="sec-tit">
+      <h2>Na mesa, o cliente faz tudo pelo celular</h2>
+      <p>Sem baixar aplicativo e sem cadastro. Cada mesa tem o seu QR code, então o pedido já chega com o número certo.</p>
+    </div>
+    <div class="passos">
+      <div class="passo"><div class="fone qr"><img src="img/qr.jpg" width="794" height="1123" alt="Cartão com o QR code da mesa 1"></div><div class="passo__txt"><h3 data-n="1">Aponta a câmera</h3><p>O cartão da mesa abre o cardápio já com o número dela.</p></div></div>
+      <div class="passo"><div class="fone"><img src="img/destaques.jpg" alt="Lista de pratos com fotos"></div><div class="passo__txt"><h3 data-n="2">Escolhe pela foto</h3><p>Todos os pratos com foto, preço e tamanho. Busca e categorias no topo.</p></div></div>
+      <div class="passo"><div class="fone"><img src="img/mesa-total.jpg" alt="Total da mesa dividido por pessoa"></div><div class="passo__txt"><h3 data-n="3">Pede ao garçom</h3><p>O pedido chega na hora no celular dos garçons. O cliente acompanha: enviado, a caminho, entregue.</p></div></div>
+      <div class="passo"><div class="fone"><img src="img/conta.jpg" alt="Tela de pedir a conta com divisão e forma de pagamento"></div><div class="passo__txt"><h3 data-n="4">Pede a conta</h3><p>Com os 10%, a divisão por pessoa e a forma de pagamento. O garçom já vem com a maquininha.</p></div></div>
+    </div>
+    <div class="marcas" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+  </div>
+</section>
+
+<section class="band equipe">
+  <div class="in duas">
+    <div class="tela-pc"><img src="img/computador.jpg" width="1366" height="800" alt="Cardápio no computador com a mesa aberta ao lado"></div>
+    <div>
+      <h2>E a equipe tem o painel dela</h2>
+      <ul class="lista">
+        <li><b>Painel dos garçons</b><span>Todos recebem o pedido com som e vibração. Quem toca em "Peguei" assume, e os outros veem quem está cuidando.</span></li>
+        <li><b>Painel do dono</b><span>Muda preço, marca prato esgotado, troca foto tirando pelo celular, cria categoria. Vale na hora para todos os clientes.</span></li>
+        <li><b>Cadastro de garçons</b><span>Cada um com login próprio. Quem sai da equipe é desligado com um toque.</span></li>
+        <li><b>Funciona no celular e no computador</b><span>Abre rápido mesmo com sinal fraco e pode ser instalado como aplicativo.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band preco">
+  <div class="in">
+    <div class="sec-tit">
+      <h2>Investimento</h2>
+      <p>Duas formas de ficar com o cardápio. Em qualquer uma, não existe comissão por pedido nem taxa por venda.</p>
+    </div>
+    <div class="comandas">
+      <article class="comanda rec">
+        <span class="selo">Recomendado</span>
+        <div class="cab"><b>Plano mensal</b><span>Mesa 1</span></div>
+        <ul class="itens">
+          <li><span>Cardápio com fotos e QR por mesa</span><span>incluso</span></li>
+          <li><span>Pedidos e conta direto ao garçom</span><span>incluso</span></li>
+          <li><span>Painel do dono e dos garçons</span><span>incluso</span></li>
+          <li><span>Hospedagem e banco de dados</span><span>incluso</span></li>
+          <li><span>Até 10 alterações por mês feitas por mim</span><span>incluso</span></li>
+          <li><span>Suporte pelo WhatsApp</span><span>incluso</span></li>
+          <li><span>Melhorias e novidades</span><span>incluso</span></li>
+        </ul>
+        <div class="total"><div><small>Implantação R$ 600 à vista</small><span class="mais">e depois</span></div><strong data-conta="129" data-sufixo="/mês">R$ 129/mês</strong></div>
+        <p class="obs">Sem fidelidade: dá para cancelar avisando com 30 dias.</p>
+      </article>
+      <article class="comanda">
+        <div class="cab"><b>Compra</b><span>Mesa 2</span></div>
+        <ul class="itens">
+          <li><span>Tudo o que está no plano mensal</span><span>incluso</span></li>
+          <li><span>O sistema passa para o nome do restaurante</span><span>incluso</span></li>
+          <li><span>60 dias de suporte e ajustes</span><span>incluso</span></li>
+          <li><span>Suporte depois disso (opcional)</span><span>R$ 59/mês</span></li>
+        </ul>
+        <div class="total"><div><small>À vista</small></div><strong data-conta="2500" data-sufixo="">R$ 2.500</strong></div>
+        <p class="obs">A hospedagem continua sem custo enquanto o movimento ficar dentro do plano grátis do Google.</p>
+      </article>
+    </div>
+    <div class="compara">
+      <div><b>Sem comissão</b><span>Diferente dos aplicativos de entrega, nada sai de cada pedido.</span></div>
+      <div><b>Com a cara da casa</b><span>Plataformas prontas começam em uns R$ 100 por mês e usam o mesmo modelo para todo mundo.</span></div>
+      <div><b>Já funcionando</b><span>Nada para esperar: o cardápio da Pedra do Elefante está no ar com as fotos da casa.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band inicio">
+  <div class="in">
+    <div class="sec-tit">
+      <h2>Como começamos</h2>
+      <p>Em poucos dias o salão está usando.</p>
+    </div>
+    <ol class="etapas">
+      <li><b>1. Teste de 7 dias</b><span>Colocamos os QR codes em algumas mesas e a equipe usa de verdade, sem compromisso.</span></li>
+      <li><b>2. Equipe pronta</b><span>Cadastro dos garçons, uma conversa rápida de como usar e os QR codes de todas as mesas para imprimir.</span></li>
+      <li><b>3. Endereço próprio</b><span>Se quiser, o cardápio ganha um endereço com o nome da casa (cerca de R$ 40 por ano no registro).</span></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="band fecho">
+  <div class="brasas" aria-hidden="true"></div>
+  <div class="in">
+    <h2>Quer ver funcionando numa mesa da casa?</h2>
+    <p>Deixo os QR codes em algumas mesas por 7 dias. A equipe usa de verdade e você decide depois.</p>
+    <a class="botao" href="https://brunodiasef.github.io/Cardapio/" target="_blank" rel="noopener">Abrir o cardápio ao vivo</a>
+    <p class="fim">Proposta válida até 25/12/2026. Qualquer dúvida, é só me chamar no WhatsApp. <b>Bruno</b></p>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script>
+{
+  const raiz = document.documentElement;
+  if (!window.gsap || !window.ScrollTrigger) {
+    raiz.classList.remove("pre"); // sem a biblioteca, a página fica parada e completa
+  } else {
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    const todos = (s) => gsap.utils.toArray(s);
+
+    // Título da abertura: cada palavra numa "janela", para subir uma a uma
+    const h1 = document.querySelector(".topo h1");
+    h1.innerHTML = h1.textContent.trim().split(/\s+/).map((p) => `<span class="pal"><span>${p}</span></span>`).join(" ");
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      raiz.classList.add("anim");
+
+      /* ---------- Abertura ---------- */
+      const intro = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+      intro
+        .from(".marca span", { autoAlpha: 0, x: -12, duration: 0.6 }, 0.2)
+        .fromTo(".marca path[pathLength]", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1, ease: "power2.inOut", stagger: 0.15 }, 0)
+        .from(".marca .chama", { scale: 0, transformOrigin: "50% 100%", duration: 0.5, ease: "back.out(2.5)" }, 0.8)
+        .from(".topo h1 .pal > span", { yPercent: 115, duration: 0.8, stagger: 0.06, ease: "power4.out" }, 0.3)
+        .from(".topo .sub", { autoAlpha: 0, y: 18, duration: 0.6 }, "-=0.4")
+        .from(".topo .acoes", { autoAlpha: 0, y: 18, duration: 0.6 }, "-=0.4")
+        .from(".fones .fone", { y: "+=180", autoAlpha: 0, duration: 1, stagger: { each: 0.12, from: "center" } }, "-=0.6");
+      raiz.classList.remove("pre");
+      const tocar = () => intro.play();
+      const espera = setTimeout(tocar, 1200);
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { clearTimeout(espera); tocar(); });
+
+      // Ao rolar: os celulares sobem em ritmos diferentes e o texto se afasta
+      const rolagemTopo = { trigger: ".topo", start: "top top", end: "bottom top", scrub: true };
+      gsap.to(".fones .lado", { yPercent: -16, ease: "none", scrollTrigger: rolagemTopo });
+      gsap.to(".fones .meio", { yPercent: -6, ease: "none", scrollTrigger: rolagemTopo });
+      gsap.to(".topo__txt", { y: 70, autoAlpha: 0.15, ease: "none", scrollTrigger: rolagemTopo });
+
+      /* ---------- Palco fixo: o celular troca de tela a cada passo ---------- */
+      const passos = todos(".passo");
+      const vis = passos.map((p) => p.querySelector(".fone"));
+      const txt = passos.map((p) => p.querySelector(".passo__txt"));
+      const marcas = todos(".marcas span");
+      const marcar = (n) => marcas.forEach((m, i) => m.classList.toggle("on", i === n));
+      gsap.set(vis[0], { rotation: -3 });
+      gsap.set(vis.slice(1), { autoAlpha: 0 });
+      gsap.set(txt.slice(1), { autoAlpha: 0, y: 26 });
+      const palco = gsap.timeline({
+        defaults: { ease: "power2.inOut", duration: 0.5 },
+        scrollTrigger: {
+          trigger: ".como", start: "top top", end: () => "+=" + Math.round(window.innerHeight * 2.7),
+          pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
+          snap: { snapTo: "labels", inertia: false, duration: { min: 0.2, max: 0.6 }, delay: 0.1, ease: "power1.inOut" },
+          // usa a posição da rolagem (o tempo da animação chega com um pequeno atraso)
+          onUpdate: (st) => marcar(Math.max(0, Math.min(passos.length - 1, Math.round(st.progress * palco.duration())))),
+        },
+      });
+      palco.addLabel("p0", 0);
+      for (let i = 1; i < passos.length; i++) {
+        const t = i - 1 + 0.3; // cada passo: uma pausa e depois a troca
+        palco.to(txt[i - 1], { autoAlpha: 0, y: -26 }, t);
+        if (i === 1) {
+          // o cartão da mesa sai e o celular sobe
+          palco.to(vis[0], { autoAlpha: 0, yPercent: -14, rotation: -10, scale: 0.88 }, t)
+               .fromTo(vis[1], { autoAlpha: 0, yPercent: 45 }, { autoAlpha: 1, yPercent: 0, duration: 0.6 }, t + 0.1);
+        } else {
+          // a tela nova desliza por cima da anterior, dentro do mesmo aparelho
+          palco.set(vis[i], { autoAlpha: 1 }, t)
+               .fromTo(vis[i].querySelector("img"), { yPercent: 101 }, { yPercent: 0, duration: 0.6 }, t);
+        }
+        palco.fromTo(txt[i], { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0 }, t + 0.2).addLabel("p" + i, i);
+      }
+      palco.to({}, { duration: 0.3 }, passos.length - 1); // pausa no último passo antes de soltar
+
+      /* ---------- Revelações ao rolar ---------- */
+      const revelar = (seletor, de, cada = 0.09) => {
+        const els = todos(seletor);
+        gsap.set(els, { autoAlpha: 0, ...de });
+        ScrollTrigger.batch(els, {
+          start: "top 88%", once: true,
+          onEnter: (lote) => gsap.to(lote, { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: 0.7, ease: "power3.out", stagger: cada, overwrite: true }),
+        });
+      };
+      revelar(".equipe h2, .preco .sec-tit > *, .inicio .sec-tit > *", { y: 26 });
+
+      // A tela do computador "levanta" conforme entra
+      gsap.from(".tela-pc", {
+        rotationX: 24, scale: 0.86, transformPerspective: 1200, transformOrigin: "50% 100%", ease: "none",
+        scrollTrigger: { trigger: ".tela-pc", start: "top 95%", end: "top 35%", scrub: 0.6 },
+      });
+      revelar(".lista li", { x: 34 }, 0.12);
+
+      // As comandas saem como papel da impressora, e o preço conta até o valor
+      const comandas = todos(".comanda");
+      gsap.set(comandas, { clipPath: "inset(-30px -30px 100% -30px)", y: -26 });
+      gsap.set(".selo", { scale: 0 });
+      ScrollTrigger.create({
+        trigger: ".comandas", start: "top 78%", once: true,
+        onEnter: () => {
+          const tl = gsap.timeline();
+          comandas.forEach((c, i) => {
+            const em = i * 0.3;
+            tl.to(c, { clipPath: "inset(-30px -30px -12% -30px)", y: 0, duration: 1.1, ease: "power2.out" }, em)
+              .from(c.querySelectorAll(".itens li"), { autoAlpha: 0, x: -14, duration: 0.4, stagger: 0.06, ease: "power2.out" }, em + 0.25);
+            const preco = c.querySelector("[data-conta]");
+            const alvo = Number(preco.dataset.conta), conta = { v: 0 };
+            tl.to(conta, {
+              v: alvo, duration: 1.2, ease: "power2.out",
+              onUpdate: () => { preco.textContent = "R$ " + Math.round(conta.v).toLocaleString("pt-BR") + preco.dataset.sufixo; },
+            }, em + 0.5);
+          });
+          tl.to(".selo", { scale: 1, duration: 0.5, ease: "back.out(2.2)" }, 0.9);
+        },
+      });
+      revelar(".compara > div", { y: 24 }, 0.12);
+      revelar(".etapas li", { y: 44, scale: 0.96 }, 0.14);
+      // O fecho é o fim da página: revela tudo de uma vez quando a faixa entra (o último item nunca chegaria a 88%)
+      gsap.set(".fecho .in > *", { autoAlpha: 0, y: 26 });
+      ScrollTrigger.create({
+        trigger: ".fecho", start: "top 80%", once: true,
+        onEnter: () => gsap.to(".fecho .in > *", { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.12 }),
+      });
+
+      /* ---------- Brasas subindo no fecho (só enquanto está na tela) ---------- */
+      const caixa = document.querySelector(".brasas");
+      const cores = ["#d8582a", "#f08a3c", "#f6c15b", "#e8d3ac"];
+      const brasas = gsap.timeline({ paused: true });
+      for (let i = 0; i < 22; i++) {
+        const b = document.createElement("span");
+        const tam = gsap.utils.random(4, 10);
+        Object.assign(b.style, { left: gsap.utils.random(2, 98) + "%", width: tam + "px", height: tam + "px", background: cores[i % cores.length] });
+        caixa.append(b);
+        const dur = gsap.utils.random(3.5, 7), atraso = gsap.utils.random(0, 5);
+        brasas
+          .fromTo(b, { y: 0, x: 0, scale: 1 }, { y: () => -caixa.offsetHeight * gsap.utils.random(0.6, 1.05), x: gsap.utils.random(-70, 70), scale: 0.3, duration: dur, ease: "none", repeat: -1 }, atraso)
+          .fromTo(b, { autoAlpha: 0 }, { keyframes: [{ autoAlpha: 1, duration: dur * 0.15 }, { autoAlpha: 0, duration: dur * 0.85 }], repeat: -1 }, atraso);
+      }
+      ScrollTrigger.create({ trigger: ".fecho", start: "top bottom", end: "bottom top", onToggle: (s) => (s.isActive ? brasas.play() : brasas.pause()) });
+
+      // Barra de progresso da leitura
+      gsap.to(".progresso", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
+
+      window.addEventListener("load", () => ScrollTrigger.refresh());
+      return () => { raiz.classList.remove("anim", "pre"); caixa.textContent = ""; };
+    });
+  }
+}
+</script>
+</body>
+</html>
