@@ -32,7 +32,7 @@
 }
 .logo__traco path { fill: none; stroke: var(--carvao); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .logo__nome {
-  margin-top: -6px;
+  margin: -6px 0 0; line-height: 1.45;
   font-family: var(--fonte-caps); font-weight: 700; font-size: 27px; letter-spacing: 0.16em;
 }
 .capa__frase {
@@ -94,6 +94,11 @@
 /* ================= Conteúdo ================= */
 .cardapio { max-width: var(--largura); margin: 0 auto; padding: 8px 16px 120px; }
 .carregando, .vazio { padding: 60px 0; text-align: center; color: var(--tinta-suave); font-style: italic; }
+/* Enquanto o cardápio carrega, a área já ocupa a tela: o que vem depois ("O lugar", rodapé) não aparece e pula */
+.carregando { min-height: 100vh; }
+.vazio p { margin: 0 0 6px; }
+.vazio__dica { font-size: 14px; }
+.vazio .botao { margin-top: 14px; font-style: normal; }
 
 .faixa-domingo {
   display: flex; align-items: center; gap: 14px;

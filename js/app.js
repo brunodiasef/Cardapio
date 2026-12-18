@@ -578,7 +578,7 @@ function renderizar() {
     });
     main.innerHTML = achados.length
       ? secao({ id: "busca", nome: `Resultados (${achados.length})`, descricao: `para “${estado.busca}”`, layout: "compacto" }, achados)
-      : `<p class="vazio">Nada encontrado para “${esc(estado.busca)}”.</p>`;
+      : `<div class="vazio"><p>Nada encontrado para “${esc(estado.busca)}”.</p><p class="vazio__dica">Tente outra palavra, como “picanha” ou “cerveja”.</p><button class="botao botao--claro" data-limpar-busca>Ver o cardápio todo</button></div>`;
     return;
   }
 
@@ -886,7 +886,7 @@ function abrirMesa({ lateral = false } = {}) {
         </div>
         <div class="mesa-acoes">
           ${pendentes.length && podeEnviar ? `<button class="botao" data-enviar>${modoPedidos === "whatsapp" ? "Enviar pedido pelo WhatsApp" : "Enviar pedido ao garçom"}</button>` : ""}
-          ${pendentes.length ? `<button class="botao ${podeEnviar ? "botao--claro" : ""}" data-garcom>Mostrar na tela ao garçom</button>` : ""}
+          ${pendentes.length && modoPedidos === "whatsapp" ? `<button class="botao ${podeEnviar ? "botao--claro" : ""}" data-garcom>Mostrar na tela ao garçom</button>` : ""}
           ${podePedirConta() ? `<button class="botao botao--escuro" data-pedir-conta>🧾 Pedir a conta</button>` : ""}
           <button class="link limpar" data-limpar>Limpar mesa</button>
         </div>
@@ -1109,6 +1109,8 @@ $("#abrir-busca").addEventListener("click", () => {
   $("#busca").hidden = false;
   $("#campo-busca").focus();
 });
+// "Ver o cardápio todo" (busca sem resultado) faz o mesmo que fechar a busca
+document.addEventListener("click", (e) => { if (e.target.closest("[data-limpar-busca]")) $("#fechar-busca").click(); });
 $("#fechar-busca").addEventListener("click", () => {
   $("#busca").hidden = true;
   $("#campo-busca").value = "";

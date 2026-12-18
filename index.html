@@ -21,6 +21,14 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="img/icone.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/icone-192.png">
+  <!-- Adianta o que o cardápio precisa para aparecer: os scripts (sem esperar um descobrir o outro) e a conexão com o banco -->
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+  <link rel="modulepreload" href="js/app.js">
+  <link rel="modulepreload" href="js/dados.js">
+  <link rel="modulepreload" href="js/util.js">
+  <link rel="modulepreload" href="js/pedidos.js">
+  <link rel="modulepreload" href="js/config.js">
+  <link rel="modulepreload" href="js/firebase.js">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
@@ -44,7 +52,7 @@
             <path pathLength="1" d="M160 108 c4 6 4 12 0 16 M76 136 c4-2 8-2 10 2"/>
           </g>
         </svg>
-        <span class="logo__nome">PEDRA DO ELEFANTE</span>
+        <h1 class="logo__nome">PEDRA DO ELEFANTE</h1>
       </div>
       <p class="capa__frase">Brasa acesa, cerveja trincando e vista para a pedra.</p>
       <div class="capa__acoes">

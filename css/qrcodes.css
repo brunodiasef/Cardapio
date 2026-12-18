@@ -6,7 +6,7 @@ body { background: var(--papel-2); }
   max-width: 900px; margin: 0 auto; padding: 24px 16px 8px;
 }
 .controles h1 { margin: 0 0 6px; font-family: var(--fonte-titulo); font-size: 28px; }
-.controles p { margin: 0; color: var(--tinta-suave); max-width: 640px; }
+.controles p { margin: 0; color: #655c50; max-width: 640px; }
 .controles__form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-top: 16px; }
 .controles__form label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
 .controles__form input {
@@ -49,7 +49,7 @@ body { background: var(--papel-2); }
 
 .cartao__chamada { margin: 3mm 0 1mm; font-family: var(--fonte-caps); font-weight: 700; font-size: 5.4mm; letter-spacing: 0.04em; text-transform: uppercase; }
 .cartao__sub { margin: 0; max-width: 72mm; font-size: 3.3mm; line-height: 1.35; color: var(--tinta-suave); }
-.cartao__url { margin: auto 0 0; padding-top: 2mm; font-size: 2.6mm; color: #9a8f80; letter-spacing: 0.02em; }
+.cartao__url { margin: auto 0 0; padding-top: 2mm; font-size: 3mm; color: #6f665a; letter-spacing: 0.02em; }
 
 /* No celular, a folha encolhe para caber na tela (a impressão continua em A4) */
 @media screen and (max-width: 860px) { .folha { zoom: 0.8; } }
