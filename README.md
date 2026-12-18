@@ -117,6 +117,14 @@ Os QR codes são feitos com a biblioteca [qrcode-generator](https://github.com/k
 Qualquer hospedagem de site estático serve (Vercel, Netlify, GitHub Pages). Publique a pasta
 inteira. Depois, gere o QR code apontando para o endereço publicado.
 
+## Identidade visual
+
+- **Cores:** madeira clara e preto carvão, como o cardápio impresso, com a brasa (laranja) para as ações.
+  Botões com texto branco usam `--brasa-botao` (contraste 4,8:1). Tudo em `css/base.css`.
+- **Fontes** (Google Fonts): **Zilla Slab** nos títulos (serifa grossa, de casa de carnes), **Archivo** no texto
+  (legível em tamanho pequeno) e **Barlow Condensed** na logo, nas abas e nos rótulos (letras estreitas, como a logo).
+- **Ícones:** de linha, desenhados no traço da logo, em `js/icones.js`. Não use emojis: eles mudam de desenho em cada celular.
+
 ## Fotos
 
 As fotos de `img/itens/` são **ilustrativas**, do Wikimedia Commons, com licença livre. Os

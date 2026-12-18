@@ -116,7 +116,7 @@
 .secao__titulo {
   margin: 0; padding: 6px 26px 8px 20px;
   background: var(--carvao); color: #fff;
-  font-family: var(--fonte-titulo); font-size: 26px; font-weight: 700; line-height: 1.1;
+  font-family: var(--fonte-titulo); font-size: 27px; font-weight: 700; line-height: 1.1;
   /* borda "pincelada" como no cardápio impresso */
   clip-path: polygon(2% 8%, 9% 0, 30% 6%, 52% 0, 76% 5%, 97% 0, 100% 30%, 98% 60%, 100% 92%, 82% 100%, 60% 94%, 38% 100%, 14% 95%, 0 100%, 3% 64%, 0 34%);
 }
@@ -170,7 +170,7 @@
 .card__foto { position: relative; aspect-ratio: 4 / 3; background: var(--papel-2); overflow: hidden; }
 .card__foto img { width: 100%; height: 100%; object-fit: cover; }
 .card__corpo { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 14px 16px 16px; }
-.card__nome { margin: 0; font-family: var(--fonte-titulo); font-size: 20px; font-weight: 700; line-height: 1.2; }
+.card__nome { margin: 0; font-family: var(--fonte-titulo); font-size: 21px; font-weight: 700; line-height: 1.2; }
 .card__desc {
   margin: 0; color: var(--tinta-suave); font-size: 14px;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
