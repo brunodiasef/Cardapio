@@ -1,6 +1,7 @@
 import { fonte } from "./dados.js";
 import { dinheiro, esc, normalizar, precosValidos, SELOS } from "./util.js";
 import { pedidos, modo as modoPedidos, STATUS, linkWhatsApp } from "./pedidos.js";
+import { icone, nomeIcone } from "./icones.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 
@@ -93,7 +94,7 @@ function acompanharPedido(p) {
     p.status = doc.status;
     p.garcom = doc.garcom || "";
     salvarMesa();
-    if (p.status === "recebido") aviso(`${p.garcom || "O garçom"} recebeu seu pedido 👍`);
+    if (p.status === "recebido") aviso(`${p.garcom || "O garçom"} recebeu seu pedido`);
     if (p.status === "entregue") aviso("Pedido entregue! Bom apetite. Quando quiser, peça a conta em Minha mesa.");
     if (p.status === "entregue" || p.status === "cancelado") {
       assinaturas[p.id].then((parar) => parar?.());
@@ -150,7 +151,7 @@ function acompanharConta(c) {
       return;
     }
     salvarMesa();
-    if (c.status === "recebido") aviso(`${c.garcom || "O garçom"} está trazendo a conta 🧾`);
+    if (c.status === "recebido") aviso(`${c.garcom || "O garçom"} está trazendo a conta`);
     if (c.status === "cancelado") aviso("O pedido de conta foi cancelado. Chame o garçom se precisar.");
     redesenharMesa?.();
   }).catch(() => { delete assinaturas[c.id]; });
@@ -212,7 +213,7 @@ function comemorar() {
   festa.setAttribute("role", "status");
   festa.innerHTML = `
     <div class="festa__cartao">
-      <span class="festa__icone" aria-hidden="true">🔥</span>
+      <span class="festa__icone">${icone("brasa")}</span>
       <strong>Conta paga ✓</strong>
       <p>Obrigado pela visita!<br>Volte sempre à Pedra do Elefante.</p>
       <button class="botao" data-fechar-festa>Fechar</button>
@@ -271,22 +272,22 @@ document.addEventListener("error", (e) => {
   if (!(img instanceof HTMLImageElement) || !img.dataset.icone) return;
   const reserva = document.createElement("div");
   reserva.className = "foto-reserva";
-  reserva.textContent = img.dataset.icone;
+  reserva.innerHTML = icone(nomeIcone(img.dataset.icone));
   reserva.setAttribute("role", "img");
   reserva.setAttribute("aria-label", img.alt);
   img.replaceWith(reserva);
 }, true);
 
 function foto(item, { lazy = true } = {}) {
-  const icone = estado.categoriasPorId[item.categoria]?.icone || "🍽️";
-  return `<img src="${esc(item.foto)}" alt="${esc(item.nome)}" data-icone="${esc(icone)}" ${lazy ? 'loading="lazy"' : ""} decoding="async">`;
+  const reserva = estado.categoriasPorId[item.categoria]?.icone || "prato";
+  return `<img src="${esc(item.foto)}" alt="${esc(item.nome)}" data-icone="${esc(reserva)}" ${lazy ? 'loading="lazy"' : ""} decoding="async">`;
 }
 
 function selos(item) {
   if (!item.selos.length) return "";
   return `<div class="selos">${item.selos
     .filter((s) => SELOS[s])
-    .map((s) => `<span class="selo">${SELOS[s].icone} ${SELOS[s].texto}</span>`)
+    .map((s) => `<span class="selo">${icone(SELOS[s].icone)} ${SELOS[s].texto}</span>`)
     .join("")}</div>`;
 }
 
@@ -351,7 +352,7 @@ function linhaCompacta(item) {
         <div class="linha__foto">${foto(item)}</div>
         <div class="linha__info">
           <h3 class="linha__nome">${esc(item.nome)}</h3>
-          ${selo ? `<span class="linha__selo">${SELOS[selo].icone} ${SELOS[selo].texto}</span>` : item.descricao ? `<p class="linha__desc">${esc(item.descricao)}</p>` : ""}
+          ${selo ? `<span class="linha__selo">${icone(SELOS[selo].icone)} ${SELOS[selo].texto}</span>` : item.descricao ? `<p class="linha__desc">${esc(item.descricao)}</p>` : ""}
           <div class="linha__preco">${esgotado ? "Esgotado hoje" : precoCurto(item)}</div>
         </div>
       </button>
@@ -588,7 +589,7 @@ function renderizar() {
   const especial = categorias.find((c) => c.dia_semana === 0);
   if (especial && hojeEDomingo()) {
     html += `<a class="faixa-domingo" href="#cat-${esc(especial.id)}">
-      <span class="faixa-domingo__icone">☀️</span>
+      <span class="faixa-domingo__icone">${icone("sol")}</span>
       <span><strong>Hoje é domingo!</strong><span>Rabada, carreteiro e a galinha com polenta estão saindo.</span></span>
     </a>`;
   }
@@ -618,7 +619,7 @@ function renderizarAbas() {
   const abas = $("#abas");
   // 8. O marcador é uma "pílula" só, que desliza até a aba da categoria na tela
   abas.innerHTML = `<span class="abas__marcador" aria-hidden="true"></span>` + categoriasVisiveis()
-    .map((c) => `<button class="aba" data-ir="${esc(c.id)}">${c.icone ? `<span aria-hidden="true">${esc(c.icone)}</span>` : ""}${esc(c.nome)}</button>`)
+    .map((c) => `<button class="aba" data-ir="${esc(c.id)}">${icone(nomeIcone(c.icone))}${esc(c.nome)}</button>`)
     .join("");
   // As fontes carregam depois e mudam a largura das abas: reposiciona o marcador
   document.fonts?.ready.then(() => moverMarcador(false));
@@ -743,10 +744,10 @@ function crescerFoto(origem, d, abrir) {
 let redesenharMesa = null;
 
 function linhaMesa(l, i, editavel) {
-  const icone = estado.categoriasPorId[estado.itensPorId[l.id]?.categoria]?.icone || "🍽️";
+  const reserva = estado.categoriasPorId[estado.itensPorId[l.id]?.categoria]?.icone || "prato";
   return `
     <li class="mesa-item">
-      <img src="${esc(estado.itensPorId[l.id]?.foto || l.foto)}" alt="" loading="lazy" data-icone="${esc(icone)}">
+      <img src="${esc(estado.itensPorId[l.id]?.foto || l.foto)}" alt="" loading="lazy" data-icone="${esc(reserva)}">
       <div class="mesa-item__info">
         <p class="mesa-item__nome">${editavel ? "" : `<b>${l.qtd}×</b> `}${esc(l.nome)}</p>
         <p class="mesa-item__sub">${esc(l.rotulo)} · ${dinheiro(l.valor)}</p>
@@ -864,7 +865,7 @@ function abrirMesa({ lateral = false } = {}) {
             </div>`).join("")}` : ""}
         ${estado.mesa.conta && estado.mesa.conta.status !== "pago" ? `
           <div class="pedido-enviado conta-status">
-            <p class="status status--${esc(estado.mesa.conta.status)}">🧾 ${esc(textoConta(estado.mesa.conta))}<small>${new Date(estado.mesa.conta.hora).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</small></p>
+            <p class="status status--${esc(estado.mesa.conta.status)}">${icone("conta")} ${esc(textoConta(estado.mesa.conta))}<small>${new Date(estado.mesa.conta.hora).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</small></p>
           </div>` : ""}
         <div class="resumo">
           <div class="resumo__linha"><span>Subtotal da mesa</span><span>${dinheiro(subtotal)}</span></div>
@@ -887,7 +888,7 @@ function abrirMesa({ lateral = false } = {}) {
         <div class="mesa-acoes">
           ${pendentes.length && podeEnviar ? `<button class="botao" data-enviar>${modoPedidos === "whatsapp" ? "Enviar pedido pelo WhatsApp" : "Enviar pedido ao garçom"}</button>` : ""}
           ${pendentes.length && modoPedidos === "whatsapp" ? `<button class="botao ${podeEnviar ? "botao--claro" : ""}" data-garcom>Mostrar na tela ao garçom</button>` : ""}
-          ${podePedirConta() ? `<button class="botao botao--escuro" data-pedir-conta>🧾 Pedir a conta</button>` : ""}
+          ${podePedirConta() ? `<button class="botao botao--escuro" data-pedir-conta>${icone("conta")} Pedir a conta</button>` : ""}
           <button class="link limpar" data-limpar>Limpar mesa</button>
         </div>
         <p class="mesa-nota">${modoPedidos === "whatsapp" ? "O total é uma estimativa. A conta oficial é fechada com o garçom." : "O pedido chega na hora para os garçons. O total é uma estimativa; a conta oficial é fechada com o garçom."}</p>
@@ -1154,7 +1155,7 @@ async function iniciar() {
   const fone = (restaurante.whatsapp || "").replace(/\D/g, "");
   $("#rodape-info").innerHTML = [
     restaurante.horario && `<p><strong>Funcionamento</strong><br>${esc(restaurante.horario).replace(/ · /g, "<br>")}</p>`,
-    restaurante.endereco && `<p>📍 ${mapa ? `<a href="${esc(mapa)}" target="_blank" rel="noopener">${esc(restaurante.endereco)} · Como chegar</a>` : esc(restaurante.endereco)}</p>`,
+    restaurante.endereco && `<p>${icone("pin")} ${mapa ? `<a href="${esc(mapa)}" target="_blank" rel="noopener">${esc(restaurante.endereco)} · Como chegar</a>` : esc(restaurante.endereco)}</p>`,
     fone && `<p>WhatsApp: <a href="https://wa.me/${fone.startsWith("55") ? fone : "55" + fone}" target="_blank" rel="noopener">${esc(restaurante.whatsapp)}</a></p>`,
   ].filter(Boolean).join("");
   if (restaurante.aviso !== undefined) $("#aviso-imagens").textContent = restaurante.aviso ? `${restaurante.aviso}.` : "";

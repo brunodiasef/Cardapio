@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Cardápio · Pedra do Elefante Espetaria e Bar</title>
+  <script>
+    // Quem já abriu o cardápio neste celular vê a capa menor (css/app.css, ".volta")
+    try { if (localStorage.getItem("cardapio:visitou")) document.documentElement.classList.add("volta"); localStorage.setItem("cardapio:visitou", "1"); } catch (e) {}
+  </script>
   <meta name="description" content="Cardápio digital da Pedra do Elefante Espetaria e Bar: espetos, porções, boteco, drinks e cervejas.">
   <meta name="theme-color" content="#1c1a17">
   <!-- Prévia do link no WhatsApp, Instagram etc. -->
@@ -29,6 +33,7 @@
   <link rel="modulepreload" href="js/pedidos.js">
   <link rel="modulepreload" href="js/config.js">
   <link rel="modulepreload" href="js/firebase.js">
+  <link rel="modulepreload" href="js/icones.js">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">

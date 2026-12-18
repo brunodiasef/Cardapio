@@ -1,5 +1,6 @@
 import { fonte, usandoBanco } from "./dados.js";
 import { iniciarEquipe } from "./equipe.js";
+import { icone, nomeIcone, ICONES_CATEGORIA } from "./icones.js";
 import { esc, normalizar, prepararFoto, SELOS, slug } from "./util.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -40,14 +41,14 @@ function categoria(id) {
 }
 
 function fotoMini(item) {
-  const icone = categoria(item.categoria)?.icone || "🍽️";
-  return `<img src="${esc(item.foto)}" alt="" loading="lazy" data-icone="${esc(icone)}">`;
+  const reserva = categoria(item.categoria)?.icone || "prato";
+  return `<img src="${esc(item.foto)}" alt="" loading="lazy" data-icone="${esc(reserva)}">`;
 }
 
 // Foto que não carrega vira o ícone da categoria
 document.addEventListener("error", (e) => {
   const img = e.target;
-  if (img instanceof HTMLImageElement && img.dataset.icone) img.replaceWith(document.createTextNode(img.dataset.icone));
+  if (img instanceof HTMLImageElement && img.dataset.icone) img.outerHTML = icone(nomeIcone(img.dataset.icone));
 }, true);
 
 function renderizarItens() {
@@ -63,13 +64,13 @@ function renderizarItens() {
   botaoPend.hidden = pendentes === 0 && !estado.soPendentes;
   botaoPend.innerHTML = estado.soPendentes
     ? "Mostrando só os itens a conferir. <u>Ver todos</u>"
-    : `⚠️ <b>${pendentes} ${pendentes === 1 ? "item precisa" : "itens precisam"} ser conferidos</b> (preço ou nome pouco legível no cardápio impresso). <u>Ver</u>`;
+    : `${icone("alerta")} <b>${pendentes} ${pendentes === 1 ? "item precisa" : "itens precisam"} ser conferidos</b> (preço ou nome pouco legível no cardápio impresso). <u>Ver</u>`;
 
   const html = categorias
     .map((c) => {
       const doGrupo = filtrados.filter((i) => i.categoria === c.id);
       if (!doGrupo.length) return "";
-      return `<h2 class="grupo">${esc(c.icone)} ${esc(c.nome)} <small>${doGrupo.length} ${doGrupo.length === 1 ? "item" : "itens"}${c.ativo ? "" : " · categoria desligada"}</small></h2>
+      return `<h2 class="grupo">${icone(nomeIcone(c.icone))} ${esc(c.nome)} <small>${doGrupo.length} ${doGrupo.length === 1 ? "item" : "itens"}${c.ativo ? "" : " · categoria desligada"}</small></h2>
         ${doGrupo.map(linhaItem).join("")}`;
     })
     .join("");
@@ -81,7 +82,7 @@ function linhaItem(item) {
     <article class="item-admin ${item.disponivel ? "" : "item-admin--off"}" data-id="${esc(item.id)}">
       <div class="item-admin__foto">${fotoMini(item)}</div>
       <div>
-        <p class="item-admin__nome">${esc(item.nome)} ${item.conferir ? `<span class="alerta" title="${esc(item.conferir)}">⚠️ conferir</span>` : ""}</p>
+        <p class="item-admin__nome">${esc(item.nome)} ${item.conferir ? `<span class="alerta" title="${esc(item.conferir)}">${icone("alerta")} conferir</span>` : ""}</p>
         <div class="item-admin__precos">
           ${item.precos.length ? item.precos.map((p, i) => `
             <label class="preco-rapido"><span>${esc(p.rotulo || "Preço")}</span>
@@ -149,7 +150,7 @@ function abrirEditor(id) {
     <form method="dialog" novalidate>
       <h2>${original ? "Editar item" : "Novo item"}</h2>
       <div class="editor__foto">
-        <div class="previa" id="previa">${item.foto ? `<img src="${esc(item.foto)}" alt="">` : "📷"}</div>
+        <div class="previa" id="previa">${item.foto ? `<img src="${esc(item.foto)}" alt="">` : icone("camera")}</div>
         <div>
           <span class="botao botao--escuro botao-arquivo">Trocar foto
             <input type="file" accept="image/*" id="arquivo-foto" aria-label="Escolher foto">
@@ -169,13 +170,13 @@ function abrirEditor(id) {
       </div>
       <div>
         <strong style="font-size:14px">Selos</strong>
-        <div class="opcoes-selos">${Object.entries(SELOS).map(([k, s]) => `<label><input type="checkbox" name="selo" value="${k}" ${item.selos.includes(k) ? "checked" : ""}> ${s.icone} ${s.texto}</label>`).join("")}</div>
+        <div class="opcoes-selos">${Object.entries(SELOS).map(([k, s]) => `<label><input type="checkbox" name="selo" value="${k}" ${item.selos.includes(k) ? "checked" : ""}> ${icone(s.icone)} ${s.texto}</label>`).join("")}</div>
       </div>
       <div class="linha-interruptores">
         <label class="interruptor"><input type="checkbox" name="disponivel" ${item.disponivel ? "checked" : ""}><span class="interruptor__trilho"></span>Disponível hoje</label>
         <label class="interruptor"><input type="checkbox" name="destaque" ${item.destaque ? "checked" : ""}><span class="interruptor__trilho"></span>Destacar no topo</label>
       </div>
-      ${item.conferir ? `<div class="conferir">⚠️ <b>A conferir:</b> ${esc(item.conferir)}<br><label><input type="checkbox" name="conferido"> Já conferi, está certo</label></div>` : ""}
+      ${item.conferir ? `<div class="conferir">${icone("alerta")} <b>A conferir:</b> ${esc(item.conferir)}<br><label><input type="checkbox" name="conferido"> Já conferi, está certo</label></div>` : ""}
       <div class="editor__rodape">
         ${original ? `<button type="button" class="botao botao--perigo" id="excluir">Excluir</button>` : "<span></span>"}
         <div>
@@ -289,7 +290,8 @@ function renderizarCategorias() {
         <button data-mover="1" ${i === categorias.length - 1 ? "disabled" : ""} aria-label="Descer ${esc(c.nome)}">▼</button>
       </div>
       <div class="cat-admin__campos">
-        <input data-campo="icone" value="${esc(c.icone)}" aria-label="Ícone" maxlength="4">
+        <span class="cat-admin__icone">${icone(nomeIcone(c.icone))}</span>
+        <select data-campo="icone" aria-label="Ícone da categoria">${ICONES_CATEGORIA.map(([v, t]) => `<option value="${v}" ${nomeIcone(c.icone) === v ? "selected" : ""}>${t}</option>`).join("")}</select>
         <input data-campo="nome" value="${esc(c.nome)}" aria-label="Nome da categoria">
         <input class="largo" data-campo="descricao" value="${esc(c.descricao)}" placeholder="Descrição curta" aria-label="Descrição">
         <select class="largo" data-campo="layout" aria-label="Estilo">
@@ -310,7 +312,8 @@ $("#lista-categorias").addEventListener("change", async (e) => {
   const cat = categoria(e.target.closest("[data-cat]").dataset.cat);
   cat[campo] = campo === "ativo" ? e.target.checked : e.target.value.trim();
   await salvarCategoria(cat, `Categoria ${cat.nome} salva ✓`);
-  if (campo === "ativo") renderizarCategorias();
+  if (campo === "ativo" || campo === "icone") renderizarCategorias();
+  if (campo === "icone") renderizarItens();
   preencherFiltroCategorias();
 });
 
@@ -332,7 +335,7 @@ $("#nova-categoria").addEventListener("click", async () => {
   if (!nome?.trim()) return;
   let id = slug(nome), n = 2;
   while (categoria(id)) id = `${slug(nome)}-${n++}`;
-  const cat = { id, nome: nome.trim(), descricao: "", icone: "🍽️", ordem: estado.dados.categorias.length, dia_semana: null, layout: "grande", ativo: true };
+  const cat = { id, nome: nome.trim(), descricao: "", icone: "prato", ordem: estado.dados.categorias.length, dia_semana: null, layout: "grande", ativo: true };
   estado.dados.categorias.push(cat);
   await salvarCategoria(cat, "Categoria criada ✓");
   renderizarCategorias();

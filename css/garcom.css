@@ -68,6 +68,7 @@ body { background: #141210; color: #f1ebe0; }
 .pedido__itens li:last-child { border-bottom: 0; }
 .pedido__itens b { min-width: 2.2em; color: var(--brasa); }
 .pedido__itens small { color: #bfb4a2; font-size: 15px; }
+.pedido__obs .ic { margin-right: 4px; }
 .pedido__obs { margin: 6px 0 10px; padding: 10px 12px; border-radius: var(--raio-p); background: #3a3017; color: #f3d98e; font-size: 16px; }
 .pedido__rodape { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .pedido__total { color: #bfb4a2; font-weight: 600; }

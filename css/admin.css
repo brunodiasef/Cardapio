@@ -56,6 +56,9 @@ body { background: #f3efe6; }
 }
 
 .grupo { margin: 22px 0 8px; font-family: var(--fonte-titulo); font-size: 20px; }
+.grupo .ic { color: var(--brasa-2); }
+.item-admin__foto .ic { color: var(--tinta-suave); }
+.opcoes-selos .ic { color: var(--brasa-2); }
 .grupo small { font-family: var(--fonte-texto); font-size: 13px; color: var(--tinta-suave); font-weight: 400; }
 
 .item-admin {
@@ -87,7 +90,8 @@ body { background: #f3efe6; }
 .cat-admin { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; margin-bottom: 8px; padding: 12px; border-radius: var(--raio-p); background: #fff; box-shadow: var(--sombra); }
 .cat-admin__ordem { display: flex; flex-direction: column; gap: 4px; }
 .cat-admin__ordem button { width: 44px; height: 40px; border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); }
-.cat-admin__campos { display: grid; grid-template-columns: 64px 1fr; gap: 8px; }
+.cat-admin__campos { display: grid; grid-template-columns: 40px 1fr; gap: 8px; }
+.cat-admin__icone { display: grid; place-items: center; height: 40px; border-radius: 10px; background: var(--papel); font-size: 20px; color: var(--brasa-2); }
 .cat-admin__campos input, .cat-admin__campos select { min-height: 40px; padding: 0 10px; border: 1px solid var(--linha); border-radius: 10px; background: #fff; }
 .cat-admin__campos .largo { grid-column: 1 / -1; }
 .cat-admin__fim { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
@@ -140,7 +144,8 @@ body { background: #f3efe6; }
 .cat-admin__campos input, .cat-admin__campos select { width: 100%; min-width: 0; }
 .variacao { grid-template-columns: minmax(0, 1fr) 110px 44px; }
 .cat-admin { grid-template-columns: auto minmax(0, 1fr) auto; }
-.cat-admin__campos { grid-template-columns: 64px minmax(0, 1fr); }
+.cat-admin__campos { grid-template-columns: 40px minmax(0, 1fr); }
+.cat-admin__campos [data-campo="nome"] { grid-column: 1 / -1; }
 .editor__rodape > div { flex-wrap: wrap; }
 @media (max-width: 560px) {
   .cat-admin { grid-template-columns: auto minmax(0, 1fr); }

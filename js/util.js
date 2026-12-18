@@ -34,12 +34,12 @@ export function precosValidos(item) {
 }
 
 export const SELOS = {
-  "mais-pedido": { texto: "Mais pedido", icone: "🔥" },
-  "novidade": { texto: "Novidade", icone: "✨" },
-  "da-casa": { texto: "Da casa", icone: "⭐" },
-  "sem-alcool": { texto: "0% álcool", icone: "🌿" },
-  "picante": { texto: "Picante", icone: "🌶️" },
-  "vegetariano": { texto: "Vegetariano", icone: "🥬" },
+  "mais-pedido": { texto: "Mais pedido", icone: "brasa" },
+  "novidade": { texto: "Novidade", icone: "brilho" },
+  "da-casa": { texto: "Da casa", icone: "estrela" },
+  "sem-alcool": { texto: "0% álcool", icone: "zero" },
+  "picante": { texto: "Picante", icone: "pimenta" },
+  "vegetariano": { texto: "Vegetariano", icone: "folha" },
 };
 
 /**

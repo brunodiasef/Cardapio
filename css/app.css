@@ -107,7 +107,7 @@
   box-shadow: var(--sombra);
   text-decoration: none;
 }
-.faixa-domingo__icone { font-size: 30px; }
+.faixa-domingo__icone { font-size: 30px; line-height: 1; }
 .faixa-domingo strong { display: block; font-family: var(--fonte-titulo); font-size: 19px; }
 .faixa-domingo span { font-size: 14px; }
 
@@ -222,7 +222,7 @@
 .linha__preco { margin-top: 4px; font-weight: 700; font-size: 15px; }
 .linha__preco small { color: var(--tinta-suave); font-weight: 500; }
 .linha .mais { width: 44px; height: 44px; font-size: 24px; }
-.linha__selo { color: var(--brasa-2); font-size: 12px; font-weight: 600; }
+.linha__selo { display: inline-flex; align-items: center; gap: 4px; color: var(--brasa-2); font-size: 12px; font-weight: 600; }
 
 /* ================= O lugar ================= */
 .lugar { padding: 36px 0 8px; background: var(--carvao); color: var(--madeira); text-align: center; }
@@ -428,8 +428,9 @@
   background:
     radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.35), transparent 55%),
     linear-gradient(135deg, var(--madeira), var(--madeira-2));
-  font-size: clamp(28px, 30%, 72px);
+  font-size: clamp(28px, 30%, 72px); color: rgba(28, 26, 23, 0.5);
 }
+.foto-reserva .ic { stroke-width: 1.4; }
 .linha__foto .foto-reserva { font-size: 34px; }
 .card__foto .foto-reserva, .item-foto .foto-reserva { font-size: 64px; }
 
@@ -544,7 +545,7 @@
   background: var(--papel); text-align: center; box-shadow: var(--sombra-forte);
   animation: festa-entra 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) both;
 }
-.festa__icone { display: inline-block; font-size: 46px; transform-origin: 50% 90%; animation: tremular 1.6s ease-in-out infinite; }
+.festa__icone { display: inline-block; font-size: 46px; line-height: 1; color: var(--brasa); transform-origin: 50% 90%; animation: tremular 1.6s ease-in-out infinite; }
 .festa__cartao strong { font-family: var(--fonte-titulo); font-size: 28px; color: var(--verde); }
 .festa__cartao p { margin: 0 0 8px; color: var(--tinta-suave); }
 .festa__brasa { position: absolute; bottom: -12px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 8px 2px rgba(240, 138, 60, 0.55); }
@@ -567,4 +568,21 @@
 .card.inclinado::after {
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: radial-gradient(circle at var(--brilho-x, 50%) var(--brilho-y, 50%), rgba(255, 255, 255, 0.22), transparent 55%);
+}
+
+/* Ícones no lugar dos emojis */
+.aba .ic { width: 20px; height: 20px; color: var(--brasa); }
+.aba.ativa .ic { color: var(--brasa-2); }
+.selo .ic { width: 14px; height: 14px; color: var(--brasa-2); }
+.status .ic, [data-pedir-conta] .ic { width: 18px; height: 18px; }
+#rodape-info .ic { width: 16px; height: 16px; color: var(--madeira); }
+
+/* 20. Quem já visitou vê a capa menor no celular, para chegar logo ao cardápio */
+@media (max-width: 760px) {
+  .volta .capa { min-height: 0; }
+  .volta .capa__conteudo { padding-top: 16px; padding-bottom: 18px; }
+  .volta .logo svg { width: 128px; }
+  .volta .logo__nome { font-size: 19px; }
+  .volta .capa__frase { display: none; }
+  .volta .capa__acoes { margin-top: 12px; }
 }

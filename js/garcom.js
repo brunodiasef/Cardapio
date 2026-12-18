@@ -1,6 +1,7 @@
 // Painel do garçom: recebe na hora os pedidos enviados pelas mesas.
 import { pedidos, modo } from "./pedidos.js";
 import { dinheiro, esc } from "./util.js";
+import { icone } from "./icones.js";
 
 const $ = (s) => document.querySelector(s);
 const CHAVE_NOME = "cardapio:garcom-nome";
@@ -44,10 +45,14 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && !$("#painel").hidden) manterAcesa();
 });
 
+function rotuloSom() {
+  $("#botao-som").innerHTML = estado.som ? `${icone("sino")} Som` : `${icone("sino-mudo")} Mudo`;
+}
+rotuloSom();
 $("#botao-som").addEventListener("click", (e) => {
   estado.som = !estado.som;
   e.currentTarget.setAttribute("aria-pressed", estado.som);
-  e.currentTarget.textContent = estado.som ? "🔔 Som" : "🔕 Mudo";
+  rotuloSom();
   if (estado.som) { destravarSom(); tocar(); }
 });
 
@@ -77,13 +82,13 @@ function cartao(p) {
   return `
     <article class="pedido pedido--${esc(p.status)} ${conta ? "pedido--conta" : ""} ${atrasado ? "pedido--atrasado" : ""}">
       <header class="pedido__topo">
-        <strong class="pedido__mesa">${conta ? "🧾 Conta · " : ""}Mesa ${esc(p.mesa)}</strong>
+        <strong class="pedido__mesa">${conta ? `${icone("conta")} Conta · ` : ""}Mesa ${esc(p.mesa)}</strong>
         <span class="pedido__tempo">${tempo(p.criado)}</span>
       </header>
       <ul class="pedido__itens">
         ${(p.itens || []).map((l) => `<li><b>${esc(l.qtd)}×</b><span>${esc(l.nome)}${l.rotulo ? ` <small>${esc(l.rotulo)}</small>` : ""}</span></li>`).join("")}
       </ul>
-      ${p.obs ? `<p class="pedido__obs">${conta ? "💳" : "📝"} ${esc(p.obs)}</p>` : ""}
+      ${p.obs ? `<p class="pedido__obs">${icone(conta ? "cartao" : "nota")} ${esc(p.obs)}</p>` : ""}
       <footer class="pedido__rodape">
         <span class="pedido__total">${conta ? "<small>Total a cobrar</small> " : ""}${dinheiro(p.total || 0)}</span>
         <div class="pedido__acoes">

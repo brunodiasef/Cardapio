@@ -1,17 +1,17 @@
 {
   "restaurante": {"nome": "Pedra do Elefante", "subtitulo": "Espetaria e Bar", "instagram": "espetariabarpedradoelefante", "whatsapp": "27 99531-0688", "endereco": "Nova Venécia - ES", "horario": "Qui e sex 17h às 23h · Sáb 10h às 20h · Dom 10h às 17h", "aviso": "Imagens ilustrativas", "mapa": "https://maps.app.goo.gl/E2XxfaRY5pJe9t3PA"},
   "categorias": [
-    { "id": "espetaria", "nome": "Espetaria", "descricao": "Acompanha farofa e vinagrete", "icone": "🔥" },
-    { "id": "espetos", "nome": "Espetos na unidade", "descricao": "Para petiscar", "icone": "🍢", "layout": "compacto" },
-    { "id": "porcoes", "nome": "Porções", "descricao": "Para dividir com a mesa", "icone": "🍟" },
-    { "id": "boteco", "nome": "Boteco", "descricao": "Os clássicos de buteco", "icone": "🍲" },
-    { "id": "guarnicoes", "nome": "Guarnições", "descricao": "Para acompanhar", "icone": "🍚", "layout": "compacto" },
-    { "id": "sobremesas", "nome": "Sobremesas", "descricao": "Para fechar com chave de ouro", "icone": "🍮" },
-    { "id": "cervejas", "nome": "Cervejas", "descricao": "Sempre trincando", "icone": "🍺", "layout": "compacto" },
-    { "id": "drinks", "nome": "Drinks", "descricao": "Autorais e clássicos", "icone": "🍹" },
-    { "id": "sem-alcool", "nome": "Refris e sucos", "descricao": "Sem álcool", "icone": "🥤", "layout": "compacto" },
-    { "id": "bebidas", "nome": "Águas e outras", "descricao": "Águas, isotônicos e energéticos", "icone": "💧", "layout": "compacto" },
-    { "id": "doses", "nome": "Doses e cachaças", "descricao": "Uma dose de alegria", "icone": "🥃", "layout": "compacto" }
+    { "id": "espetaria", "nome": "Espetaria", "descricao": "Acompanha farofa e vinagrete", "icone": "brasa" },
+    { "id": "espetos", "nome": "Espetos na unidade", "descricao": "Para petiscar", "icone": "espeto", "layout": "compacto" },
+    { "id": "porcoes", "nome": "Porções", "descricao": "Para dividir com a mesa", "icone": "fritas" },
+    { "id": "boteco", "nome": "Boteco", "descricao": "Os clássicos de buteco", "icone": "panela" },
+    { "id": "guarnicoes", "nome": "Guarnições", "descricao": "Para acompanhar", "icone": "tigela", "layout": "compacto" },
+    { "id": "sobremesas", "nome": "Sobremesas", "descricao": "Para fechar com chave de ouro", "icone": "sobremesa" },
+    { "id": "cervejas", "nome": "Cervejas", "descricao": "Sempre trincando", "icone": "cerveja", "layout": "compacto" },
+    { "id": "drinks", "nome": "Drinks", "descricao": "Autorais e clássicos", "icone": "drink" },
+    { "id": "sem-alcool", "nome": "Refris e sucos", "descricao": "Sem álcool", "icone": "copo", "layout": "compacto" },
+    { "id": "bebidas", "nome": "Águas e outras", "descricao": "Águas, isotônicos e energéticos", "icone": "gota", "layout": "compacto" },
+    { "id": "doses", "nome": "Doses e cachaças", "descricao": "Uma dose de alegria", "icone": "dose", "layout": "compacto" }
   ],
   "itens": [
     { "id": "esp-carne-de-sol", "categoria": "espetaria", "nome": "Carne de Sol", "descricao": "Carne de sol na brasa, macia e suculenta.", "precos": [{ "rotulo": "500g", "valor": 90 }, { "rotulo": "1kg", "valor": 130 }], "destaque": true },
