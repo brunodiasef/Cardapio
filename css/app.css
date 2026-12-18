@@ -42,7 +42,7 @@
 .capa__acoes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .pilula {
   display: inline-flex; align-items: center; gap: 8px;
-  min-height: 40px; padding: 0 16px; border-radius: 999px;
+  min-height: 44px; padding: 0 16px; border-radius: 999px;
   background: var(--carvao); color: var(--madeira);
   font-size: 14px; font-weight: 600; text-decoration: none;
 }
@@ -58,7 +58,7 @@
 }
 .abas__busca {
   flex: none; display: grid; place-items: center;
-  width: 42px; height: 42px; border: 0; border-radius: 50%;
+  width: 44px; height: 44px; border: 0; border-radius: 50%;
   background: var(--carvao-3); color: var(--madeira);
 }
 .abas__busca svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
@@ -70,7 +70,7 @@
 .abas__lista::-webkit-scrollbar { display: none; }
 .aba {
   flex: none; display: inline-flex; align-items: center; gap: 6px;
-  min-height: 42px; padding: 0 16px; border: 0; border-radius: 999px;
+  min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px;
   background: transparent; color: #cfc4b1;
   font-family: var(--fonte-caps); font-size: 17px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
   white-space: nowrap;
@@ -181,7 +181,7 @@
 .mais {
   flex: none; display: grid; place-items: center;
   width: 44px; height: 44px; border: 0; border-radius: 50%;
-  background: var(--brasa); color: #fff; font-size: 26px; line-height: 1;
+  background: var(--brasa-botao); color: #fff; font-size: 26px; line-height: 1;
   box-shadow: 0 4px 12px rgba(216, 88, 42, 0.35);
 }
 .mais:hover { background: var(--brasa-2); }
@@ -216,7 +216,7 @@
 .linha__desc { margin: 2px 0 0; color: var(--tinta-suave); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .linha__preco { margin-top: 4px; font-weight: 700; font-size: 15px; }
 .linha__preco small { color: var(--tinta-suave); font-weight: 500; }
-.linha .mais { width: 38px; height: 38px; font-size: 22px; }
+.linha .mais { width: 44px; height: 44px; font-size: 24px; }
 .linha__selo { color: var(--brasa-2); font-size: 12px; font-weight: 600; }
 
 /* ================= O lugar ================= */
@@ -254,6 +254,7 @@
 .rodape__nome { font-family: var(--fonte-caps); font-size: 20px; letter-spacing: 0.12em; color: var(--madeira); text-transform: uppercase; }
 .rodape__aviso { margin-top: 14px !important; font-size: 12px; opacity: 0.8; }
 .rodape a { color: var(--madeira); }
+#rodape-info a { display: inline-block; padding: 11px 0; } /* área de toque de 44px */
 
 /* ================= Botão da mesa ================= */
 .mesa-botao {
@@ -269,7 +270,7 @@
 .mesa-botao strong { margin-left: auto; color: var(--madeira); }
 .mesa-botao__qtd {
   display: grid; place-items: center; min-width: 38px; height: 38px; padding: 0 8px;
-  border-radius: 999px; background: var(--brasa); font-weight: 700;
+  border-radius: 999px; background: var(--brasa-botao); font-weight: 700;
 }
 .mesa-botao.pulo { animation: pulo 0.35s ease-out; }
 @keyframes subir { from { transform: translate(-50%, 100px); } }
@@ -290,7 +291,7 @@
 }
 .folha__fechar {
   position: absolute; top: 12px; right: 12px; z-index: 2;
-  width: 40px; height: 40px; border: 0; border-radius: 50%;
+  width: 44px; height: 44px; border: 0; border-radius: 50%;
   background: rgba(28, 26, 23, 0.7); color: #fff; font-size: 18px;
 }
 .folha__corpo { padding: 20px 20px 24px; }
@@ -314,10 +315,11 @@
 .opcao span { font-weight: 600; }
 .opcao strong { font-size: 17px; }
 
-.adicionar { display: flex; gap: 12px; align-items: center; }
-.adicionar .botao { flex: 1; }
+.adicionar { display: flex; gap: 10px; align-items: center; }
+/* o texto "Adicionar · R$ 000,00" nunca quebra em duas linhas */
+.adicionar .botao { flex: 1; padding-inline: 10px; white-space: nowrap; font-size: clamp(14px, 4.1vw, 16px); }
 .contador { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: #fff; border: 1px solid var(--linha); }
-.contador button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--papel-2); font-size: 20px; font-weight: 600; }
+.contador button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--papel-2); font-size: 20px; font-weight: 600; }
 .contador output { min-width: 28px; text-align: center; font-weight: 700; }
 
 .aviso-info { margin: 0 0 16px; padding: 12px 14px; border-radius: var(--raio-p); background: var(--papel-2); font-size: 14px; color: var(--tinta-suave); }
@@ -330,7 +332,7 @@
 .mesa-item__info { flex: 1; min-width: 0; }
 .mesa-item__nome { margin: 0; font-weight: 600; }
 .mesa-item__sub { margin: 0; font-size: 13px; color: var(--tinta-suave); }
-.mesa-item .contador button { width: 34px; height: 34px; font-size: 18px; }
+.mesa-item .contador button { width: 40px; height: 40px; font-size: 18px; }
 
 .resumo { display: grid; gap: 8px; margin: 8px 0 18px; padding: 16px; border-radius: var(--raio); background: #fff; box-shadow: var(--sombra); }
 .resumo__linha { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; }
@@ -338,7 +340,7 @@
 .resumo label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .resumo input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--brasa); }
 .dividir { display: flex; align-items: center; gap: 8px; }
-.dividir .contador button { width: 32px; height: 32px; font-size: 16px; }
+.dividir .contador button { width: 40px; height: 40px; font-size: 16px; }
 .mesa-acoes { display: grid; gap: 10px; }
 .mesa-nota { margin: 12px 0 0; font-size: 12px; text-align: center; color: var(--tinta-suave); }
 
@@ -486,7 +488,7 @@
 .abas { background: rgba(28, 26, 23, 0.84); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
 .abas__lista { position: relative; }
 .abas__marcador {
-  position: absolute; left: 0; top: 50%; height: 42px; margin-top: -21px; width: 0;
+  position: absolute; left: 0; top: 50%; height: 44px; margin-top: -22px; width: 0;
   border-radius: 999px; background: var(--madeira); opacity: 0; pointer-events: none;
   transition: transform 0.45s cubic-bezier(0.3, 1.25, 0.5, 1), width 0.45s cubic-bezier(0.3, 1.25, 0.5, 1), opacity 0.2s;
 }

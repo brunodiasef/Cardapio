@@ -12,6 +12,7 @@
   --tinta-suave: #6f665a;
   --brasa: #d8582a;
   --brasa-2: #b8441b;
+  --brasa-botao: #c44b20; /* fundo de botão com texto branco: contraste 4,8:1 (o --brasa dá só 3,9:1) */
   --brasa-clara: #fbe3d6;
   --verde: #4f7a43;
   --linha: rgba(42, 38, 32, 0.12);
@@ -49,7 +50,7 @@ button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--brasa); outline-offset: 2px; }
 
 .link {
-  background: none; border: 0; padding: 0;
+  background: none; border: 0; padding: 12px 0; /* área de toque de 44px */
   color: inherit; text-decoration: underline; text-underline-offset: 2px;
 }
 
@@ -57,7 +58,7 @@ button { cursor: pointer; }
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px; padding: 0 20px;
   border: 0; border-radius: 999px;
-  background: var(--brasa); color: #fff;
+  background: var(--brasa-botao); color: #fff;
   font-weight: 600; letter-spacing: 0.01em;
   transition: background 0.15s, transform 0.1s;
 }

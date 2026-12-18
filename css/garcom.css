@@ -40,10 +40,10 @@ body { background: #141210; color: #f1ebe0; }
 }
 .contagem {
   display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 8px;
-  border-radius: 999px; background: var(--brasa); color: #fff; font-family: var(--fonte-texto); font-size: 15px; font-weight: 700;
+  border-radius: 999px; background: var(--brasa-botao); color: #fff; font-family: var(--fonte-texto); font-size: 15px; font-weight: 700;
 }
 .contagem--calma { background: #3a352e; }
-.entregues summary { cursor: pointer; list-style: none; }
+.entregues summary { cursor: pointer; list-style: none; min-height: 44px; }
 .entregues summary::-webkit-details-marker { display: none; }
 .entregues summary::after { content: "▾"; font-size: 16px; color: #8d8475; }
 .entregues[open] summary::after { content: "▴"; }
@@ -76,7 +76,7 @@ body { background: #141210; color: #f1ebe0; }
 .botao--verde { background: var(--verde); }
 .botao--verde:hover { background: #3f6a35; }
 .com { color: #a8d49b; font-weight: 600; }
-.cancelar { border: 0; background: none; color: #8d8475; font-size: 14px; text-decoration: underline; }
+.cancelar { min-height: 44px; padding: 0 10px; border: 0; background: none; color: #b3a998; font-size: 14px; text-decoration: underline; }
 
 .dica { margin-top: 28px; text-align: center; color: #8d8475; font-size: 13px; }
 
