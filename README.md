@@ -15,6 +15,7 @@ Ele vem com um painel para o dono atualizar preços, fotos e disponibilidade soz
 - Itens esgotados ficam em cinza com o aviso "Esgotado hoje".
 - Busca sem acento ("acai" encontra "açaí").
 - Funciona como app (PWA): dá para "Adicionar à tela inicial" e abre rápido mesmo com sinal fraco.
+  Os painéis do garçom e do dono também podem ir para a tela inicial, cada um com seu nome ("Pedidos" e "Painel"): `garcom.webmanifest` e `admin.webmanifest`.
 
 **Pedido direto para o garçom (`garcom.html`)**
 - Cada mesa tem um QR code com o número dela (`…/?mesa=12`).
