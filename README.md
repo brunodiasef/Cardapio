@@ -89,6 +89,18 @@ Os garçons abrem `garcom.html`, entram com e-mail e senha e deixam a tela abert
 3. A conta chega no painel do garçom como um cartão **🧾 Conta**, com o total a cobrar e a forma de
    pagamento. Ele toca em **Peguei** (o cliente vê que ele está trazendo a conta) e, depois de
    receber, em **Marcar como paga**. Aí a comanda do celular do cliente fecha sozinha.
+
+**Mesa inteira (vários celulares na mesma mesa).** Qualquer pessoa da mesa pode ler o QR code e pedir, e cada
+celular tem a sua comanda: a conta pedida por um cliente traz só o que saiu do celular dele. Quem junta a mesa
+é o painel do garçom (`js/mesas.js`):
+
+- O cartão da conta mostra **Mesa inteira** (com e sem os 10%) e lista o que foi pedido em outros celulares e
+  não está naquela conta. **Marcar como paga** quita só aquela conta; **Mesa inteira paga** quita tudo.
+- A seção **Mesas abertas** mostra cada mesa com o que foi pedido e ainda não foi pago. **Mesa paga** zera a
+  mesa para os próximos clientes: use também quando o cliente paga sem pedir a conta pelo celular.
+- Nada a mais é gravado no banco: a soma sai da lista de pedidos (tudo o que foi pedido menos as contas pagas).
+  "Mesa paga" grava uma conta já paga com o que faltava cobrar.
+
 Com os pedidos no Firebase, o teste também vale em `localhost`: os pedidos vão para o banco de
 verdade. Para testar sem mexer nele, use o emulador (abaixo).
 
@@ -170,6 +182,7 @@ js/dados.js           leitura e gravação do cardápio (Firestore ou modo demon
 js/firebase.js        carrega o Firebase só quando precisa
 js/pedidos.js         envio e acompanhamento dos pedidos (Firebase, teste ou WhatsApp)
 js/garcom.js          lógica do painel do garçom
+js/mesas.js           soma da mesa inteira (pedidos de todos os celulares) para o painel do garçom
 js/config.js          conexão com o Firebase
 firebase/             regras de segurança do Firestore
 firebase.json         configuração do Firebase CLI (regras, login)

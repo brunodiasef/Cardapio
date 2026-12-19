@@ -2,12 +2,13 @@
 import { pedidos, modo } from "./pedidos.js";
 import { dinheiro, esc } from "./util.js";
 import { icone } from "./icones.js";
+import { OBS_FECHAMENTO, TAXA, escondido, mesasAbertas, somar } from "./mesas.js";
 
 const $ = (s) => document.querySelector(s);
 const CHAVE_NOME = "cardapio:garcom-nome";
 const ATRASO_MIN = 5; // pedido novo há mais de 5 minutos fica em destaque
 
-const estado = { nome: localStorage.getItem(CHAVE_NOME) || "", lista: [], vistos: null, som: true, parar: null };
+const estado = { nome: localStorage.getItem(CHAVE_NOME) || "", lista: [], vistos: null, som: true, parar: null, mesas: new Map(), mesasVistas: new Set() };
 
 function mostrar(id) {
   for (const t of ["tela-sem-banco", "tela-entrar", "tela-nome", "painel"]) $(`#${t}`).hidden = t !== id;
@@ -65,12 +66,42 @@ function tempo(criado) {
   return new Date(criado).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
 }
 
+const comTaxa = (v) => v * (1 + TAXA);
+const itemLinha = (l) => `<li><b>${esc(l.qtd)}×</b><span>${esc(l.nome)}${l.rotulo ? ` <small>${esc(l.rotulo)}</small>` : ""}</span></li>`;
+
+/** Numa conta ainda aberta: o que a mesa pediu em outros celulares e não está nesta conta. */
+function mesaToda(p) {
+  const m = estado.mesas.get(p.mesa);
+  if (!m) return { html: "", temMais: false };
+  const outras = m.contas.filter((c) => c.id !== p.id).length;
+  const jaPago = m.jaPago.get(p.id) || 0;
+  const total = `Mesa inteira: <b>${dinheiro(comTaxa(m.subtotal))}</b> com os 10% <small>(${dinheiro(m.subtotal)} sem)</small>`;
+  const textoOutras = outras ? `A mesa tem mais ${outras} conta${outras > 1 ? "s" : ""} pedida${outras > 1 ? "s" : ""}.` : "";
+  let html = "";
+  if (jaPago > 0.005) html += `<p class="mesa-toda mesa-toda--alerta">${icone("alerta")} ${dinheiro(jaPago)} desta conta já constam como pagos. Confira antes de cobrar.</p>`;
+  if (m.fora.length) {
+    html += `
+      <div class="mesa-toda">
+        <p class="mesa-toda__total">${total}</p>
+        <p class="mesa-toda__sub">Fora desta conta, pedido em outros celulares (${dinheiro(m.foraSubtotal)}):</p>
+        <ul class="mesa-toda__itens">${m.fora.map(itemLinha).join("")}</ul>
+        ${textoOutras ? `<p class="mesa-toda__sub">${textoOutras}</p>` : ""}
+      </div>`;
+  } else if (outras) {
+    html += `<div class="mesa-toda"><p class="mesa-toda__total">${total}</p><p class="mesa-toda__sub">${textoOutras}</p></div>`;
+  } else if (jaPago <= 0.005) {
+    html += `<p class="mesa-toda mesa-toda--ok">Não há outros pedidos da mesa fora desta conta.</p>`;
+  }
+  return { html, temMais: m.fora.length > 0 || outras > 0 };
+}
+
 function cartao(p) {
   const atrasado = p.status === "novo" && Date.now() - p.criado > ATRASO_MIN * 60000;
   const conta = p.tipo === "conta";
+  const mesa = conta && ["novo", "recebido"].includes(p.status) ? mesaToda(p) : { html: "", temMais: false };
   const acoes = conta ? {
     novo: `<button class="botao" data-pegar="${esc(p.id)}">Peguei</button>`,
-    recebido: `<span class="com">Com ${esc(p.garcom || "alguém")}</span><button class="botao botao--verde" data-pagar="${esc(p.id)}">Marcar como paga</button>`,
+    recebido: `<span class="com">Com ${esc(p.garcom || "alguém")}</span><button class="botao botao--verde" data-pagar="${esc(p.id)}">Marcar como paga</button>${mesa.temMais ? `<button class="botao botao--mesa" data-fechar-mesa="${esc(p.mesa)}">Mesa inteira paga</button>` : ""}`,
     pago: `<span class="com">Paga${p.garcom ? ` · ${esc(p.garcom)}` : ""}</span>`,
     cancelado: `<span class="com">Cancelada${p.garcom ? ` · ${esc(p.garcom)}` : ""}</span>`,
   }[p.status] || "" : {
@@ -86,9 +117,10 @@ function cartao(p) {
         <span class="pedido__tempo">${tempo(p.criado)}</span>
       </header>
       <ul class="pedido__itens">
-        ${(p.itens || []).map((l) => `<li><b>${esc(l.qtd)}×</b><span>${esc(l.nome)}${l.rotulo ? ` <small>${esc(l.rotulo)}</small>` : ""}</span></li>`).join("")}
+        ${(p.itens || []).map(itemLinha).join("")}
       </ul>
       ${p.obs ? `<p class="pedido__obs">${icone(conta ? "cartao" : "nota")} ${esc(p.obs)}</p>` : ""}
+      ${mesa.html}
       <footer class="pedido__rodape">
         <span class="pedido__total">${conta ? "<small>Total a cobrar</small> " : ""}${dinheiro(p.total || 0)}</span>
         <div class="pedido__acoes">
@@ -99,9 +131,34 @@ function cartao(p) {
     </article>`;
 }
 
+/** Mesa com consumo ainda não pago, somando todos os celulares. */
+function cartaoMesa(m) {
+  const info = [
+    `${m.pedidos} pedido${m.pedidos > 1 ? "s" : ""}`,
+    m.contas.length ? `${m.contas.length} conta${m.contas.length > 1 ? "s" : ""} pedida${m.contas.length > 1 ? "s" : ""}` : "",
+  ].filter(Boolean).join(" · ");
+  return `
+    <details class="mesa-aberta" data-mesa="${esc(m.mesa)}" ${estado.mesasVistas.has(String(m.mesa)) ? "open" : ""}>
+      <summary>
+        <span class="mesa-aberta__nome"><strong>Mesa ${esc(m.mesa)}</strong><small>${info}</small></span>
+        <span class="mesa-aberta__total">${dinheiro(comTaxa(m.subtotal))}<small>com os 10%</small></span>
+      </summary>
+      <ul class="pedido__itens">${m.itens.map(itemLinha).join("")}</ul>
+      <footer class="pedido__rodape">
+        <span class="pedido__total">${dinheiro(m.subtotal)} sem os 10%</span>
+        <div class="pedido__acoes"><button class="botao botao--verde" data-fechar-mesa="${esc(m.mesa)}">Mesa paga</button></div>
+      </footer>
+    </details>`;
+}
+
 function desenhar() {
+  estado.mesas = mesasAbertas(estado.lista);
+  const abertas = [...estado.mesas.values()].filter((m) => m.itens.length).sort((a, b) => a.mesa - b.mesa);
+  $("#lista-mesas").innerHTML = abertas.map(cartaoMesa).join("") || `<p class="vazio">Nenhuma mesa com conta em aberto.</p>`;
+  $("#n-mesas").textContent = abertas.length;
+
   const grupos = { novo: [], recebido: [], fim: [] };
-  for (const p of estado.lista) (grupos[p.status] || grupos.fim).push(p);
+  for (const p of estado.lista) if (!escondido(p)) (grupos[p.status] || grupos.fim).push(p);
   grupos.novo.sort((a, b) => a.criado - b.criado); // o mais antigo primeiro
   grupos.recebido.sort((a, b) => a.criado - b.criado);
   const vazio = (t) => `<p class="vazio">${t}</p>`;
@@ -116,7 +173,7 @@ function desenhar() {
 
 function receber(lista) {
   $("#faixa-erro").hidden = true;
-  const novos = lista.filter((p) => p.status === "novo").map((p) => p.id);
+  const novos = lista.filter((p) => p.status === "novo" && !escondido(p)).map((p) => p.id);
   if (estado.vistos && novos.some((id) => !estado.vistos.has(id))) tocar();
   estado.vistos = new Set([...(estado.vistos || []), ...novos]);
   estado.lista = lista;
@@ -142,12 +199,48 @@ async function acao(id, campos, botao) {
   }
 }
 
+/** Mesa inteira paga: quita as contas pedidas e grava, já paga, uma conta com o que estava fora delas. */
+async function fecharMesa(numero, botao) {
+  const m = estado.mesas.get(numero);
+  if (!m || !(m.itens.length || m.contas.length)) return;
+  const pergunta = `Confirmar que a mesa ${numero} inteira foi paga?\n\nTotal: ${dinheiro(comTaxa(m.subtotal))} com os 10% (${dinheiro(m.subtotal)} sem).\n\nA mesa fica zerada para os próximos clientes.`;
+  if (!confirm(pergunta)) return;
+  botao.disabled = true;
+  try {
+    for (const c of m.contas) await pedidos.atualizar(c.id, { status: "pago", garcom: estado.nome });
+    for (let i = 0; i < m.fora.length; i += 80) { // o banco aceita até 80 linhas por conta
+      const itens = m.fora.slice(i, i + 80);
+      const id = await pedidos.enviar({ tipo: "conta", mesa: numero, itens, obs: OBS_FECHAMENTO, total: somar(itens) });
+      await pedidos.atualizar(id, { status: "pago", garcom: estado.nome });
+    }
+  } catch (e) {
+    botao.disabled = false;
+    erro(e);
+  }
+}
+
+function confirmarPaga(id) {
+  const p = estado.lista.find((x) => x.id === id);
+  const m = p && estado.mesas.get(p.mesa);
+  const resto = m ? m.foraSubtotal : 0;
+  return confirm(resto > 0.005
+    ? `Confirmar que esta conta foi paga?\n\nA mesa ${p.mesa} ainda fica com ${dinheiro(resto)} (sem os 10%) de outros pedidos em aberto.`
+    : "Confirmar que esta conta foi paga?");
+}
+
+// Lembra quais mesas abertas o garçom deixou expandidas (a lista é redesenhada a cada pedido)
+$("#lista-mesas").addEventListener("toggle", (e) => {
+  const d = e.target.closest?.(".mesa-aberta");
+  if (d) estado.mesasVistas[d.open ? "add" : "delete"](d.dataset.mesa);
+}, true);
+
 $("#painel").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
   if (b.dataset.pegar) acao(b.dataset.pegar, { status: "recebido", garcom: estado.nome }, b);
   else if (b.dataset.entregar) acao(b.dataset.entregar, { status: "entregue" }, b);
-  else if (b.dataset.pagar && confirm("Confirmar que esta conta foi paga?")) acao(b.dataset.pagar, { status: "pago" }, b);
+  else if (b.dataset.fecharMesa) fecharMesa(Number(b.dataset.fecharMesa), b);
+  else if (b.dataset.pagar && confirmarPaga(b.dataset.pagar)) acao(b.dataset.pagar, { status: "pago", garcom: estado.nome }, b);
   else if (b.dataset.cancelar && confirm("Cancelar? O cliente vê como cancelado.")) {
     acao(b.dataset.cancelar, { status: "cancelado", garcom: estado.nome }, b);
   }

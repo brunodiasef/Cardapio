@@ -88,3 +88,36 @@ body { background: #141210; color: #f1ebe0; }
 .pedido--conta .pedido__total { color: var(--madeira); font-size: 18px; }
 .pedido--conta .pedido__total small { display: block; font-size: 11px; font-weight: 500; color: #bfb4a2; }
 .pedido--pago { opacity: 0.6; }
+
+/* Mesa inteira: soma os pedidos de todos os celulares da mesa */
+.grupo__dica { margin: -4px 0 10px; color: #bfb4a2; font-size: 14px; }
+.pedido__acoes { flex-wrap: wrap; justify-content: flex-end; }
+.botao--mesa { background: none; border: 2px solid var(--madeira-2); color: var(--madeira); }
+.botao--mesa:hover { background: #3a352e; }
+.mesa-toda { margin: 0 0 10px; padding: 10px 12px; border-radius: var(--raio-p); border: 1px dashed #6b6252; font-size: 16px; }
+.mesa-toda p { margin: 0; }
+.mesa-toda__total { color: #fff; font-size: 18px; }
+.mesa-toda__total b { color: var(--madeira); }
+.mesa-toda__total small, .mesa-toda__sub { color: #bfb4a2; font-size: 14px; }
+.mesa-toda__sub { margin-top: 6px !important; }
+.mesa-toda__itens { list-style: none; margin: 4px 0 0; padding: 0; }
+.mesa-toda__itens li { display: flex; gap: 10px; padding: 4px 0; font-size: 16px; }
+.mesa-toda__itens b { min-width: 2.2em; color: var(--brasa); }
+.mesa-toda__itens small { color: #bfb4a2; font-size: 14px; }
+.mesa-toda--ok { border: 0; padding: 0; color: #a8d49b; font-size: 14px; }
+.mesa-toda--alerta { border: 0; background: #4a1f1a; color: #ffc4b8; }
+.mesa-toda--alerta .ic { margin-right: 4px; }
+
+.mesa-aberta { border-radius: var(--raio); background: var(--carvao-2); border: 2px solid #2f2b25; }
+.mesa-aberta summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 64px; padding: 10px 16px; cursor: pointer; list-style: none;
+}
+.mesa-aberta summary::-webkit-details-marker { display: none; }
+.mesa-aberta__nome { display: grid; }
+.mesa-aberta__nome strong { font-family: var(--fonte-titulo); font-size: 24px; color: #fff; }
+.mesa-aberta__nome small, .mesa-aberta__total small { color: #bfb4a2; font-size: 13px; font-weight: 500; }
+.mesa-aberta__total { display: grid; justify-items: end; color: var(--madeira); font-size: 20px; font-weight: 700; white-space: nowrap; }
+.mesa-aberta[open] summary { border-bottom: 1px solid #36312a; }
+.mesa-aberta .pedido__itens, .mesa-aberta .pedido__rodape { padding: 0 16px; }
+.mesa-aberta .pedido__rodape { padding-bottom: 14px; }
