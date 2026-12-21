@@ -15,27 +15,27 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Barlow+Condensed:wght@600;700&family=Archivo:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE proposta para o dono ler no celular: calorosa, direta, com o movimento contando a história
    IDEA o próprio cardápio da casa: madeira, carvão e brasa; o preço sai como comanda da impressora
    PICTURE um celular fixo na tela que troca de tela a cada passo do pedido, conforme a rolagem
    COLOUR carvão #1c1a17 nas faixas, madeira #e8d3ac de apoio, brasa #d8582a para o que importa
-   TYPE Fraunces nos títulos + Inter no texto + Barlow Condensed nos rótulos da comanda
+   TYPE Zilla Slab nos títulos + Archivo no texto + Barlow Condensed nos rótulos da comanda
    LAYOUT laptop: texto à esquerda e celular à direita no palco fixo; celular: título, aparelho, texto */
 :root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#171512);--ink:light-dark(#2a2620,#efe6d6);--suave:light-dark(#6f665a,#b9ad98);--carvao:#1c1a17;--madeira:#e8d3ac;--brasa:#d8582a;--papel:light-dark(#fff,#221f1b);--linha:light-dark(rgba(42,38,32,.13),rgba(239,230,214,.14));--verde:light-dark(#4f7a43,#8cc07c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h1{font-size:clamp(34px,6vw,56px)}
 h2{font-size:clamp(28px,4.4vw,40px)}
 h3{font-size:21px}
 p{margin:0}
 .band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1140px;margin:0 auto}
-.botao{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--brasa);color:#fff;font-weight:600;text-decoration:none}
+.botao{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:#c44b20;color:#fff;font-weight:600;text-decoration:none}
 .botao:hover{background:#b8441b}
 .botao:focus-visible{outline:3px solid var(--madeira);outline-offset:3px}
 .progresso{display:none;position:fixed;inset:0 0 auto 0;height:4px;z-index:50;background:var(--brasa);transform:scaleX(0);transform-origin:0 50%}
@@ -46,7 +46,7 @@ p{margin:0}
 .topo{background:var(--carvao);color:#f4ead8;padding-bottom:0;overflow:hidden;position:relative}
 .topo::before{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:repeating-linear-gradient(90deg,rgba(120,82,40,.10) 0 1px,transparent 1px 9px),linear-gradient(90deg,#e2c89a,#f0dfc0 40%,#e2c89a)}
 .topo .in{position:relative}
-.marca{display:flex;align-items:center;gap:12px;margin-bottom:26px;color:var(--madeira);font:600 15px/1.2 Inter,sans-serif}
+.marca{display:flex;align-items:center;gap:12px;margin-bottom:26px;color:var(--madeira);font:600 15px/1.2 Archivo,sans-serif}
 .marca svg{width:46px;height:auto;flex:none;overflow:visible}
 .topo h1{max-width:16ch;color:#fff}
 .pal{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
@@ -69,7 +69,7 @@ p{margin:0}
 .passo .fone.qr{background:#fff;border-color:var(--carvao);border-radius:14px}
 .passo .fone.qr img{aspect-ratio:794/1123;object-fit:contain}
 .passo h3{display:flex;gap:10px;align-items:baseline}
-.passo h3::before{content:attr(data-n);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brasa);color:#fff;font:700 15px/1 Inter,sans-serif;transform:translateY(-3px)}
+.passo h3::before{content:attr(data-n);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brasa);color:#fff;font:700 15px/1 Archivo,sans-serif;transform:translateY(-3px)}
 .passo p{margin-top:6px;color:var(--suave);font-size:15px}
 .marcas{display:none}
 .anim .como{min-height:100vh;min-height:100svh;display:grid;padding-block:clamp(14px,3vh,36px)}
@@ -106,7 +106,7 @@ p{margin:0}
 .comanda{position:relative;background:#fffdf8;color:#2a2620;padding:24px 24px 28px;border-radius:4px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
 .comanda::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 8px 0,#fffdf8 7px,transparent 7.5px) 0 0/16px 10px repeat-x}
 .comanda.rec{outline:3px solid var(--brasa);outline-offset:6px}
-.selo{position:absolute;top:-14px;right:18px;background:var(--brasa);color:#fff;font:700 13px/1 Inter,sans-serif;padding:8px 12px;border-radius:999px}
+.selo{position:absolute;top:-14px;right:18px;background:#c44b20;color:#fff;font:700 13px/1 Archivo,sans-serif;padding:8px 12px;border-radius:999px}
 .cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:2px dashed #cdbfa6;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em}
 .cab b{font-size:26px;letter-spacing:.03em}
 .cab span{font-size:15px;color:#6f665a}
@@ -115,7 +115,7 @@ p{margin:0}
 .itens li span:last-child{white-space:nowrap;color:#6f665a}
 .total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:16px}
 .total small{display:block;font-size:14px;color:#6f665a}
-.total strong{font:700 clamp(30px,5vw,40px)/1 Fraunces,Georgia,serif;color:#b8441b;white-space:nowrap}
+.total strong{font:700 clamp(30px,5vw,40px)/1 "Zilla Slab",Georgia,serif;color:#b8441b;white-space:nowrap}
 .total .mais{font-size:15px;color:#2a2620;white-space:nowrap}
 .obs{margin-top:14px;font-size:14px;color:#6f665a}
 .compara{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -126,7 +126,7 @@ p{margin:0}
 /* Como começamos e fecho */
 .etapas{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .etapas li{background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:20px}
-.etapas b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px;margin-bottom:6px}
+.etapas b{display:block;font-family:"Zilla Slab",Georgia,serif;font-size:20px;margin-bottom:6px}
 .etapas span{color:var(--suave);font-size:15px}
 .fecho{position:relative;overflow:hidden;background:var(--carvao);color:#f4ead8;text-align:center}
 .fecho .in{position:relative;z-index:1;display:grid;justify-items:center;gap:16px}
@@ -270,7 +270,7 @@ p{margin:0}
     <h2>Quer ver funcionando numa mesa da casa?</h2>
     <p>Deixo os QR codes em algumas mesas por 7 dias. A equipe usa de verdade e você decide depois.</p>
     <a class="botao" href="https://brunodiasef.github.io/Cardapio/" target="_blank" rel="noopener">Abrir o cardápio ao vivo</a>
-    <p class="fim">Proposta válida até 25/12/2026. Qualquer dúvida, é só me chamar no WhatsApp. <b>Bruno</b></p>
+    <p class="fim">Proposta válida até 29/12/2026. Qualquer dúvida, é só me chamar no WhatsApp. <b>Bruno</b></p>
   </div>
 </footer>
 
